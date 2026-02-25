@@ -22,13 +22,16 @@ if (!billing) {
   process.exit(1)
 }
 
-if (!billing.reload) {
+if (!billing.reload || !billing.reload.enabled) {
   console.log(`Reload is already disabled for workspace ${workspaceID}`)
   process.exit(0)
 }
 
 await Database.use((tx) =>
-  tx.update(BillingTable).set({ reload: false }).where(eq(BillingTable.workspaceID, workspaceID)),
+  tx
+    .update(BillingTable)
+    .set({ reload: { ...billing.reload, enabled: false } })
+    .where(eq(BillingTable.workspaceID, workspaceID)),
 )
 
 console.log(`Disabled reload for workspace ${workspaceID}`)
