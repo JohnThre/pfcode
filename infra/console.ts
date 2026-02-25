@@ -100,82 +100,6 @@ export const stripeWebhook = new stripe.WebhookEndpoint("StripeWebhookEndpoint",
   ],
 })
 
-const zenLiteProduct = new stripe.Product("ZenLite", {
-  name: "OpenCode Lite",
-})
-const zenLitePrice = new stripe.Price("ZenLitePrice", {
-  product: zenLiteProduct.id,
-  currency: "usd",
-  recurring: {
-    interval: "month",
-    intervalCount: 1,
-  },
-  unitAmount: 1000,
-})
-const ZEN_LITE_PRICE = new sst.Linkable("ZEN_LITE_PRICE", {
-  properties: {
-    product: zenLiteProduct.id,
-    price: zenLitePrice.id,
-  },
-})
-const ZEN_LITE_LIMITS = new sst.Secret("ZEN_LITE_LIMITS")
-
-const zenBlackProduct = new stripe.Product("ZenBlack", {
-  name: "OpenCode Black",
-})
-const zenBlackPriceProps = {
-  product: zenBlackProduct.id,
-  currency: "usd",
-  recurring: {
-    interval: "month",
-    intervalCount: 1,
-  },
-}
-const zenBlackPrice200 = new stripe.Price("ZenBlackPrice", { ...zenBlackPriceProps, unitAmount: 20000 })
-const zenBlackPrice100 = new stripe.Price("ZenBlack100Price", { ...zenBlackPriceProps, unitAmount: 10000 })
-const zenBlackPrice20 = new stripe.Price("ZenBlack20Price", { ...zenBlackPriceProps, unitAmount: 2000 })
-const ZEN_BLACK_PRICE = new sst.Linkable("ZEN_BLACK_PRICE", {
-  properties: {
-    product: zenBlackProduct.id,
-    plan200: zenBlackPrice200.id,
-    plan100: zenBlackPrice100.id,
-    plan20: zenBlackPrice20.id,
-  },
-})
-const ZEN_BLACK_LIMITS = new sst.Secret("ZEN_BLACK_LIMITS")
-
-const ZEN_MODELS = [
-  new sst.Secret("ZEN_MODELS1"),
-  new sst.Secret("ZEN_MODELS2"),
-  new sst.Secret("ZEN_MODELS3"),
-  new sst.Secret("ZEN_MODELS4"),
-  new sst.Secret("ZEN_MODELS5"),
-  new sst.Secret("ZEN_MODELS6"),
-  new sst.Secret("ZEN_MODELS7"),
-  new sst.Secret("ZEN_MODELS8"),
-  new sst.Secret("ZEN_MODELS9"),
-  new sst.Secret("ZEN_MODELS10"),
-  new sst.Secret("ZEN_MODELS11"),
-  new sst.Secret("ZEN_MODELS12"),
-  new sst.Secret("ZEN_MODELS13"),
-  new sst.Secret("ZEN_MODELS14"),
-  new sst.Secret("ZEN_MODELS15"),
-  new sst.Secret("ZEN_MODELS16"),
-  new sst.Secret("ZEN_MODELS17"),
-  new sst.Secret("ZEN_MODELS18"),
-  new sst.Secret("ZEN_MODELS19"),
-  new sst.Secret("ZEN_MODELS20"),
-  new sst.Secret("ZEN_MODELS21"),
-  new sst.Secret("ZEN_MODELS22"),
-  new sst.Secret("ZEN_MODELS23"),
-  new sst.Secret("ZEN_MODELS24"),
-  new sst.Secret("ZEN_MODELS25"),
-  new sst.Secret("ZEN_MODELS26"),
-  new sst.Secret("ZEN_MODELS27"),
-  new sst.Secret("ZEN_MODELS28"),
-  new sst.Secret("ZEN_MODELS29"),
-  new sst.Secret("ZEN_MODELS30"),
-]
 const STRIPE_SECRET_KEY = new sst.Secret("STRIPE_SECRET_KEY")
 const STRIPE_PUBLISHABLE_KEY = new sst.Secret("STRIPE_PUBLISHABLE_KEY")
 const AUTH_API_URL = new sst.Linkable("AUTH_API_URL", {
@@ -188,10 +112,7 @@ const gatewayKv = new sst.cloudflare.Kv("GatewayKv")
 
 ////////////////
 // CONSOLE
-////////////////
-
-const bucket = new sst.cloudflare.Bucket("ZenData")
-const bucketNew = new sst.cloudflare.Bucket("ZenDataNew")
+//////////////
 
 const AWS_SES_ACCESS_KEY_ID = new sst.Secret("AWS_SES_ACCESS_KEY_ID")
 const AWS_SES_SECRET_ACCESS_KEY = new sst.Secret("AWS_SES_SECRET_ACCESS_KEY")
@@ -205,8 +126,6 @@ new sst.cloudflare.x.SolidStart("Console", {
   domain,
   path: "packages/console/app",
   link: [
-    bucket,
-    bucketNew,
     database,
     AUTH_API_URL,
     STRIPE_WEBHOOK_SECRET,
@@ -214,12 +133,7 @@ new sst.cloudflare.x.SolidStart("Console", {
     EMAILOCTOPUS_API_KEY,
     AWS_SES_ACCESS_KEY_ID,
     AWS_SES_SECRET_ACCESS_KEY,
-    ZEN_BLACK_PRICE,
-    ZEN_BLACK_LIMITS,
-    ZEN_LITE_PRICE,
-    ZEN_LITE_LIMITS,
-    new sst.Secret("ZEN_SESSION_SECRET"),
-    ...ZEN_MODELS,
+    new sst.Secret("SESSION_SECRET"),
     ...($dev
       ? [
           new sst.Secret("CLOUDFLARE_DEFAULT_ACCOUNT_ID", process.env.CLOUDFLARE_DEFAULT_ACCOUNT_ID!),
