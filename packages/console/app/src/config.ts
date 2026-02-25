@@ -3,11 +3,11 @@
  */
 export const config = {
   // Base URL
-  baseUrl: "https://opencode.ai",
+  baseUrl: "https://jpfchang.org/pfcode",
 
   // GitHub
   github: {
-    repoUrl: "https://github.com/anomalyco/opencode",
+    repoUrl: "https://github.com/JohnThre/pfcode",
     starsFormatted: {
       compact: "100K",
       full: "100,000",

@@ -1,10 +1,10 @@
-import { FileDiff, Message, Model, Part, Session } from "@opencode-ai/sdk/v2"
-import { fn } from "@opencode-ai/util/fn"
-import { iife } from "@opencode-ai/util/iife"
-import { Identifier } from "@opencode-ai/util/identifier"
+import { FileDiff, Message, Model, Part, Session } from "@pfcode-ai/sdk/v2"
+import { fn } from "@pfcode-ai/util/fn"
+import { iife } from "@pfcode-ai/util/iife"
+import { Identifier } from "@pfcode-ai/util/identifier"
 import z from "zod"
 import { Storage } from "./storage"
-import { Binary } from "@opencode-ai/util/binary"
+import { Binary } from "@pfcode-ai/util/binary"
 
 export namespace Share {
   export const Info = z.object({

@@ -1,9 +1,9 @@
 import { Component, createMemo, createSignal, Show } from "solid-js"
 import { useSync } from "@/context/sync"
 import { useSDK } from "@/context/sdk"
-import { Dialog } from "@opencode-ai/ui/dialog"
-import { List } from "@opencode-ai/ui/list"
-import { Switch } from "@opencode-ai/ui/switch"
+import { Dialog } from "@pfcode-ai/ui/dialog"
+import { List } from "@pfcode-ai/ui/list"
+import { Switch } from "@pfcode-ai/ui/switch"
 import { useLanguage } from "@/context/language"
 
 const statusLabels = {

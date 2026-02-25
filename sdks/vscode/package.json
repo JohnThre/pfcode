@@ -1,12 +1,12 @@
 {
-  "name": "opencode",
+  "name": "pfcode",
   "displayName": "opencode",
   "description": "opencode for VS Code",
   "version": "1.2.11",
   "publisher": "sst-dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/opencode"
+    "url": "https://github.com/JohnThre/pfcode"
   },
   "license": "MIT",
   "icon": "images/icon.png",

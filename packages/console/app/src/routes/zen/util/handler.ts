@@ -1,19 +1,19 @@
 import type { APIEvent } from "@solidjs/start/server"
-import { and, Database, eq, isNull, lt, or, sql } from "@opencode-ai/console-core/drizzle/index.js"
-import { KeyTable } from "@opencode-ai/console-core/schema/key.sql.js"
-import { BillingTable, LiteTable, SubscriptionTable, UsageTable } from "@opencode-ai/console-core/schema/billing.sql.js"
-import { centsToMicroCents } from "@opencode-ai/console-core/util/price.js"
-import { getMonthlyBounds, getWeekBounds } from "@opencode-ai/console-core/util/date.js"
-import { Identifier } from "@opencode-ai/console-core/identifier.js"
-import { Billing } from "@opencode-ai/console-core/billing.js"
-import { Actor } from "@opencode-ai/console-core/actor.js"
-import { WorkspaceTable } from "@opencode-ai/console-core/schema/workspace.sql.js"
-import { ZenData } from "@opencode-ai/console-core/model.js"
-import { Subscription } from "@opencode-ai/console-core/subscription.js"
-import { BlackData } from "@opencode-ai/console-core/black.js"
-import { UserTable } from "@opencode-ai/console-core/schema/user.sql.js"
-import { ModelTable } from "@opencode-ai/console-core/schema/model.sql.js"
-import { ProviderTable } from "@opencode-ai/console-core/schema/provider.sql.js"
+import { and, Database, eq, isNull, lt, or, sql } from "@pfcode-ai/console-core/drizzle/index.js"
+import { KeyTable } from "@pfcode-ai/console-core/schema/key.sql.js"
+import { BillingTable, LiteTable, SubscriptionTable, UsageTable } from "@pfcode-ai/console-core/schema/billing.sql.js"
+import { centsToMicroCents } from "@pfcode-ai/console-core/util/price.js"
+import { getMonthlyBounds, getWeekBounds } from "@pfcode-ai/console-core/util/date.js"
+import { Identifier } from "@pfcode-ai/console-core/identifier.js"
+import { Billing } from "@pfcode-ai/console-core/billing.js"
+import { Actor } from "@pfcode-ai/console-core/actor.js"
+import { WorkspaceTable } from "@pfcode-ai/console-core/schema/workspace.sql.js"
+import { ZenData } from "@pfcode-ai/console-core/model.js"
+import { Subscription } from "@pfcode-ai/console-core/subscription.js"
+import { BlackData } from "@pfcode-ai/console-core/black.js"
+import { UserTable } from "@pfcode-ai/console-core/schema/user.sql.js"
+import { ModelTable } from "@pfcode-ai/console-core/schema/model.sql.js"
+import { ProviderTable } from "@pfcode-ai/console-core/schema/provider.sql.js"
 import { logger } from "./logger"
 import {
   AuthError,
@@ -33,8 +33,8 @@ import { createRateLimiter } from "./rateLimiter"
 import { createDataDumper } from "./dataDumper"
 import { createTrialLimiter } from "./trialLimiter"
 import { createStickyTracker } from "./stickyProviderTracker"
-import { LiteData } from "@opencode-ai/console-core/lite.js"
-import { Resource } from "@opencode-ai/console-resource"
+import { LiteData } from "@pfcode-ai/console-core/lite.js"
+import { Resource } from "@pfcode-ai/console-resource"
 
 type ZenData = Awaited<ReturnType<typeof ZenData.list>>
 type RetryOptions = {
@@ -677,11 +677,11 @@ export async function handler(
     const billing = authInfo.billing
     if (!billing.paymentMethodID)
       throw new CreditsError(
-        `No payment method. Add a payment method here: https://opencode.ai/workspace/${authInfo.workspaceID}/billing`,
+        `No payment method. Add a payment method here: https://jpfchang.org/pfcode/workspace/${authInfo.workspaceID}/billing`,
       )
     if (billing.balance <= 0)
       throw new CreditsError(
-        `Insufficient balance. Manage your billing here: https://opencode.ai/workspace/${authInfo.workspaceID}/billing`,
+        `Insufficient balance. Manage your billing here: https://jpfchang.org/pfcode/workspace/${authInfo.workspaceID}/billing`,
       )
 
     const now = new Date()
@@ -696,7 +696,7 @@ export async function handler(
       currentMonth === billing.timeMonthlyUsageUpdated.getUTCMonth()
     )
       throw new MonthlyLimitError(
-        `Your workspace has reached its monthly spending limit of $${billing.monthlyLimit}. Manage your limits here: https://opencode.ai/workspace/${authInfo.workspaceID}/billing`,
+        `Your workspace has reached its monthly spending limit of $${billing.monthlyLimit}. Manage your limits here: https://jpfchang.org/pfcode/workspace/${authInfo.workspaceID}/billing`,
       )
 
     if (
@@ -708,7 +708,7 @@ export async function handler(
       currentMonth === authInfo.user.timeMonthlyUsageUpdated.getUTCMonth()
     )
       throw new UserLimitError(
-        `You have reached your monthly spending limit of $${authInfo.user.monthlyLimit}. Manage your limits here: https://opencode.ai/workspace/${authInfo.workspaceID}/members`,
+        `You have reached your monthly spending limit of $${authInfo.user.monthlyLimit}. Manage your limits here: https://jpfchang.org/pfcode/workspace/${authInfo.workspaceID}/members`,
       )
 
     return "balance"

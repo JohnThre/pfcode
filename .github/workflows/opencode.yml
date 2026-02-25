@@ -26,9 +26,9 @@ jobs:
       - uses: ./.github/actions/setup-bun
 
       - name: Run opencode
-        uses: anomalyco/opencode/github@latest
+        uses: JohnThre/pfcode/github@latest
         env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-          OPENCODE_PERMISSION: '{"bash": "deny"}'
+          PFCODE_API_KEY: ${{ secrets.PFCODE_API_KEY }}
+          PFCODE_PERMISSION: '{"bash": "deny"}'
         with:
           model: opencode/claude-opus-4-5

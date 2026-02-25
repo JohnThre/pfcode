@@ -21,14 +21,14 @@ export const collectOpenProjectDeepLinks = (urls: string[]) =>
   urls.map(parseDeepLink).filter((directory): directory is string => !!directory)
 
 type OpenCodeWindow = Window & {
-  __OPENCODE__?: {
+  __PFCODE__?: {
     deepLinks?: string[]
   }
 }
 
 export const drainPendingDeepLinks = (target: OpenCodeWindow) => {
-  const pending = target.__OPENCODE__?.deepLinks ?? []
+  const pending = target.__PFCODE__?.deepLinks ?? []
   if (pending.length === 0) return []
-  if (target.__OPENCODE__) target.__OPENCODE__.deepLinks = []
+  if (target.__PFCODE__) target.__PFCODE__.deepLinks = []
   return pending
 }

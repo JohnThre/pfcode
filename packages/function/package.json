@@ -1,5 +1,5 @@
 {
-  "name": "@opencode-ai/function",
+  "name": "@pfcode-ai/function",
   "version": "1.2.11",
   "$schema": "https://json.schemastore.org/package.json",
   "private": true,
