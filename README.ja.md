@@ -73,7 +73,7 @@ All releases are signed with GPG key `9DDD9EC49DFE94CF`:
 `Pengfan Chang <cv@jpfchang.org>`
 
 ```bash
-gpg --keyserver keyserver.ubuntu.com --recv-keys 9DDD9EC49DFE94CF
+gpg --keyserver keys.openpgp.org --recv-keys 9DDD9EC49DFE94CF
 gpg --verify SHA256SUMS.asc SHA256SUMS
 shasum -a 256 -c SHA256SUMS
 ```
