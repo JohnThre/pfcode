@@ -1,0 +1,239 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP=opencode
+MUTED='\033[0;2m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+usage() {
+  cat <<HELP
+OpenCode Linux Installer
+
+Supported distributions:
+  - Ubuntu
+  - Debian
+  - Fedora
+  - Guix
+
+Usage: install-linux [options]
+
+Options:
+  -h, --help              Display this help message
+  -v, --version <version> Install a specific version (eg, 1.2.11)
+  -b, --binary <path>     Install from a local binary
+  --no-modify-path        Don't modify shell config files
+HELP
+}
+
+requested_version=${VERSION:-}
+no_modify_path=false
+binary_path=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -v|--version)
+      if [[ -n "${2:-}" ]]; then
+        requested_version="$2"
+        shift 2
+      else
+        echo -e "${RED}Error: --version requires a version argument${NC}"
+        exit 1
+      fi
+      ;;
+    -b|--binary)
+      if [[ -n "${2:-}" ]]; then
+        binary_path="$2"
+        shift 2
+      else
+        echo -e "${RED}Error: --binary requires a path argument${NC}"
+        exit 1
+      fi
+      ;;
+    --no-modify-path)
+      no_modify_path=true
+      shift
+      ;;
+    *)
+      echo -e "${RED}Error: Unknown option '$1'${NC}"
+      exit 1
+      ;;
+  esac
+done
+
+if [[ "$(uname -s)" != "Linux" ]]; then
+  echo -e "${RED}This script only supports GNU/Linux.${NC}"
+  exit 1
+fi
+
+if [[ -z "$binary_path" ]]; then
+  if [[ ! -r /etc/os-release ]]; then
+    echo -e "${RED}Unable to detect Linux distribution (/etc/os-release missing).${NC}"
+    exit 1
+  fi
+  # shellcheck disable=SC1091
+  source /etc/os-release
+  dist="${ID:-} ${ID_LIKE:-}"
+  if ! echo "$dist" | grep -Eqi '(^| )(ubuntu|debian|fedora|guix)( |$)'; then
+    echo -e "${RED}Unsupported Linux distribution: ${ID:-unknown}${NC}"
+    echo -e "${MUTED}Supported: Ubuntu, Debian, Fedora, Guix${NC}"
+    exit 1
+  fi
+fi
+
+if [[ -n "${PFCODE_INSTALL_DIR:-}" ]]; then
+  INSTALL_DIR="$PFCODE_INSTALL_DIR"
+elif [[ -n "${XDG_BIN_DIR:-}" ]]; then
+  INSTALL_DIR="$XDG_BIN_DIR"
+elif [[ -d "$HOME/bin" || ! -e "$HOME/bin" ]]; then
+  INSTALL_DIR="$HOME/bin"
+else
+  INSTALL_DIR="$HOME/.opencode/bin"
+fi
+mkdir -p "$INSTALL_DIR"
+
+os="linux"
+arch=$(uname -m)
+if [[ "$arch" == "aarch64" ]]; then
+  arch="arm64"
+fi
+if [[ "$arch" == "x86_64" ]]; then
+  arch="x64"
+fi
+
+case "$arch" in
+  x64|arm64)
+    ;;
+  *)
+    echo -e "${RED}Unsupported architecture: $arch${NC}"
+    exit 1
+    ;;
+esac
+
+archive_ext=".tar.gz"
+is_musl=false
+if [[ -f /etc/alpine-release ]]; then
+  is_musl=true
+fi
+if command -v ldd >/dev/null 2>&1; then
+  if ldd --version 2>&1 | grep -qi musl; then
+    is_musl=true
+  fi
+fi
+
+needs_baseline=false
+if [[ "$arch" == "x64" ]] && ! grep -qwi avx2 /proc/cpuinfo 2>/dev/null; then
+  needs_baseline=true
+fi
+
+target="$os-$arch"
+if [[ "$needs_baseline" == "true" ]]; then
+  target="$target-baseline"
+fi
+if [[ "$is_musl" == "true" ]]; then
+  target="$target-musl"
+fi
+
+filename="$APP-$target$archive_ext"
+
+if [[ -n "$binary_path" ]]; then
+  if [[ ! -f "$binary_path" ]]; then
+    echo -e "${RED}Error: Binary not found at ${binary_path}${NC}"
+    exit 1
+  fi
+  specific_version="local"
+else
+  if ! command -v tar >/dev/null 2>&1; then
+    echo -e "${RED}Error: tar is required but not installed.${NC}"
+    exit 1
+  fi
+
+  if [[ -z "$requested_version" ]]; then
+    url="https://github.com/JohnThre/pfcode/releases/latest/download/$filename"
+    specific_version=$(curl -fsSL https://api.github.com/repos/JohnThre/pfcode/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
+    if [[ -z "$specific_version" ]]; then
+      echo -e "${RED}Failed to fetch latest version${NC}"
+      exit 1
+    fi
+  else
+    requested_version="${requested_version#v}"
+    url="https://github.com/JohnThre/pfcode/releases/download/v${requested_version}/$filename"
+    specific_version="$requested_version"
+    http_status=$(curl -sI -o /dev/null -w "%{http_code}" "https://github.com/JohnThre/pfcode/releases/tag/v${requested_version}")
+    if [[ "$http_status" == "404" ]]; then
+      echo -e "${RED}Error: Release v${requested_version} not found${NC}"
+      echo -e "${MUTED}Available releases: https://github.com/JohnThre/pfcode/releases${NC}"
+      exit 1
+    fi
+  fi
+fi
+
+print_message() {
+  echo -e "$1"
+}
+
+if [[ -n "$binary_path" ]]; then
+  print_message "${MUTED}Installing ${NC}opencode ${MUTED}from:${NC} $binary_path"
+  cp "$binary_path" "$INSTALL_DIR/opencode"
+else
+  print_message "${MUTED}Installing ${NC}opencode ${MUTED}version:${NC} $specific_version"
+  tmp_dir="${TMPDIR:-/tmp}/opencode_install_$$"
+  mkdir -p "$tmp_dir"
+  curl -# -L -o "$tmp_dir/$filename" "$url"
+  tar -xzf "$tmp_dir/$filename" -C "$tmp_dir"
+  mv "$tmp_dir/opencode" "$INSTALL_DIR/opencode"
+  rm -rf "$tmp_dir"
+fi
+chmod 755 "$INSTALL_DIR/opencode"
+
+add_to_path() {
+  config_file=$1
+  command=$2
+  if grep -Fxq "$command" "$config_file"; then
+    return
+  fi
+  if [[ -w "$config_file" ]]; then
+    echo -e "\n# opencode" >> "$config_file"
+    echo "$command" >> "$config_file"
+    return
+  fi
+  echo -e "${MUTED}Manually add to PATH:${NC} $command"
+}
+
+if [[ "$no_modify_path" != "true" ]]; then
+  XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
+  shell_name=$(basename "${SHELL:-bash}")
+  case "$shell_name" in
+    fish) config_files="$HOME/.config/fish/config.fish" ;;
+    zsh) config_files="${ZDOTDIR:-$HOME}/.zshrc ${ZDOTDIR:-$HOME}/.zshenv $XDG_CONFIG_HOME/zsh/.zshrc $XDG_CONFIG_HOME/zsh/.zshenv" ;;
+    bash) config_files="$HOME/.bashrc $HOME/.bash_profile $HOME/.profile $XDG_CONFIG_HOME/bash/.bashrc $XDG_CONFIG_HOME/bash/.bash_profile" ;;
+    ash|sh) config_files="$HOME/.ashrc $HOME/.profile" ;;
+    *) config_files="$HOME/.bashrc $HOME/.bash_profile $HOME/.profile" ;;
+  esac
+
+  config_file=""
+  for file in $config_files; do
+    if [[ -f "$file" ]]; then
+      config_file="$file"
+      break
+    fi
+  done
+
+  if [[ -n "$config_file" && ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
+    if [[ "$shell_name" == "fish" ]]; then
+      add_to_path "$config_file" "fish_add_path $INSTALL_DIR"
+    else
+      add_to_path "$config_file" "export PATH=$INSTALL_DIR:\$PATH"
+    fi
+  fi
+fi
+
+if [[ -n "${GITHUB_ACTIONS-}" && "${GITHUB_ACTIONS}" == "true" ]]; then
+  echo "$INSTALL_DIR" >> "$GITHUB_PATH"
+fi
+
+echo -e "${MUTED}OpenCode installed to:${NC} $INSTALL_DIR/opencode"
