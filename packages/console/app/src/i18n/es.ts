@@ -96,7 +96,6 @@ export const dict = {
   "home.banner.text": "Aplicación de escritorio disponible en beta",
   "home.banner.platforms": "en macOS, Windows y Linux",
   "home.banner.downloadNow": "Descargar ahora",
-  "home.banner.downloadBetaNow": "Descargar la beta de escritorio ahora",
 
   "home.hero.title": "El agente de codificación IA de código abierto",
   "home.hero.subtitle.a": "Modelos gratuitos incluidos o conecta cualquier modelo de cualquier proveedor,",

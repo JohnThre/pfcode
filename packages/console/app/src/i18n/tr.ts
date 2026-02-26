@@ -96,7 +96,6 @@ export const dict = {
   "home.banner.text": "Masaüstü uygulaması beta olarak kullanılabilir",
   "home.banner.platforms": "macOS, Windows ve Linux'ta",
   "home.banner.downloadNow": "Şimdi indir",
-  "home.banner.downloadBetaNow": "Masaüstü betayı şimdi indir",
 
   "home.hero.title": "Açık kaynaklı yapay zeka kodlama ajanı",
   "home.hero.subtitle.a": "Ücretsiz modeller dahil veya herhangi bir sağlayıcıdan herhangi bir modeli bağlayın,",

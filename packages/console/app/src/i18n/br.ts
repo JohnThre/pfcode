@@ -93,10 +93,9 @@ export const dict = {
   "temp.screenshot.alt": "OpenCode TUI com tema tokyonight",
 
   "home.banner.badge": "Novo",
-  "home.banner.text": "App desktop disponível em beta",
+  "home.banner.text": "CLI disponível",
   "home.banner.platforms": "no macOS, Windows e Linux",
   "home.banner.downloadNow": "Baixar agora",
-  "home.banner.downloadBetaNow": "Baixe agora o beta do desktop",
 
   "home.hero.title": "O agente de codificação de código aberto com IA",
   "home.hero.subtitle.a": "Modelos grátis incluídos ou conecte qualquer modelo de qualquer provedor,",

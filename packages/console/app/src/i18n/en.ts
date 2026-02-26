@@ -89,10 +89,9 @@ export const dict = {
   "temp.screenshot.alt": "opencode TUI with tokyonight theme",
 
   "home.banner.badge": "New",
-  "home.banner.text": "Desktop app available in beta",
+  "home.banner.text": "CLI now available",
   "home.banner.platforms": "on macOS, Windows, and Linux",
   "home.banner.downloadNow": "Download now",
-  "home.banner.downloadBetaNow": "Download the desktop beta now",
 
   "home.hero.title": "The open source AI coding agent",
   "home.hero.subtitle.a": "Free models included or connect any model from any provider,",
@@ -101,7 +100,7 @@ export const dict = {
   "home.install.ariaLabel": "Install options",
 
   "home.what.title": "What is OpenCode?",
-  "home.what.body": "OpenCode is an open source agent that helps you write code in your terminal, IDE, or desktop.",
+  "home.what.body": "OpenCode is an open source agent that helps you write code in your terminal, IDE, or web browser.",
   "home.what.lsp.title": "LSP enabled",
   "home.what.lsp.body": "Automatically loads the right LSPs for the LLM",
   "home.what.multiSession.title": "Multi-session",
@@ -115,7 +114,7 @@ export const dict = {
   "home.what.anyModel.title": "Any model",
   "home.what.anyModel.body": "75+ LLM providers through Models.dev, including local models",
   "home.what.anyEditor.title": "Any editor",
-  "home.what.anyEditor.body": "Available as a terminal interface, desktop app, and IDE extension",
+  "home.what.anyEditor.body": "Available as a terminal interface, CLI, and IDE extension",
   "home.what.readDocs": "Read docs",
 
   "home.growth.title": "The open source AI coding agent",
@@ -133,7 +132,7 @@ export const dict = {
 
   "home.faq.q1": "What is OpenCode?",
   "home.faq.a1":
-    "OpenCode is an open source agent that helps you write and run code with any AI model. It's available as a terminal-based interface, desktop app, or IDE extension.",
+    "OpenCode is an open source agent that helps you write and run code with any AI model. It's available as a terminal-based interface, CLI, or IDE extension.",
   "home.faq.q2": "How do I use OpenCode?",
   "home.faq.a2.before": "The easiest way to get started is to read the",
   "home.faq.a2.link": "intro",
@@ -150,10 +149,7 @@ export const dict = {
   "home.faq.a4.p1":
     "Yes, OpenCode supports subscription plans from all major providers. You can use your Claude Pro/Max, ChatGPT Plus/Pro, or GitHub Copilot subscriptions.",
   "home.faq.q5": "Can I only use OpenCode in the terminal?",
-  "home.faq.a5.beforeDesktop": "Not anymore! OpenCode is now available as an app for your",
-  "home.faq.a5.desktop": "desktop",
-  "home.faq.a5.and": "and",
-  "home.faq.a5.web": "web",
+  "home.faq.a5": "No! OpenCode is also available as a CLI and web interface.",
   "home.faq.q6": "How much does OpenCode cost?",
   "home.faq.a6":
     "OpenCode is 100% free to use. It also comes with a set of free models. There might be additional costs if you connect any other provider.",
@@ -512,7 +508,6 @@ export const dict = {
   "download.hero.subtitle": "Available in Beta for macOS, Windows, and Linux",
   "download.hero.button": "Download for {{os}}",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "OpenCode Extensions",
   "download.section.integrations": "OpenCode Integrations",
   "download.action.download": "Download",

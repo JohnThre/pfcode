@@ -96,7 +96,6 @@ export const dict = {
   "home.banner.text": "Доступно десктопное приложение (бета)",
   "home.banner.platforms": "на macOS, Windows и Linux",
   "home.banner.downloadNow": "Скачать",
-  "home.banner.downloadBetaNow": "Скачать бету для десктопа",
 
   "home.hero.title": "AI-агент с открытым кодом для программирования",
   "home.hero.subtitle.a": "Бесплатные модели включены, или подключите любую модель от любого провайдера,",

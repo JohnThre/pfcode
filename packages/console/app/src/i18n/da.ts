@@ -96,7 +96,6 @@ export const dict = {
   "home.banner.text": "Desktop-app tilgængelig i beta",
   "home.banner.platforms": "på macOS, Windows og Linux",
   "home.banner.downloadNow": "Download nu",
-  "home.banner.downloadBetaNow": "Download desktop-betaen nu",
 
   "home.hero.title": "Den open source AI-kodningsagent",
   "home.hero.subtitle.a": "Gratis modeller inkluderet, eller forbind enhver model fra enhver udbyder,",

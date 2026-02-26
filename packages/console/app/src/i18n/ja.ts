@@ -93,10 +93,9 @@ export const dict = {
   "temp.screenshot.alt": "tokyonight テーマの OpenCode TUI",
 
   "home.banner.badge": "新着",
-  "home.banner.text": "デスクトップアプリのベータ版が利用可能",
+  "home.banner.text": "CLIが利用可能に",
   "home.banner.platforms": "macOS、Windows、Linux で",
   "home.banner.downloadNow": "今すぐダウンロード",
-  "home.banner.downloadBetaNow": "デスクトップベータ版を今すぐダウンロード",
 
   "home.hero.title": "オープンソースのAIコーディングエージェント",
   "home.hero.subtitle.a": "無料モデルが含まれています。また、任意のプロバイダーの任意のモデルに接続でき、",
@@ -106,7 +105,7 @@ export const dict = {
 
   "home.what.title": "OpenCodeとは？",
   "home.what.body":
-    "OpenCodeは、ターミナル、IDE、またはデスクトップでのコード作成を支援するオープンソースのエージェントです。",
+    "OpenCodeは、ターミナル、IDE、またはブラウザでのコード作成を支援するオープンソースのエージェントです。",
   "home.what.lsp.title": "LSP対応",
   "home.what.lsp.body": "LLMに適したLSPを自動的に読み込みます",
   "home.what.multiSession.title": "マルチセッション",

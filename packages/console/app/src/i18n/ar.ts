@@ -96,7 +96,6 @@ export const dict = {
   "home.banner.text": "تطبيق سطح المكتب متاح بنسخة تجريبية",
   "home.banner.platforms": "على macOS، Windows، وLinux",
   "home.banner.downloadNow": "حمّل الآن",
-  "home.banner.downloadBetaNow": "حمّل النسخة التجريبية لتطبيق سطح المكتب الآن",
 
   "home.hero.title": "وكيل برمجة بالذكاء الاصطناعي مفتوح المصدر",
   "home.hero.subtitle.a": "نماذج مجانية مضمّنة أو اربط أي نموذج من أي مزوّد،",

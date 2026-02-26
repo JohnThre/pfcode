@@ -96,7 +96,6 @@ export const dict = {
   "home.banner.text": "桌面应用 Beta 版现已推出",
   "home.banner.platforms": "支持 macOS, Windows, 和 Linux",
   "home.banner.downloadNow": "立即下载",
-  "home.banner.downloadBetaNow": "立即下载桌面 Beta 版",
 
   "home.hero.title": "开源 AI 编程代理",
   "home.hero.subtitle.a": "内置免费模型，或连接任意提供商的任意模型，",
