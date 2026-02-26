@@ -44,7 +44,7 @@
 
 ```bash
 # YOLO
-curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # Menedżery pakietów
 brew install anomalyco/tap/opencode # macOS only
@@ -62,8 +62,8 @@ Skrypt instalacyjny stosuje następujący priorytet wyboru ścieżki instalacji:
 
 ```bash
 # Przykłady
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 ```
 
 #### Release Verification

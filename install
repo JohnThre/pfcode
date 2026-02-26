@@ -8,7 +8,7 @@ NC='\033[0m'
 os=$(uname -s)
 if [ "$os" = "Linux" ]; then
   echo -e "${RED}Linux installation moved to the distro script.${NC}"
-  echo -e "${MUTED}Run:${NC} curl -fsSL https://jpfchang.org/pfcode/install-linux | bash"
+  echo -e "${MUTED}Run:${NC} curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash"
   exit 1
 fi
 

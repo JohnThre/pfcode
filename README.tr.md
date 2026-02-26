@@ -44,7 +44,7 @@
 
 ```bash
 # YOLO
-curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # Paket yöneticileri
 brew install anomalyco/tap/opencode # macOS only
@@ -80,8 +80,8 @@ Kurulum betiği (install script), kurulum yolu (installation path) için aşağ�
 
 ```bash
 # Örnekler
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 ```
 
 ### Ajanlar

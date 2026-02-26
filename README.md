@@ -48,7 +48,7 @@
 brew install anomalyco/tap/opencode
 
 # GNU/Linux (Ubuntu, Debian, Fedora, Guix only)
-curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 ```
 
 > [!TIP]
@@ -65,8 +65,8 @@ The Linux install script respects the following priority order for the installat
 
 ```bash
 # Examples
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 ```
 
 #### Release Verification

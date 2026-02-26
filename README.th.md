@@ -44,7 +44,7 @@
 
 ```bash
 # YOLO
-curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # ตัวจัดการแพ็กเกจ
 brew install anomalyco/tap/opencode # macOS only
@@ -80,8 +80,8 @@ brew install --cask opencode-desktop
 
 ```bash
 # ตัวอย่าง
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 ```
 
 ### เอเจนต์

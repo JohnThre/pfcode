@@ -106,7 +106,7 @@ export namespace Installation {
     let cmd
     switch (method) {
       case "curl":
-        cmd = $`curl -fsSL https://jpfchang.org/pfcode/install-linux | bash`.env({
+        cmd = $`curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash`.env({
           ...process.env,
           VERSION: target,
         })

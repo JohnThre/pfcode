@@ -58,7 +58,7 @@ runs:
     - name: Install opencode
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
-      run: curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+      run: curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
     - name: Add opencode to PATH
       shell: bash
