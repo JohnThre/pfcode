@@ -24,7 +24,6 @@ runs:
           case "$RUNNER_OS" in
             macOS)   OS=darwin ;;
             Linux)   OS=linux ;;
-            Windows) OS=windows ;;
           esac
           echo "url=https://github.com/oven-sh/bun/releases/download/canary/bun-${OS}-x64-baseline.zip" >> "$GITHUB_OUTPUT"
         fi
@@ -46,7 +45,7 @@ runs:
           CACHE_DIR="$HOME/.bun/install/cache"
           mkdir -p "$CACHE_DIR"
           TMP_DIR=$(mktemp -d)
-          for TARGET in linux-aarch64 linux-x64 linux-x64-baseline linux-aarch64-musl linux-x64-musl linux-x64-musl-baseline darwin-aarch64 darwin-x64 windows-x64 windows-x64-baseline; do
+          for TARGET in linux-aarch64 linux-x64 linux-x64-baseline linux-aarch64-musl linux-x64-musl linux-x64-musl-baseline darwin-aarch64 darwin-x64; do
             DEST="$CACHE_DIR/bun-${TARGET}-v${SEMVER}"
             if [ -f "$DEST" ]; then
               echo "Already cached: $DEST"
@@ -56,11 +55,7 @@ runs:
             echo "Downloading $TARGET from $URL"
             if curl -sfL -o "$TMP_DIR/bun.zip" "$URL"; then
               unzip -qo "$TMP_DIR/bun.zip" -d "$TMP_DIR"
-              if echo "$TARGET" | grep -q "windows"; then
-                BIN_NAME="bun.exe"
-              else
-                BIN_NAME="bun"
-              fi
+              BIN_NAME="bun"
               mv "$TMP_DIR/bun-${TARGET}/$BIN_NAME" "$DEST"
               chmod +x "$DEST"
               rm -rf "$TMP_DIR/bun-${TARGET}" "$TMP_DIR/bun.zip"

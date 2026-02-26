@@ -262,7 +262,7 @@ export namespace Worktree {
     const abs = path.resolve(input)
     const real = await fs.realpath(abs).catch(() => abs)
     const normalized = path.normalize(real)
-    return process.platform === "win32" ? normalized.toLowerCase() : normalized
+    return normalized
   }
 
   async function candidate(root: string, base?: string) {
@@ -284,9 +284,6 @@ export namespace Worktree {
   }
 
   async function runStartCommand(directory: string, cmd: string) {
-    if (process.platform === "win32") {
-      return $`cmd /c ${cmd}`.nothrow().cwd(directory)
-    }
     return $`bash -lc ${cmd}`.nothrow().cwd(directory)
   }
 

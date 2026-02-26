@@ -48,14 +48,9 @@ curl -fsSL https://jpfchang.org/pfcode/install | bash
 
 # Менеджеры пакетов
 npm i -g pfcode-ai@latest        # или bun/pnpm/yarn
-scoop install opencode             # Windows
-choco install opencode             # Windows
 brew install anomalyco/tap/opencode # macOS и Linux (рекомендуем, всегда актуально)
 brew install opencode              # macOS и Linux (официальная формула brew, обновляется реже)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-bin               # Arch Linux (Latest from AUR)
 mise use -g opencode               # любая ОС
-nix run nixpkgs#opencode           # или github:JohnThre/pfcode для самой свежей ветки dev
 ```
 
 > [!TIP]
@@ -75,8 +70,6 @@ OpenCode также доступен как десктопное приложе�
 ```bash
 # macOS (Homebrew)
 brew install --cask opencode-desktop
-# Windows (Scoop)
-scoop bucket add extras; scoop install extras/opencode-desktop
 ```
 
 #### Каталог установки

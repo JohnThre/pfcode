@@ -124,10 +124,8 @@ export const BashTool = Tool.define("bash", async () => {
               .then((x) => x.trim())
             log.info("resolved path", { arg, resolved })
             if (resolved) {
-              const normalized =
-                process.platform === "win32" ? Filesystem.windowsPath(resolved).replace(/\//g, "\\") : resolved
-              if (!Instance.containsPath(normalized)) {
-                const dir = (await Filesystem.isDir(normalized)) ? normalized : path.dirname(normalized)
+              if (!Instance.containsPath(resolved)) {
+                const dir = (await Filesystem.isDir(resolved)) ? resolved : path.dirname(resolved)
                 directories.add(dir)
               }
             }
@@ -177,7 +175,7 @@ export const BashTool = Tool.define("bash", async () => {
           ...shellEnv.env,
         },
         stdio: ["ignore", "pipe", "pipe"],
-        detached: process.platform !== "win32",
+        detached: true,
       })
 
       let output = ""

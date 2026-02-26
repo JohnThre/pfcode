@@ -48,14 +48,9 @@ curl -fsSL https://jpfchang.org/pfcode/install | bash
 
 # مديري الحزم
 npm i -g pfcode-ai@latest        # او bun/pnpm/yarn
-scoop install opencode             # Windows
-choco install opencode             # Windows
-brew install anomalyco/tap/opencode # macOS و Linux (موصى به، دائما محدث)
+brew install anomalyco/tap/opencode # macOS و Linux (موصى به، دائماً محدث)
 brew install opencode              # macOS و Linux (صيغة brew الرسمية، تحديث اقل)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-bin               # Arch Linux (Latest from AUR)
 mise use -g opencode               # اي نظام
-nix run nixpkgs#opencode           # او github:JohnThre/pfcode لاحدث فرع dev
 ```
 
 > [!TIP]
@@ -75,8 +70,6 @@ nix run nixpkgs#opencode           # او github:JohnThre/pfcode لاحدث فر
 ```bash
 # macOS (Homebrew)
 brew install --cask opencode-desktop
-# Windows (Scoop)
-scoop bucket add extras; scoop install extras/opencode-desktop
 ```
 
 #### مجلد التثبيت

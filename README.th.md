@@ -48,14 +48,9 @@ curl -fsSL https://jpfchang.org/pfcode/install | bash
 
 # ตัวจัดการแพ็กเกจ
 npm i -g pfcode-ai@latest        # หรือ bun/pnpm/yarn
-scoop install opencode             # Windows
-choco install opencode             # Windows
 brew install anomalyco/tap/opencode # macOS และ Linux (แนะนำ อัปเดตเสมอ)
 brew install opencode              # macOS และ Linux (brew formula อย่างเป็นทางการ อัปเดตน้อยกว่า)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-bin               # Arch Linux (Latest from AUR)
 mise use -g opencode               # ระบบปฏิบัติการใดก็ได้
-nix run nixpkgs#opencode           # หรือ github:JohnThre/pfcode สำหรับสาขาพัฒนาล่าสุด
 ```
 
 > [!TIP]
@@ -75,8 +70,6 @@ OpenCode มีให้ใช้งานเป็นแอปพลิเค�
 ```bash
 # macOS (Homebrew)
 brew install --cask opencode-desktop
-# Windows (Scoop)
-scoop bucket add extras; scoop install extras/opencode-desktop
 ```
 
 #### ไดเรกทอรีการติดตั้ง

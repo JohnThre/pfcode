@@ -46,8 +46,6 @@ export namespace Config {
     switch (process.platform) {
       case "darwin":
         return "/Library/Application Support/opencode"
-      case "win32":
-        return path.join(process.env.ProgramData || "C:\\ProgramData", "opencode")
       default:
         return "/etc/opencode"
     }

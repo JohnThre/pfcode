@@ -324,12 +324,7 @@ export const GithubInstallCommand = cmd({
 
             // Open browser
             const url = "https://github.com/apps/opencode-agent"
-            const command =
-              process.platform === "darwin"
-                ? `open "${url}"`
-                : process.platform === "win32"
-                  ? `start "" "${url}"`
-                  : `xdg-open "${url}"`
+            const command = process.platform === "darwin" ? `open "${url}"` : `xdg-open "${url}"`
 
             exec(command, (error) => {
               if (error) {

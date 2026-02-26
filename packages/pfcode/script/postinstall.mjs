@@ -10,7 +10,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const require = createRequire(import.meta.url)
 
 function detectPlatformAndArch() {
-  // Map platform names
   let platform
   switch (os.platform()) {
     case "darwin":
@@ -18,9 +17,6 @@ function detectPlatformAndArch() {
       break
     case "linux":
       platform = "linux"
-      break
-    case "win32":
-      platform = "windows"
       break
     default:
       platform = os.platform()
@@ -50,7 +46,7 @@ function detectPlatformAndArch() {
 function findBinary() {
   const { platform, arch } = detectPlatformAndArch()
   const packageName = `opencode-${platform}-${arch}`
-  const binaryName = platform === "windows" ? "opencode.exe" : "opencode"
+  const binaryName = "opencode"
 
   try {
     // Use require.resolve to find the package

@@ -48,19 +48,13 @@ curl -fsSL https://jpfchang.org/pfcode/install | bash
 
 # Menedżery pakietów
 npm i -g pfcode-ai@latest        # albo bun/pnpm/yarn
-scoop install opencode             # Windows
-choco install opencode             # Windows
 brew install anomalyco/tap/opencode # macOS i Linux (polecane, zawsze aktualne)
 brew install opencode              # macOS i Linux (oficjalna formuła brew, rzadziej aktualizowana)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-bin               # Arch Linux (Latest from AUR)
 mise use -g opencode               # dowolny system
-nix run nixpkgs#opencode           # lub github:JohnThre/pfcode dla najnowszej gałęzi dev
 ```
 
 > [!TIP]
 > Przed instalacją usuń wersje starsze niż 0.1.x.
-
 
 Skrypt instalacyjny stosuje następujący priorytet wyboru ścieżki instalacji:
 

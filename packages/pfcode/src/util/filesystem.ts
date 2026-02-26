@@ -105,25 +105,11 @@ export namespace Filesystem {
    * may return paths with different casing than what we send them.
    */
   export function normalizePath(p: string): string {
-    if (process.platform !== "win32") return p
-    try {
-      return realpathSync.native(p)
-    } catch {
-      return p
-    }
+    return p
   }
 
   export function windowsPath(p: string): string {
-    if (process.platform !== "win32") return p
-    return (
-      p
-        // Git Bash for Windows paths are typically /<drive>/...
-        .replace(/^\/([a-zA-Z])\//, (_, drive) => `${drive.toUpperCase()}:/`)
-        // Cygwin git paths are typically /cygdrive/<drive>/...
-        .replace(/^\/cygdrive\/([a-zA-Z])\//, (_, drive) => `${drive.toUpperCase()}:/`)
-        // WSL paths are typically /mnt/<drive>/...
-        .replace(/^\/mnt\/([a-zA-Z])\//, (_, drive) => `${drive.toUpperCase()}:/`)
-    )
+    return p
   }
   export function overlaps(a: string, b: string) {
     const relA = relative(a, b)

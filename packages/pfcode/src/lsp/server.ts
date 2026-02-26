@@ -201,9 +201,8 @@ export namespace LSPServer {
         }
         await fs.rename(extractedPath, finalPath)
 
-        const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm"
-        await $`${npmCmd} install`.cwd(finalPath).quiet()
-        await $`${npmCmd} run compile`.cwd(finalPath).quiet()
+        await $`npm install`.cwd(finalPath).quiet()
+        await $`npm run compile`.cwd(finalPath).quiet()
 
         log.info("installed VS Code ESLint server", { serverPath })
       }
@@ -235,10 +234,8 @@ export namespace LSPServer {
     ]),
     extensions: [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".astro", ".svelte"],
     async spawn(root) {
-      const ext = process.platform === "win32" ? ".cmd" : ""
-
-      const serverTarget = path.join("node_modules", ".bin", "oxc_language_server" + ext)
-      const lintTarget = path.join("node_modules", ".bin", "oxlint" + ext)
+      const serverTarget = path.join("node_modules", ".bin", "oxc_language_server")
+      const lintTarget = path.join("node_modules", ".bin", "oxlint")
 
       const resolveBin = async (target: string) => {
         const localBin = path.join(root, target)
@@ -384,7 +381,7 @@ export namespace LSPServer {
           log.error("Failed to install gopls")
           return
         }
-        bin = path.join(Global.Path.bin, "gopls" + (process.platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "gopls")
         log.info(`installed gopls`, {
           bin,
         })
@@ -425,7 +422,7 @@ export namespace LSPServer {
           log.error("Failed to install rubocop")
           return
         }
-        bin = path.join(Global.Path.bin, "rubocop" + (process.platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "rubocop")
         log.info(`installed rubocop`, {
           bin,
         })
@@ -463,10 +460,7 @@ export namespace LSPServer {
         (p): p is string => p !== undefined,
       )
       for (const venvPath of potentialVenvPaths) {
-        const isWindows = process.platform === "win32"
-        const potentialPythonPath = isWindows
-          ? path.join(venvPath, "Scripts", "python.exe")
-          : path.join(venvPath, "bin", "python")
+        const potentialPythonPath = path.join(venvPath, "bin", "python")
         if (await Filesystem.exists(potentialPythonPath)) {
           initialization["pythonPath"] = potentialPythonPath
           break
@@ -475,10 +469,7 @@ export namespace LSPServer {
 
       if (!binary) {
         for (const venvPath of potentialVenvPaths) {
-          const isWindows = process.platform === "win32"
-          const potentialTyPath = isWindows
-            ? path.join(venvPath, "Scripts", "ty.exe")
-            : path.join(venvPath, "bin", "ty")
+          const potentialTyPath = path.join(venvPath, "bin", "ty")
           if (await Filesystem.exists(potentialTyPath)) {
             binary = potentialTyPath
             break
@@ -532,10 +523,7 @@ export namespace LSPServer {
         (p): p is string => p !== undefined,
       )
       for (const venvPath of potentialVenvPaths) {
-        const isWindows = process.platform === "win32"
-        const potentialPythonPath = isWindows
-          ? path.join(venvPath, "Scripts", "python.exe")
-          : path.join(venvPath, "bin", "python")
+        const potentialPythonPath = path.join(venvPath, "bin", "python")
         if (await Filesystem.exists(potentialPythonPath)) {
           initialization["pythonPath"] = potentialPythonPath
           break
@@ -564,12 +552,7 @@ export namespace LSPServer {
       let binary = Bun.which("elixir-ls")
       if (!binary) {
         const elixirLsPath = path.join(Global.Path.bin, "elixir-ls")
-        binary = path.join(
-          Global.Path.bin,
-          "elixir-ls-master",
-          "release",
-          process.platform === "win32" ? "language_server.bat" : "language_server.sh",
-        )
+        binary = path.join(Global.Path.bin, "elixir-ls-master", "release", "language_server.sh")
 
         if (!(await Filesystem.exists(binary))) {
           const elixir = Bun.which("elixir")
@@ -656,21 +639,17 @@ export namespace LSPServer {
 
         let zlsPlatform: string = platform
         if (platform === "darwin") zlsPlatform = "macos"
-        else if (platform === "win32") zlsPlatform = "windows"
 
-        const ext = platform === "win32" ? "zip" : "tar.xz"
+        const ext = "tar.xz"
 
         assetName = `zls-${zlsArch}-${zlsPlatform}.${ext}`
 
         const supportedCombos = [
           "zls-x86_64-linux.tar.xz",
           "zls-x86_64-macos.tar.xz",
-          "zls-x86_64-windows.zip",
           "zls-aarch64-linux.tar.xz",
           "zls-aarch64-macos.tar.xz",
-          "zls-aarch64-windows.zip",
           "zls-x86-linux.tar.xz",
-          "zls-x86-windows.zip",
         ]
 
         if (!supportedCombos.includes(assetName)) {
@@ -708,16 +687,14 @@ export namespace LSPServer {
 
         await fs.rm(tempPath, { force: true })
 
-        bin = path.join(Global.Path.bin, "zls" + (platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "zls")
 
         if (!(await Filesystem.exists(bin))) {
           log.error("Failed to extract zls binary")
           return
         }
 
-        if (platform !== "win32") {
-          await $`chmod +x ${bin}`.quiet().nothrow()
-        }
+        await $`chmod +x ${bin}`.quiet().nothrow()
 
         log.info(`installed zls`, { bin })
       }
@@ -758,7 +735,7 @@ export namespace LSPServer {
           return
         }
 
-        bin = path.join(Global.Path.bin, "csharp-ls" + (process.platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "csharp-ls")
         log.info(`installed csharp-ls`, { bin })
       }
 
@@ -798,7 +775,7 @@ export namespace LSPServer {
           return
         }
 
-        bin = path.join(Global.Path.bin, "fsautocomplete" + (process.platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "fsautocomplete")
         log.info(`installed fsautocomplete`, { bin })
       }
 
@@ -905,8 +882,7 @@ export namespace LSPServer {
         }
       }
 
-      const ext = process.platform === "win32" ? ".exe" : ""
-      const direct = path.join(Global.Path.bin, "clangd" + ext)
+      const direct = path.join(Global.Path.bin, "clangd")
       if (await Filesystem.exists(direct)) {
         return {
           process: spawn(direct, args, {
@@ -919,7 +895,7 @@ export namespace LSPServer {
       for (const entry of entries) {
         if (!entry.isDirectory()) continue
         if (!entry.name.startsWith("clangd_")) continue
-        const candidate = path.join(Global.Path.bin, entry.name, "bin", "clangd" + ext)
+        const candidate = path.join(Global.Path.bin, entry.name, "bin", "clangd")
         if (await Filesystem.exists(candidate)) {
           return {
             process: spawn(candidate, args, {
@@ -952,7 +928,6 @@ export namespace LSPServer {
       const tokens: Record<string, string> = {
         darwin: "mac",
         linux: "linux",
-        win32: "windows",
       }
       const token = tokens[platform]
       if (!token) {
@@ -1013,15 +988,13 @@ export namespace LSPServer {
       }
       await fs.rm(archive, { force: true })
 
-      const bin = path.join(Global.Path.bin, "clangd_" + tag, "bin", "clangd" + ext)
+      const bin = path.join(Global.Path.bin, "clangd_" + tag, "bin", "clangd")
       if (!(await Filesystem.exists(bin))) {
         log.error("Failed to extract clangd binary")
         return
       }
 
-      if (platform !== "win32") {
-        await $`chmod +x ${bin}`.quiet().nothrow()
-      }
+      await $`chmod +x ${bin}`.quiet().nothrow()
 
       await fs.unlink(path.join(Global.Path.bin, "clangd")).catch(() => {})
       await fs.symlink(bin, path.join(Global.Path.bin, "clangd")).catch(() => {})
@@ -1194,8 +1167,6 @@ export namespace LSPServer {
               return "config_mac"
             case "linux":
               return "config_linux"
-            case "win32":
-              return "config_win"
             default:
               return "config_linux"
           }
@@ -1246,8 +1217,7 @@ export namespace LSPServer {
     },
     async spawn(root) {
       const distPath = path.join(Global.Path.bin, "kotlin-ls")
-      const launcherScript =
-        process.platform === "win32" ? path.join(distPath, "kotlin-lsp.cmd") : path.join(distPath, "kotlin-lsp.sh")
+      const launcherScript = path.join(distPath, "kotlin-lsp.sh")
       const installed = await Filesystem.exists(launcherScript)
       if (!installed) {
         if (Flag.PFCODE_DISABLE_LSP_DOWNLOAD) return
@@ -1277,9 +1247,8 @@ export namespace LSPServer {
         let kotlinPlatform: string = platform
         if (platform === "darwin") kotlinPlatform = "mac"
         else if (platform === "linux") kotlinPlatform = "linux"
-        else if (platform === "win32") kotlinPlatform = "win"
 
-        const supportedCombos = ["mac-x64", "mac-aarch64", "linux-x64", "linux-aarch64", "win-x64", "win-aarch64"]
+        const supportedCombos = ["mac-x64", "mac-aarch64", "linux-x64", "linux-aarch64"]
 
         const combo = `${kotlinPlatform}-${kotlinArch}`
 
@@ -1302,9 +1271,7 @@ export namespace LSPServer {
           })
         if (!ok) return
         await fs.rm(archivePath, { force: true })
-        if (process.platform !== "win32") {
-          await $`chmod +x ${launcherScript}`.quiet().nothrow()
-        }
+        await $`chmod +x ${launcherScript}`.quiet().nothrow()
         log.info("Installed Kotlin Language Server", { path: launcherScript })
       }
       if (!(await Filesystem.exists(launcherScript))) {
@@ -1408,20 +1375,12 @@ export namespace LSPServer {
         let lualsPlatform: string = platform
         if (platform === "darwin") lualsPlatform = "darwin"
         else if (platform === "linux") lualsPlatform = "linux"
-        else if (platform === "win32") lualsPlatform = "win32"
 
-        const ext = platform === "win32" ? "zip" : "tar.gz"
+        const ext = "tar.gz"
 
         assetName = `lua-language-server-${release.tag_name}-${lualsPlatform}-${lualsArch}.${ext}`
 
-        const supportedCombos = [
-          "darwin-arm64.tar.gz",
-          "darwin-x64.tar.gz",
-          "linux-x64.tar.gz",
-          "linux-arm64.tar.gz",
-          "win32-x64.zip",
-          "win32-ia32.zip",
-        ]
+        const supportedCombos = ["darwin-arm64.tar.gz", "darwin-x64.tar.gz", "linux-x64.tar.gz", "linux-arm64.tar.gz"]
 
         const assetSuffix = `${lualsPlatform}-${lualsArch}.${ext}`
         if (!supportedCombos.includes(assetSuffix)) {
@@ -1480,21 +1439,19 @@ export namespace LSPServer {
         await fs.rm(tempPath, { force: true })
 
         // Binary is located in bin/ subdirectory within the extracted archive
-        bin = path.join(installDir, "bin", "lua-language-server" + (platform === "win32" ? ".exe" : ""))
+        bin = path.join(installDir, "bin", "lua-language-server")
 
         if (!(await Filesystem.exists(bin))) {
           log.error("Failed to extract lua-language-server binary")
           return
         }
 
-        if (platform !== "win32") {
-          const ok = await $`chmod +x ${bin}`.quiet().catch((error) => {
-            log.error("Failed to set executable permission for lua-language-server binary", {
-              error,
-            })
+        const ok = await $`chmod +x ${bin}`.quiet().catch((error) => {
+          log.error("Failed to set executable permission for lua-language-server binary", {
+            error,
           })
-          if (!ok) return
-        }
+        })
+        if (!ok) return
 
         log.info(`installed lua-language-server`, { bin })
       }
@@ -1671,7 +1628,7 @@ export namespace LSPServer {
         const arch = process.arch
 
         const tfArch = arch === "arm64" ? "arm64" : "amd64"
-        const tfPlatform = platform === "win32" ? "windows" : platform
+        const tfPlatform = platform
 
         const builds = release.builds ?? []
         const build = builds.find((b) => b.arch === tfArch && b.os === tfPlatform)
@@ -1698,16 +1655,14 @@ export namespace LSPServer {
         if (!ok) return
         await fs.rm(tempPath, { force: true })
 
-        bin = path.join(Global.Path.bin, "terraform-ls" + (platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "terraform-ls")
 
         if (!(await Filesystem.exists(bin))) {
           log.error("Failed to extract terraform-ls binary")
           return
         }
 
-        if (platform !== "win32") {
-          await $`chmod +x ${bin}`.quiet().nothrow()
-        }
+        await $`chmod +x ${bin}`.quiet().nothrow()
 
         log.info(`installed terraform-ls`, { bin })
       }
@@ -1759,8 +1714,8 @@ export namespace LSPServer {
         const arch = process.arch
 
         const texArch = arch === "arm64" ? "aarch64" : "x86_64"
-        const texPlatform = platform === "darwin" ? "macos" : platform === "win32" ? "windows" : "linux"
-        const ext = platform === "win32" ? "zip" : "tar.gz"
+        const texPlatform = platform === "darwin" ? "macos" : "linux"
+        const ext = "tar.gz"
         const assetName = `texlab-${texArch}-${texPlatform}.${ext}`
 
         const assets = release.assets ?? []
@@ -1794,16 +1749,14 @@ export namespace LSPServer {
 
         await fs.rm(tempPath, { force: true })
 
-        bin = path.join(Global.Path.bin, "texlab" + (platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "texlab")
 
         if (!(await Filesystem.exists(bin))) {
           log.error("Failed to extract texlab binary")
           return
         }
 
-        if (platform !== "win32") {
-          await $`chmod +x ${bin}`.quiet().nothrow()
-        }
+        await $`chmod +x ${bin}`.quiet().nothrow()
 
         log.info("installed texlab", { bin })
       }
@@ -1879,9 +1832,6 @@ export namespace LSPServer {
     root: NearestRoot(["deps.edn", "project.clj", "shadow-cljs.edn", "bb.edn", "build.boot"]),
     async spawn(root) {
       let bin = Bun.which("clojure-lsp")
-      if (!bin && process.platform === "win32") {
-        bin = Bun.which("clojure-lsp.exe")
-      }
       if (!bin) {
         log.info("clojure-lsp not found, please install clojure-lsp first")
         return
@@ -1959,9 +1909,6 @@ export namespace LSPServer {
         if (platform === "darwin") {
           tinymistPlatform = "apple-darwin"
           ext = "tar.gz"
-        } else if (platform === "win32") {
-          tinymistPlatform = "pc-windows-msvc"
-          ext = "zip"
         } else {
           tinymistPlatform = "unknown-linux-gnu"
           ext = "tar.gz"
@@ -1999,16 +1946,14 @@ export namespace LSPServer {
 
         await fs.rm(tempPath, { force: true })
 
-        bin = path.join(Global.Path.bin, "tinymist" + (platform === "win32" ? ".exe" : ""))
+        bin = path.join(Global.Path.bin, "tinymist")
 
         if (!(await Filesystem.exists(bin))) {
           log.error("Failed to extract tinymist binary")
           return
         }
 
-        if (platform !== "win32") {
-          await $`chmod +x ${bin}`.quiet().nothrow()
-        }
+        await $`chmod +x ${bin}`.quiet().nothrow()
 
         log.info("installed tinymist", { bin })
       }
