@@ -3,7 +3,7 @@
     <picture>
       <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
       <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="Logo OpenCode">
+      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="Logo pfcode">
     </picture>
   </a>
 </p>
@@ -36,7 +36,7 @@
   <a href="README.bn.md">বাংলা</a>
 </p>
 
-[![OpenCode Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://jpfchang.org/pfcode)
+[![pfcode Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://jpfchang.org/pfcode)
 
 ---
 
@@ -44,7 +44,7 @@
 
 ```bash
 # macOS (Homebrew only)
-brew install anomalyco/tap/opencode # macOS only
+brew install anomalyco/tap/pfcode # macOS only
 
 # GNU/Linux (Ubuntu, Debian, Fedora, Guix only)
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
@@ -54,18 +54,18 @@ curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux |
 
 ### Application de bureau (BETA)
 
-OpenCode est aussi disponible en application de bureau. Téléchargez-la directement depuis la [page des releases](https://github.com/JohnThre/pfcode/releases) ou [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download).
+pfcode est aussi disponible en application de bureau. Téléchargez-la directement depuis la [page des releases](https://github.com/JohnThre/pfcode/releases) ou [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download).
 
 | Plateforme            | Téléchargement                        |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `opencode-desktop-darwin-x64.dmg`     |
-| Windows               | `opencode-desktop-windows-x64.exe`    |
+| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
+| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
+| Windows               | `pfcode-desktop-windows-x64.exe`    |
 | Linux                 | `.deb`, `.rpm`, ou AppImage           |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask opencode-desktop
+brew install --cask pfcode-desktop
 ```
 
 #### Répertoire d'installation
@@ -97,7 +97,7 @@ shasum -a 256 -c SHA256SUMS
 
 ### Agents
 
-OpenCode inclut deux agents intégrés que vous pouvez basculer avec la touche `Tab`.
+pfcode inclut deux agents intégrés que vous pouvez basculer avec la touche `Tab`.
 
 - **build** - Par défaut, agent avec accès complet pour le travail de développement
 - **plan** - Agent en lecture seule pour l'analyse et l'exploration du code
@@ -112,15 +112,15 @@ En savoir plus sur les [agents](https://jpfchang.org/pfcode/docs/agents).
 
 ### Documentation
 
-Pour plus d'informations sur la configuration d'OpenCode, [**consultez notre documentation**](https://jpfchang.org/pfcode/docs).
+Pour plus d'informations sur la configuration d'pfcode, [**consultez notre documentation**](https://jpfchang.org/pfcode/docs).
 
 ### Contribuer
 
-Si vous souhaitez contribuer à OpenCode, lisez nos [docs de contribution](./CONTRIBUTING.md) avant de soumettre une pull request.
+Si vous souhaitez contribuer à pfcode, lisez nos [docs de contribution](./CONTRIBUTING.md) avant de soumettre une pull request.
 
-### Construire avec OpenCode
+### Construire avec pfcode
 
-Si vous travaillez sur un projet lié à OpenCode et que vous utilisez "opencode" dans le nom du projet (par exemple, "opencode-dashboard" ou "opencode-mobile"), ajoutez une note dans votre README pour préciser qu'il n'est pas construit par l'équipe OpenCode et qu'il n'est pas affilié à nous.
+Si vous travaillez sur un projet lié à pfcode et que vous utilisez "pfcode" dans le nom du projet (par exemple, "pfcode-dashboard" ou "pfcode-mobile"), ajoutez une note dans votre README pour préciser qu'il n'est pas construit par l'équipe pfcode et qu'il n'est pas affilié à nous.
 
 ### FAQ
 
@@ -129,10 +129,10 @@ Si vous travaillez sur un projet lié à OpenCode et que vous utilisez "opencode
 C'est très similaire à Claude Code en termes de capacités. Voici les principales différences :
 
 - 100% open source
-- Pas couplé à un fournisseur. Nous recommandons les modèles proposés via [OpenCode Zen](https://jpfchang.org/pfcode/zen) ; OpenCode peut être utilisé avec Claude, OpenAI, Google ou même des modèles locaux. Au fur et à mesure que les modèles évoluent, les écarts se réduiront et les prix baisseront, donc être agnostique au fournisseur est important.
+- Pas couplé à un fournisseur. Nous recommandons les modèles proposés via [pfcode Zen](https://jpfchang.org/pfcode/zen) ; pfcode peut être utilisé avec Claude, OpenAI, Google ou même des modèles locaux. Au fur et à mesure que les modèles évoluent, les écarts se réduiront et les prix baisseront, donc être agnostique au fournisseur est important.
 - Support LSP prêt à l'emploi
-- Un focus sur la TUI. OpenCode est construit par des utilisateurs de neovim et les créateurs de [terminal.shop](https://terminal.shop) ; nous allons repousser les limites de ce qui est possible dans le terminal.
-- Architecture client/serveur. Cela permet par exemple de faire tourner OpenCode sur votre ordinateur tout en le pilotant à distance depuis une application mobile. Cela signifie que la TUI n'est qu'un des clients possibles.
+- Un focus sur la TUI. pfcode est construit par des utilisateurs de neovim et les créateurs de [terminal.shop](https://terminal.shop) ; nous allons repousser les limites de ce qui est possible dans le terminal.
+- Architecture client/serveur. Cela permet par exemple de faire tourner pfcode sur votre ordinateur tout en le pilotant à distance depuis une application mobile. Cela signifie que la TUI n'est qu'un des clients possibles.
 
 ---
 

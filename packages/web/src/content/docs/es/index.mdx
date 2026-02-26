@@ -1,15 +1,15 @@
 ---
 title: Introducción
-description: Comience con OpenCode.
+description: Comience con pfcode.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
 import config from "../../../../config.mjs"
 export const console = config.console
 
-[**OpenCode**](/) es un agente de codificación de IA de código abierto. Está disponible como interfaz basada en terminal, aplicación de escritorio o extensión IDE.
+[**pfcode**](/) es un agente de codificación de IA de código abierto. Está disponible como interfaz basada en terminal, aplicación de escritorio o extensión IDE.
 
-![OpenCode TUI con el tema opencode](../../../assets/lander/screenshot.png)
+![pfcode TUI con el tema pfcode](../../../assets/lander/screenshot.png)
 
 Empecemos.
 
@@ -17,7 +17,7 @@ Empecemos.
 
 #### Requisitos previos
 
-Para usar OpenCode en su terminal, necesitará:
+Para usar pfcode en su terminal, necesitará:
 
 1. Un emulador de terminal moderno como:
    - [WezTerm](https://wezterm.org), multiplataforma
@@ -34,7 +34,7 @@ Para usar OpenCode en su terminal, necesitará:
 Use the platform-specific supported installer:
 
 ```bash
-brew install anomalyco/tap/opencode
+brew install anomalyco/tap/pfcode
 ```
 
 macOS support is Homebrew-only.
@@ -61,12 +61,12 @@ shasum -a 256 -c SHA256SUMS
 ```
 ## Configuración
 
-Con OpenCode puedes usar cualquier proveedor LLM configurando sus claves API.
+Con pfcode puedes usar cualquier proveedor LLM configurando sus claves API.
 
-Si es nuevo en el uso de proveedores LLM, le recomendamos usar [OpenCode Zen](/docs/zen).
-Es una lista seleccionada de modelos que han sido probados y verificados por el equipo de OpenCode.
+Si es nuevo en el uso de proveedores LLM, le recomendamos usar [pfcode Zen](/docs/zen).
+Es una lista seleccionada de modelos que han sido probados y verificados por el equipo de pfcode.
 
-1. Ejecute el comando `/connect` en TUI, seleccione opencode y diríjase a [opencode.ai/auth](https://opencode.ai/auth).
+1. Ejecute el comando `/connect` en TUI, seleccione pfcode y diríjase a [opencode.ai/auth](https://opencode.ai/auth).
 
    ```txt
    /connect
@@ -96,33 +96,33 @@ quieres trabajar.
 cd /path/to/project
 ```
 
-Y ejecute OpenCode.
+Y ejecute pfcode.
 
 ```bash
-opencode
+pfcode
 ```
 
-A continuación, inicialice OpenCode para el proyecto ejecutando el siguiente comando.
+A continuación, inicialice pfcode para el proyecto ejecutando el siguiente comando.
 
 ```bash frame="none"
 /init
 ```
 
-Esto hará que OpenCode analice su proyecto y cree un archivo `AGENTS.md` en
+Esto hará que pfcode analice su proyecto y cree un archivo `AGENTS.md` en
 la raíz del proyecto.
 
 :::tip
 Debes enviar el archivo `AGENTS.md` de tu proyecto a Git.
 :::
 
-Esto ayuda a OpenCode a comprender la estructura del proyecto y los patrones de codificación.
+Esto ayuda a pfcode a comprender la estructura del proyecto y los patrones de codificación.
 usado.
 
 ---
 
 ## Usar
 
-Ahora está listo para usar OpenCode para trabajar en su proyecto. No dudes en preguntarle
+Ahora está listo para usar pfcode para trabajar en su proyecto. No dudes en preguntarle
 ¡cualquier cosa!
 
 Si es nuevo en el uso de un agente de codificación de IA, aquí hay algunos ejemplos que podrían
@@ -132,7 +132,7 @@ ayuda.
 
 ### Hacer preguntas
 
-Puede pedirle a OpenCode que le explique el código base.
+Puede pedirle a pfcode que le explique el código base.
 
 :::tip
 Utilice la tecla `@` para realizar una búsqueda aproximada de archivos en el proyecto.
@@ -148,11 +148,11 @@ Esto es útil si hay una parte del código base en la que no trabajaste.
 
 ### Agregar funciones
 
-Puede pedirle a OpenCode que agregue nuevas funciones a su proyecto. Aunque primero recomendamos pedirle que cree un plan.
+Puede pedirle a pfcode que agregue nuevas funciones a su proyecto. Aunque primero recomendamos pedirle que cree un plan.
 
 1. **Crea un plan**
 
-   OpenCode tiene un _Modo Plan_ que desactiva su capacidad para realizar cambios y
+   pfcode tiene un _Modo Plan_ que desactiva su capacidad para realizar cambios y
    en su lugar, sugiera _cómo_ implementará la función.
 
    Cambie a él usando la tecla **Tab**. Verás un indicador para esto en la esquina inferior derecha.
@@ -169,11 +169,11 @@ Puede pedirle a OpenCode que agregue nuevas funciones a su proyecto. Aunque prim
    From this screen, the user can undelete a note or permanently delete it.
    ```
 
-   Quiere darle a OpenCode suficientes detalles para entender lo que quiere. ayuda
+   Quiere darle a pfcode suficientes detalles para entender lo que quiere. ayuda
    hablar con él como si estuviera hablando con un desarrollador junior de su equipo.
 
    :::tip
-   Dale a OpenCode mucho contexto y ejemplos para ayudarlo a comprender lo que
+   Dale a pfcode mucho contexto y ejemplos para ayudarlo a comprender lo que
    desear.
    :::
 
@@ -190,7 +190,7 @@ Puede pedirle a OpenCode que agregue nuevas funciones a su proyecto. Aunque prim
    Arrastre y suelte imágenes en la terminal para agregarlas al mensaje.
    :::
 
-   OpenCode puede escanear cualquier imagen que le proporcione y agregarla al mensaje. Puede
+   pfcode puede escanear cualquier imagen que le proporcione y agregarla al mensaje. Puede
    Haga esto arrastrando y soltando una imagen en la terminal.
 
 3. **Crea la función**
@@ -212,7 +212,7 @@ Puede pedirle a OpenCode que agregue nuevas funciones a su proyecto. Aunque prim
 
 ### Realizar cambios
 
-Para cambios más sencillos, puede pedirle a OpenCode que lo construya directamente.
+Para cambios más sencillos, puede pedirle a pfcode que lo construya directamente.
 sin tener que revisar el plan primero.
 
 ```txt frame="none" "@packages/functions/src/settings.ts" "@packages/functions/src/notes.ts"
@@ -221,14 +221,14 @@ handled in the /notes route in @packages/functions/src/notes.ts and implement
 the same logic in @packages/functions/src/settings.ts
 ```
 
-Desea asegurarse de proporcionar una buena cantidad de detalles para que OpenCode tome la decisión correcta.
+Desea asegurarse de proporcionar una buena cantidad de detalles para que pfcode tome la decisión correcta.
 cambios.
 
 ---
 
 ### Deshacer cambios
 
-Digamos que le pides a OpenCode que haga algunos cambios.
+Digamos que le pides a pfcode que haga algunos cambios.
 
 ```txt frame="none" "@packages/functions/src/api/index.ts"
 Can you refactor the function in @packages/functions/src/api/index.ts?
@@ -241,14 +241,14 @@ usando el comando `/undo`.
 /undo
 ```
 
-OpenCode ahora revertirá los cambios que realizó y mostrará su mensaje original
+pfcode ahora revertirá los cambios que realizó y mostrará su mensaje original
 de nuevo.
 
 ```txt frame="none" "@packages/functions/src/api/index.ts"
 Can you refactor the function in @packages/functions/src/api/index.ts?
 ```
 
-Desde aquí puedes modificar el mensaje y pedirle a OpenCode que vuelva a intentarlo.
+Desde aquí puedes modificar el mensaje y pedirle a pfcode que vuelva a intentarlo.
 
 :::tip
 Puede ejecutar `/undo` varias veces para deshacer varios cambios.
@@ -264,7 +264,7 @@ O **puedes rehacer** los cambios usando el comando `/redo`.
 
 ## Compartir
 
-Las conversaciones que tengas con OpenCode pueden ser [compartidas con tu
+Las conversaciones que tengas con pfcode pueden ser [compartidas con tu
 equipo](/docs/share).
 
 ```bash frame="none"
@@ -277,12 +277,12 @@ Esto creará un enlace a la conversación actual y lo copiará en su portapapele
 Las conversaciones no se comparten de forma predeterminada.
 :::
 
-Aquí hay una [conversación de ejemplo](https://opencode.ai/s/4XP1fce5) con OpenCode.
+Aquí hay una [conversación de ejemplo](https://opencode.ai/s/4XP1fce5) con pfcode.
 
 ---
 
 ## Personalizar
 
-¡Y eso es todo! Ahora eres un profesional en el uso de OpenCode.
+¡Y eso es todo! Ahora eres un profesional en el uso de pfcode.
 
-Para personalizarlo, recomendamos [elegir un tema](/docs/themes), [personalizar las combinaciones de teclas](/docs/keybinds), [configurar formateadores de código](/docs/formatters), [crear comandos personalizados](/docs/commands) o jugar con la [configuración OpenCode](/docs/config).
+Para personalizarlo, recomendamos [elegir un tema](/docs/themes), [personalizar las combinaciones de teclas](/docs/keybinds), [configurar formateadores de código](/docs/formatters), [crear comandos personalizados](/docs/commands) o jugar con la [configuración pfcode](/docs/config).
