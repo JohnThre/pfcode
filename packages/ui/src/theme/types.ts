@@ -27,6 +27,8 @@ export interface DesktopTheme {
   $schema?: string
   name: string
   id: string
+  author?: string
+  authorUrl?: string
   light: ThemeVariant
   dark: ThemeVariant
 }
