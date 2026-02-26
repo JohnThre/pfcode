@@ -14,6 +14,28 @@ import { Filesystem } from "../util/filesystem"
 export namespace ModelsDev {
   const log = Log.create({ service: "models.dev" })
   const filepath = path.join(Global.Path.cache, "models.json")
+  const BLOCKED_PROVIDER_IDS = new Set([
+    "alibaba",
+    "alibaba-cn",
+    "deepseek",
+    "iflowcn",
+    "kimi-for-coding",
+    "minimax",
+    "minimax-cn",
+    "minimax-cn-coding-plan",
+    "minimax-coding-plan",
+    "modelscope",
+    "moonshotai",
+    "moonshotai-cn",
+    "siliconflow",
+    "siliconflow-cn",
+    "xiaomi",
+    "zai",
+    "zai-coding-plan",
+    "zhipuai",
+    "zhipuai-coding-plan",
+  ])
+  const BLOCKED_MODEL_FAMILIES = ["deepseek", "glm", "kimi", "minimax", "qwen"]
 
   export const Model = z.object({
     id: z.string(),
@@ -81,6 +103,32 @@ export namespace ModelsDev {
 
   export type Provider = z.infer<typeof Provider>
 
+  function isMainlandProvider(provider: Provider) {
+    return BLOCKED_PROVIDER_IDS.has(provider.id)
+  }
+
+  function isMainlandModel(model: Model) {
+    const id = model.id.toLowerCase()
+    const name = model.name.toLowerCase()
+    const family = model.family?.toLowerCase() ?? ""
+    return BLOCKED_MODEL_FAMILIES.some((token) => id.includes(token) || name.includes(token) || family.includes(token))
+  }
+
+  function filterMainland(input: Record<string, Provider>) {
+    return Object.fromEntries(
+      Object.entries(input)
+        .map(([providerID, provider]) => {
+          if (isMainlandProvider(provider)) return undefined
+          const models = Object.fromEntries(
+            Object.entries(provider.models).filter(([, model]) => !isMainlandModel(model)),
+          )
+          if (Object.keys(models).length === 0) return undefined
+          return [providerID, { ...provider, models }] as const
+        })
+        .filter((item): item is [string, Provider] => Boolean(item)),
+    )
+  }
+
   function url() {
     return Flag.PFCODE_MODELS_URL || "https://models.dev"
   }
@@ -100,7 +148,7 @@ export namespace ModelsDev {
 
   export async function get() {
     const result = await Data()
-    return result as Record<string, Provider>
+    return filterMainland(result as Record<string, Provider>)
   }
 
   export async function refresh() {
