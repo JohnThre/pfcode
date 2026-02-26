@@ -437,7 +437,7 @@ Ili ga dodajte na svoj bash profil:
    └ enter
 ```
 
-4. Pokrenite naredbu `/models` da odaberete model kao što je _Qwen 3 Coder 480B_.
+4. Pokrenite naredbu `/models` da odaberete model kao što je _Claude Sonnet 4_.
 
 ```txt
    /models
@@ -522,7 +522,7 @@ Također možete dodati modele kroz svoju opencode konfiguraciju.
    └ enter
 ```
 
-4. Pokrenite naredbu `/models` da odaberete model kao što je _Kimi K2 Instruct_.
+4. Pokrenite naredbu `/models` da odaberete model kao što je _Claude Sonnet 4_.
 
 ```txt
    /models
@@ -530,32 +530,6 @@ Također možete dodati modele kroz svoju opencode konfiguraciju.
 
 ---
 
-### DeepSeek
-
-1. Idite na [DeepSeek konzolu](https://platform.deepseek.com/), kreirajte nalog i kliknite na **Kreiraj novi API ključ**.
-
-2. Pokrenite naredbu `/connect` i potražite **DeepSeek**.
-
-```txt
-   /connect
-```
-
-3. Unesite svoj DeepSeek API ključ.
-
-```txt
-   ┌ API key
-   │
-   │
-   └ enter
-```
-
-4. Pokrenite naredbu `/models` da odaberete DeepSeek model kao što je _DeepSeek Reasoner_.
-
-```txt
-   /models
-```
-
----
 
 ### Deep Infra
 
@@ -630,7 +604,7 @@ Također možete dodati modele kroz svoju opencode konfiguraciju.
    └ enter
 ```
 
-4. Pokrenite naredbu `/models` da odaberete model kao što je _Kimi K2 Instruct_.
+4. Pokrenite naredbu `/models` da odaberete model kao što je _Claude Sonnet 4_.
 
 ```txt
    /models
@@ -918,7 +892,7 @@ Regija `global` poboljšava dostupnost i smanjuje greške bez dodatnih troškova
    └ enter
 ```
 
-4. Pokrenite naredbu `/models` da odaberete model kao što je _Kimi-K2-Instruct_ ili _GLM-4.6_.
+4. Pokrenite naredbu `/models` da odaberete model kao što je _Claude Sonnet 4_ ili _Claude Sonnet 4_.
 
 ```txt
    /models
@@ -1054,8 +1028,8 @@ Možete konfigurirati opencode za korištenje lokalnih modela putem [llama.cpp's
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1140,61 +1114,7 @@ U ovom primjeru:
 
 ---
 
-### Moonshot AI
 
-Da biste koristili Kimi K2 iz Moonshot AI:
-
-1. Idite na [Moonshot AI konzolu](https://platform.moonshot.ai/console), kreirajte nalog i kliknite na **Kreiraj API ključ**.
-
-2. Pokrenite naredbu `/connect` i potražite **Moonshot AI**.
-
-```txt
-   /connect
-```
-
-3. Unesite svoj Moonshot API ključ.
-
-```txt
-   ┌ API key
-   │
-   │
-   └ enter
-```
-
-4. Pokrenite naredbu `/models` da odaberete _Kimi K2_.
-
-```txt
-   /models
-```
-
----
-
-### MiniMax
-
-1. Prijeđite na [MiniMax API konzolu](https://platform.minimax.io/login), kreirajte račun i generirajte API ključ.
-
-2. Pokrenite naredbu `/connect` i potražite **MiniMax**.
-
-```txt
-   /connect
-```
-
-3. Unesite svoj MiniMax API ključ.
-
-```txt
-   ┌ API key
-   │
-   │
-   └ enter
-```
-
-4. Pokrenite naredbu `/models` da odaberete model kao što je _M2.1_.
-
-```txt
-   /models
-```
-
----
 
 ### Nebius Token Factory
 
@@ -1215,7 +1135,7 @@ Da biste koristili Kimi K2 iz Moonshot AI:
    └ enter
 ```
 
-4. Pokrenite naredbu `/models` da odaberete model kao što je _Kimi K2 Instruct_.
+4. Pokrenite naredbu `/models` da odaberete model kao što je _Claude Sonnet 4_.
 
 ```txt
    /models
@@ -1358,7 +1278,7 @@ OpenCode Zen je lista testiranih i verifikovanih modela koju je obezbedio OpenCo
    └ enter
 ```
 
-4. Pokrenite naredbu `/models` da odaberete model kao što je _Qwen 3 Coder 480B_.
+4. Pokrenite naredbu `/models` da odaberete model kao što je _Claude Sonnet 4_.
 
 ```txt
    /models
@@ -1414,7 +1334,7 @@ Također možete dodati dodatne modele putem vaše opencode konfiguracije.
   "provider": {
     "openrouter": {
       "models": {
-        "moonshotai/kimi-k2": {
+        "anthropic/claude-sonnet-4": {
           "options": {
             "provider": {
               "order": ["baseten"],
@@ -1560,7 +1480,7 @@ Da biste koristili [Scaleway Generative APIs](https://www.scaleway.com/en/docs/g
    └ enter
 ```
 
-4. Pokrenite naredbu `/models` da odaberete model kao što je _Kimi K2 Instruct_.
+4. Pokrenite naredbu `/models` da odaberete model kao što je _Claude Sonnet 4_.
 
 ```txt
    /models
@@ -1678,34 +1598,6 @@ Neke korisne opcije rutiranja:
 
 ---
 
-### Z.AI
-
-1. Idite na [Z.AI API konzolu](https://z.ai/manage-apikey/apikey-list), kreirajte nalog i kliknite na **Kreiraj novi API ključ**.
-
-2. Pokrenite naredbu `/connect` i potražite **Z.AI**.
-
-```txt
-   /connect
-```
-
-Ako ste pretplaćeni na **GLM plan kodiranja**, odaberite **Z.AI plan kodiranja**.
-
-3. Unesite svoj Z.AI API ključ.
-
-```txt
-   ┌ API key
-   │
-   │
-   └ enter
-```
-
-4. Pokrenite naredbu `/models` da odaberete model kao što je _GLM-4.7_.
-
-```txt
-   /models
-```
-
----
 
 ### ZenMux
 

@@ -443,7 +443,7 @@ If you encounter "I'm sorry, but I cannot assist with that request" errors, try 
    └ enter
    ```
 
-4. Run the `/models` command to select a model like _Qwen 3 Coder 480B_.
+4. Run the `/models` command to select a model like _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -528,7 +528,7 @@ Cloudflare AI Gateway lets you access models from OpenAI, Anthropic, Workers AI,
    └ enter
    ```
 
-4. Run the `/models` command to select a model like _Kimi K2 Instruct_.
+4. Run the `/models` command to select a model like _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -536,32 +536,6 @@ Cloudflare AI Gateway lets you access models from OpenAI, Anthropic, Workers AI,
 
 ---
 
-### DeepSeek
-
-1. Head over to the [DeepSeek console](https://platform.deepseek.com/), create an account, and click **Create new API key**.
-
-2. Run the `/connect` command and search for **DeepSeek**.
-
-   ```txt
-   /connect
-   ```
-
-3. Enter your DeepSeek API key.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Run the `/models` command to select a DeepSeek model like _DeepSeek Reasoner_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -636,7 +610,7 @@ Cloudflare AI Gateway lets you access models from OpenAI, Anthropic, Workers AI,
    └ enter
    ```
 
-4. Run the `/models` command to select a model like _Kimi K2 Instruct_.
+4. Run the `/models` command to select a model like _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -920,7 +894,7 @@ The `global` region improves availability and reduces errors at no extra cost. U
    └ enter
    ```
 
-4. Run the `/models` command to select a model like _Kimi-K2-Instruct_ or _GLM-4.6_.
+4. Run the `/models` command to select a model like _Claude Sonnet 4_ or _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1056,8 +1030,8 @@ You can configure opencode to use local models through [llama.cpp's](https://git
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1142,61 +1116,7 @@ In this example:
 
 ---
 
-### Moonshot AI
 
-To use Kimi K2 from Moonshot AI:
-
-1. Head over to the [Moonshot AI console](https://platform.moonshot.ai/console), create an account, and click **Create API key**.
-
-2. Run the `/connect` command and search for **Moonshot AI**.
-
-   ```txt
-   /connect
-   ```
-
-3. Enter your Moonshot API key.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Run the `/models` command to select _Kimi K2_.
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. Head over to the [MiniMax API Console](https://platform.minimax.io/login), create an account, and generate an API key.
-
-2. Run the `/connect` command and search for **MiniMax**.
-
-   ```txt
-   /connect
-   ```
-
-3. Enter your MiniMax API key.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Run the `/models` command to select a model like _M2.1_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1217,7 +1137,7 @@ To use Kimi K2 from Moonshot AI:
    └ enter
    ```
 
-4. Run the `/models` command to select a model like _Kimi K2 Instruct_.
+4. Run the `/models` command to select a model like _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1360,7 +1280,7 @@ OpenCode Zen is a list of tested and verified models provided by the OpenCode te
    └ enter
    ```
 
-4. Run the `/models` command to select a model like _Qwen 3 Coder 480B_.
+4. Run the `/models` command to select a model like _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1416,7 +1336,7 @@ OpenCode Zen is a list of tested and verified models provided by the OpenCode te
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1489,7 +1409,7 @@ SAP AI Core provides access to 40+ models from OpenAI, Anthropic, Google, Amazon
 
 ### STACKIT
 
-STACKIT AI Model Serving provides fully managed soverign hosting environment for AI models, focusing on LLMs like Llama, Mistral, and Qwen, with maximum data sovereignty on European infrastructure.
+STACKIT AI Model Serving provides fully managed soverign hosting environment for AI models, focusing on LLMs like Llama and Mistral, with maximum data sovereignty on European infrastructure.
 
 1. Head over to [STACKIT Portal](https://portal.stackit.cloud), navigate to **AI Model Serving**, and create an auth token for your project.
 
@@ -1512,7 +1432,7 @@ STACKIT AI Model Serving provides fully managed soverign hosting environment for
    └ enter
    ```
 
-4. Run the `/models` command to select from available models like _Qwen3-VL 235B_ or _Llama 3.3 70B_.
+4. Run the `/models` command to select from available models like _Llama 3.3 70B_ or _Llama 3.3 70B_.
 
    ```txt
    /models
@@ -1595,7 +1515,7 @@ To use [Scaleway Generative APIs](https://www.scaleway.com/en/docs/generative-ap
    └ enter
    ```
 
-4. Run the `/models` command to select a model like _Kimi K2 Instruct_.
+4. Run the `/models` command to select a model like _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1713,34 +1633,6 @@ Some useful routing options:
 
 ---
 
-### Z.AI
-
-1. Head over to the [Z.AI API console](https://z.ai/manage-apikey/apikey-list), create an account, and click **Create a new API key**.
-
-2. Run the `/connect` command and search for **Z.AI**.
-
-   ```txt
-   /connect
-   ```
-
-   If you are subscribed to the **GLM Coding Plan**, select **Z.AI Coding Plan**.
-
-3. Enter your Z.AI API key.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Run the `/models` command to select a model like _GLM-4.7_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### ZenMux
 

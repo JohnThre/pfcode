@@ -502,7 +502,7 @@ export const dict = {
     "이 워크스페이스의 다른 멤버가 이미 OpenCode Lite를 구독 중입니다. 워크스페이스당 한 명의 멤버만 구독할 수 있습니다.",
   "workspace.lite.promo.title": "OpenCode Lite",
   "workspace.lite.promo.description":
-    "월 $10의 넉넉한 사용 한도로 최고의 오픈 모델인 Kimi K2.5, GLM-5, MiniMax M2.5에 액세스하세요.",
+    "월 $10의 넉넉한 사용 한도로 최고의 오픈 모델인 GPT 5.2, Claude Sonnet 4.5, Gemini 3 Pro에 액세스하세요.",
   "workspace.lite.promo.subscribe": "Lite 구독하기",
   "workspace.lite.promo.subscribing": "리디렉션 중...",
 

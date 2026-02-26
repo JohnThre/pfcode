@@ -434,7 +434,7 @@ OpenCode Zen คือรายชื่อโมเดลที่จัดท�
    └ enter
    ```
 
-4. รันคำสั่ง `/models` เพื่อเลือกรุ่นเช่น _Qwen 3 Coder 480B_
+4. รันคำสั่ง `/models` เพื่อเลือกรุ่นเช่น _Claude Sonnet 4_
 
    ```txt
    /models
@@ -519,7 +519,7 @@ Cloudflare AI Gateway ช่วยให้คุณเข้าถึงโม�
    └ enter
    ```
 
-4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Kimi K2 Instruct_
+4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Claude Sonnet 4_
 
    ```txt
    /models
@@ -527,32 +527,6 @@ Cloudflare AI Gateway ช่วยให้คุณเข้าถึงโม�
 
 ---
 
-### DeepSeek
-
-1. ไปที่ [คอนโซล DeepSeek](https://platform.deepseek.com/) สร้างบัญชี แล้วคลิก **สร้างคีย์ API ใหม่**
-
-2. รันคำสั่ง `/connect` และค้นหา **DeepSeek**
-
-   ```txt
-   /connect
-   ```
-
-3. ป้อนคีย์ DeepSeek API ของคุณ
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. รันคำสั่ง `/models` เพื่อเลือกโมเดล DeepSeek เช่น _DeepSeek Reasoner_
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -627,7 +601,7 @@ Cloudflare AI Gateway ช่วยให้คุณเข้าถึงโม�
    └ enter
    ```
 
-4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Kimi K2 Instruct_
+4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Claude Sonnet 4_
 
    ```txt
    /models
@@ -914,7 +888,7 @@ subscription](https://github.com/features/copilot/plans) เพื่อใช�
    └ enter
    ```
 
-4. รันคำสั่ง `/models` เพื่อเลือกโมเดล เช่น _Kimi-K2-Instruct_ หรือ _GLM-4.6_
+4. รันคำสั่ง `/models` เพื่อเลือกโมเดล เช่น _Claude Sonnet 4_ หรือ _Claude Sonnet 4_
 
    ```txt
    /models
@@ -1050,8 +1024,8 @@ npm install -g opencode-helicone-session
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1136,61 +1110,7 @@ IO.NET มี 17 โมเดลที่ได้รับการปรับ
 
 ---
 
-### Moonshot AI
 
-วิธีใช้ Kimi K2 จาก Moonshot AI:
-
-1. ไปที่ [Moonshot AI console](https://platform.moonshot.ai/console) สร้างบัญชี แล้วคลิก **Create API Key**
-
-2. รันคำสั่ง `/connect` และค้นหา **Moonshot AI**
-
-   ```txt
-   /connect
-   ```
-
-3. ป้อนคีย์ Moonshot API ของคุณ
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. รันคำสั่ง `/models` เพื่อเลือก _Kimi K2_
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. ไปที่ [MiniMax API Console](https://platform.minimax.io/login) สร้างบัญชี และสร้างคีย์ API
-
-2. เรียกใช้คำสั่ง `/connect` และค้นหา **MiniMax**
-
-   ```txt
-   /connect
-   ```
-
-3. ป้อนคีย์ MiniMax API ของคุณ
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. รันคำสั่ง `/models` เพื่อเลือกรุ่นเช่น _M2.1_
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1211,7 +1131,7 @@ IO.NET มี 17 โมเดลที่ได้รับการปรับ
    └ enter
    ```
 
-4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Kimi K2 Instruct_
+4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Claude Sonnet 4_
 
    ```txt
    /models
@@ -1354,7 +1274,7 @@ OpenCode Zen คือรายการโมเดลที่ได้รั�
    └ enter
    ```
 
-4. รันคำสั่ง `/models` เพื่อเลือกรุ่นเช่น _Qwen 3 Coder 480B_
+4. รันคำสั่ง `/models` เพื่อเลือกรุ่นเช่น _Claude Sonnet 4_
 
    ```txt
    /models
@@ -1410,7 +1330,7 @@ OpenCode Zen คือรายการโมเดลที่ได้รั�
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1556,7 +1476,7 @@ SAP AI Core ให้การเข้าถึงโมเดลมากก�
    └ enter
    ```
 
-4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Kimi K2 Instruct_
+4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Claude Sonnet 4_
 
    ```txt
    /models
@@ -1667,35 +1587,6 @@ Vercel AI Gateway ช่วยให้คุณเข้าถึงโมเ�
    ```
 
 4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _Grok Beta_
-
-   ```txt
-   /models
-   ```
-
----
-
-### ซี.เอ.ไอ
-
-1. ไปที่ [Z.AI API console](https://z.ai/manage-apikey/apikey-list) สร้างบัญชี และคลิก **สร้างคีย์ API ใหม่**
-
-2. รันคำสั่ง `/connect` และค้นหา **Z.AI**
-
-   ```txt
-   /connect
-   ```
-
-   หากคุณสมัครสมาชิก **GLM Coding Plan** ให้เลือก **Z.AI Coding Plan**
-
-3. ป้อนคีย์ Z.AI API ของคุณ
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. รันคำสั่ง `/models` เพื่อเลือกโมเดลเช่น _GLM-4.7_
 
    ```txt
    /models

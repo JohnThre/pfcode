@@ -509,7 +509,7 @@ export const dict = {
     "Bu çalışma alanındaki başka bir üye zaten OpenCode Lite abonesi. Çalışma alanı başına yalnızca bir üye abone olabilir.",
   "workspace.lite.promo.title": "OpenCode Lite",
   "workspace.lite.promo.description":
-    "Ayda $10 karşılığında cömert kullanım limitleriyle en iyi açık modellere — Kimi K2.5, GLM-5 ve MiniMax M2.5 — erişin.",
+    "Ayda $10 karşılığında cömert kullanım limitleriyle en iyi açık modellere — GPT 5.2, Claude Sonnet 4.5 ve Gemini 3 Pro — erişin.",
   "workspace.lite.promo.subscribe": "Lite'a Abone Ol",
   "workspace.lite.promo.subscribing": "Yönlendiriliyor...",
 

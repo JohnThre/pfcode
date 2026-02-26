@@ -429,7 +429,7 @@ OpenCode Zen 是由 OpenCode 團隊提供的模型列表，這些模型已經過
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Qwen 3 Coder 480B_。
+4. 執行 `/models` 指令選擇模型，例如 _Claude Sonnet 4_。
 
    ```txt
    /models
@@ -514,7 +514,7 @@ Cloudflare AI Gateway 允許您透過統一端點存取來自 OpenAI、Anthropic
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Kimi K2 Instruct_。
+4. 執行 `/models` 指令選擇模型，例如 _Claude Sonnet 4_。
 
    ```txt
    /models
@@ -522,32 +522,6 @@ Cloudflare AI Gateway 允許您透過統一端點存取來自 OpenAI、Anthropic
 
 ---
 
-### DeepSeek
-
-1. 前往 [DeepSeek 控制台](https://platform.deepseek.com/)，建立帳號並點擊 **Create new API key**。
-
-2. 執行 `/connect` 指令並搜尋 **DeepSeek**。
-
-   ```txt
-   /connect
-   ```
-
-3. 輸入您的 DeepSeek API 金鑰。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. 執行 `/models` 指令選擇 DeepSeek 模型，例如 _DeepSeek Reasoner_。
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -622,7 +596,7 @@ Cloudflare AI Gateway 允許您透過統一端點存取來自 OpenAI、Anthropic
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Kimi K2 Instruct_。
+4. 執行 `/models` 指令選擇模型，例如 _Claude Sonnet 4_。
 
    ```txt
    /models
@@ -898,7 +872,7 @@ export GITLAB_OAUTH_CLIENT_ID=your_application_id_here
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Kimi-K2-Instruct_ 或 _GLM-4.6_。
+4. 執行 `/models` 指令選擇模型，例如 _Claude Sonnet 4_ 或 _Claude Sonnet 4_。
 
    ```txt
    /models
@@ -1034,8 +1008,8 @@ npm install -g opencode-helicone-session
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1120,61 +1094,7 @@ IO.NET 提供 17 個針對不同使用情境最佳化的模型：
 
 ---
 
-### Moonshot AI
 
-要使用 Moonshot AI 的 Kimi K2：
-
-1. 前往 [Moonshot AI 控制台](https://platform.moonshot.ai/console)，建立帳號並點擊 **Create API key**。
-
-2. 執行 `/connect` 指令並搜尋 **Moonshot AI**。
-
-   ```txt
-   /connect
-   ```
-
-3. 輸入您的 Moonshot API 金鑰。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. 執行 `/models` 指令選擇 _Kimi K2_。
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. 前往 [MiniMax API 控制台](https://platform.minimax.io/login)，建立帳號並產生 API 金鑰。
-
-2. 執行 `/connect` 指令並搜尋 **MiniMax**。
-
-   ```txt
-   /connect
-   ```
-
-3. 輸入您的 MiniMax API 金鑰。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. 執行 `/models` 指令選擇模型，例如 _M2.1_。
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1195,7 +1115,7 @@ IO.NET 提供 17 個針對不同使用情境最佳化的模型：
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Kimi K2 Instruct_。
+4. 執行 `/models` 指令選擇模型，例如 _Claude Sonnet 4_。
 
    ```txt
    /models
@@ -1337,7 +1257,7 @@ OpenCode Zen 是由 OpenCode 團隊提供的經過測試和驗證的模型列表
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Qwen 3 Coder 480B_。
+4. 執行 `/models` 指令選擇模型，例如 _Claude Sonnet 4_。
 
    ```txt
    /models
@@ -1393,7 +1313,7 @@ OpenCode Zen 是由 OpenCode 團隊提供的經過測試和驗證的模型列表
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1466,7 +1386,7 @@ SAP AI Core 透過統一平台提供對來自 OpenAI、Anthropic、Google、Amaz
 
 ### STACKIT
 
-STACKIT AI Model Serving 提供完全託管的主權託管環境，專注於 Llama、Mistral 和 Qwen 等大語言模型，在歐洲基礎設施上實現最大程度的資料主權。
+STACKIT AI Model Serving 提供完全託管的主權託管環境，專注於 Llama 和 Mistral 等大語言模型，在歐洲基礎設施上實現最大程度的資料主權。
 
 1. 前往 [STACKIT Portal](https://portal.stackit.cloud)，導覽到 **AI Model Serving**，為您的專案建立認證權杖。
 
@@ -1489,7 +1409,7 @@ STACKIT AI Model Serving 提供完全託管的主權託管環境，專注於 Lla
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Qwen3-VL 235B_ 或 _Llama 3.3 70B_。
+4. 執行 `/models` 指令選擇模型，例如 _Llama 3.3 70B_ 或 _Llama 3.3 70B_。
 
    ```txt
    /models
@@ -1572,7 +1492,7 @@ STACKIT AI Model Serving 提供完全託管的主權託管環境，專注於 Lla
    └ enter
    ```
 
-4. 執行 `/models` 指令選擇模型，例如 _Kimi K2 Instruct_。
+4. 執行 `/models` 指令選擇模型，例如 _Claude Sonnet 4_。
 
    ```txt
    /models
@@ -1690,34 +1610,6 @@ Vercel AI Gateway 允許您透過統一端點存取來自 OpenAI、Anthropic、G
 
 ---
 
-### Z.AI
-
-1. 前往 [Z.AI API 控制台](https://z.ai/manage-apikey/apikey-list)，建立帳號並點擊 **Create a new API key**。
-
-2. 執行 `/connect` 指令並搜尋 **Z.AI**。
-
-   ```txt
-   /connect
-   ```
-
-   如果您訂閱了 **GLM Coding Plan**，請選擇 **Z.AI Coding Plan**。
-
-3. 輸入您的 Z.AI API 金鑰。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. 執行 `/models` 指令選擇模型，例如 _GLM-4.7_。
-
-   ```txt
-   /models
-   ```
-
----
 
 ### ZenMux
 

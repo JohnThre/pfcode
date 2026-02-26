@@ -436,7 +436,7 @@ Veya zaten bir API anahtarınız varsa **API Anahtarını Manuel Olarak Girin** 
    └ enter
    ```
 
-4. _Qwen 3 Coder 480B_ gibi bir model seçmek için `/models` komutunu çalıştırın.
+4. _Claude Sonnet 4_ gibi bir model seçmek için `/models` komutunu çalıştırın.
 
    ```txt
    /models
@@ -521,7 +521,7 @@ Cloudflare AI Gateway, OpenAI, Anthropic, Workers AI ve daha fazlasındaki model
    └ enter
    ```
 
-4. _Kimi K2 Instruct_ gibi bir model seçmek için `/models` komutunu çalıştırın.
+4. _Claude Sonnet 4_ gibi bir model seçmek için `/models` komutunu çalıştırın.
 
    ```txt
    /models
@@ -529,32 +529,6 @@ Cloudflare AI Gateway, OpenAI, Anthropic, Workers AI ve daha fazlasındaki model
 
 ---
 
-### DeepSeek
-
-1. [DeepSeek console](https://platform.deepseek.com/)'a gidin, bir hesap oluşturun ve **Yeni API anahtarı oluştur**'a tıklayın.
-
-2. `/connect` komutunu çalıştırın ve **DeepSeek**'i arayın.
-
-   ```txt
-   /connect
-   ```
-
-3. DeepSeek API anahtarınızı girin.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. _DeepSeek Reasoner_ gibi bir DeepSeek modeli seçmek için `/models` komutunu çalıştırın.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -629,7 +603,7 @@ Cloudflare AI Gateway, OpenAI, Anthropic, Workers AI ve daha fazlasındaki model
    └ enter
    ```
 
-4. _Kimi K2 Instruct_ gibi bir model seçmek için `/models` komutunu çalıştırın.
+4. _Claude Sonnet 4_ gibi bir model seçmek için `/models` komutunu çalıştırın.
 
    ```txt
    /models
@@ -914,7 +888,7 @@ Google Vertex AI'yi opencode ile kullanmak için:
    └ enter
    ```
 
-4. _Kimi-K2-Instruct_ veya _GLM-4.6_ gibi bir model seçmek için `/models` komutunu çalıştırın.
+4. _Claude Sonnet 4_ veya _Claude Sonnet 4_ gibi bir model seçmek için `/models` komutunu çalıştırın.
 
    ```txt
    /models
@@ -1050,8 +1024,8 @@ opencode'u yerel modelleri kullanacak şekilde [llama.cpp's](https://github.com/
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1136,61 +1110,7 @@ Bu örnekte:
 
 ---
 
-### Moonshot AI
 
-Moonshot AI'dan Kimi K2'yi kullanmak için:
-
-1. [Moonshot AI console](https://platform.moonshot.ai/console)'a gidin, bir hesap oluşturun ve **API anahtarı oluştur**'a tıklayın.
-
-2. `/connect` komutunu çalıştırın ve **Moonshot AI**'yi arayın.
-
-   ```txt
-   /connect
-   ```
-
-3. Moonshot API anahtarınızı girin.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. _Kimi K2_ seçmek için `/models` komutunu çalıştırın.
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. [MiniMax API Console](https://platform.minimax.io/login) adresine gidin, bir hesap oluşturun ve bir API anahtarı oluşturun.
-
-2. `/connect` komutunu çalıştırın ve **MiniMax**'ı arayın.
-
-   ```txt
-   /connect
-   ```
-
-3. MiniMax API anahtarınızı girin.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. _M2.1_ gibi bir model seçmek için `/models` komutunu çalıştırın.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1211,7 +1131,7 @@ Moonshot AI'dan Kimi K2'yi kullanmak için:
    └ enter
    ```
 
-4. _Kimi K2 Instruct_ gibi bir model seçmek için `/models` komutunu çalıştırın.
+4. _Claude Sonnet 4_ gibi bir model seçmek için `/models` komutunu çalıştırın.
 
    ```txt
    /models
@@ -1354,7 +1274,7 @@ OpenCode Zen, opencode ekibinin test edip doğruladığı modellerin bir listesi
    └ enter
    ```
 
-4. _Qwen 3 Coder 480B_ gibi bir model seçmek için `/models` komutunu çalıştırın.
+4. _Claude Sonnet 4_ gibi bir model seçmek için `/models` komutunu çalıştırın.
 
    ```txt
    /models
@@ -1410,7 +1330,7 @@ OpenCode Zen, opencode ekibinin test edip doğruladığı modellerin bir listesi
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1556,7 +1476,7 @@ SAP AI Core, birleşik bir platform aracılığıyla OpenAI, Anthropic, Google, 
    └ enter
    ```
 
-4. _Kimi K2 Instruct_ gibi bir model seçmek için `/models` komutunu çalıştırın.
+4. _Claude Sonnet 4_ gibi bir model seçmek için `/models` komutunu çalıştırın.
 
    ```txt
    /models
@@ -1674,34 +1594,6 @@ Bazı yararlı yönlendirme seçenekleri:
 
 ---
 
-### Z.AI
-
-1. [Z.AI API console](https://z.ai/manage-apikey/apikey-list)'a gidin, bir hesap oluşturun ve **Yeni bir API anahtarı oluştur**'a tıklayın.
-
-2. `/connect` komutunu çalıştırın ve **Z.AI**'yi arayın.
-
-   ```txt
-   /connect
-   ```
-
-   **GLM Kodlama Planı**'na aboneyseniz **Z.AI Kodlama Planı**'nı seçin.
-
-3. Z.AI API anahtarınızı girin.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. _GLM-4.7_ gibi bir model seçmek için `/models` komutunu çalıştırın.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### ZenMux
 

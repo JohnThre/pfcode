@@ -507,7 +507,7 @@ export const dict = {
     "このワークスペースの別のメンバーが既に OpenCode Lite を購読しています。ワークスペースにつき1人のメンバーのみが購読できます。",
   "workspace.lite.promo.title": "OpenCode Lite",
   "workspace.lite.promo.description":
-    "月額$10で、十分な利用枠が設けられた最高のオープンモデル — Kimi K2.5、GLM-5、および MiniMax M2.5 — にアクセスできます。",
+    "月額$10で、十分な利用枠が設けられた最高のオープンモデル — GPT 5.2、Claude Sonnet 4.5、および Gemini 3 Pro — にアクセスできます。",
   "workspace.lite.promo.subscribe": "Liteを購読する",
   "workspace.lite.promo.subscribing": "リダイレクト中...",
 

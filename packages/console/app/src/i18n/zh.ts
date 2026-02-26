@@ -492,7 +492,7 @@ export const dict = {
   "workspace.lite.other.message": "此工作区中的另一位成员已经订阅了 OpenCode Lite。每个工作区只有一名成员可以订阅。",
   "workspace.lite.promo.title": "OpenCode Lite",
   "workspace.lite.promo.description":
-    "每月仅需 $10 即可访问最优秀的开源模型 — Kimi K2.5, GLM-5, 和 MiniMax M2.5 — 并享受充裕的使用限额。",
+    "每月仅需 $10 即可访问最优秀的开源模型 — GPT 5.2, Claude Sonnet 4.5, 和 Gemini 3 Pro — 并享受充裕的使用限额。",
   "workspace.lite.promo.subscribe": "订阅 Lite",
   "workspace.lite.promo.subscribing": "正在重定向...",
 

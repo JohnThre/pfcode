@@ -506,7 +506,7 @@ export const dict = {
     "สมาชิกคนอื่นใน Workspace นี้ได้สมัคร OpenCode Lite แล้ว สามารถสมัครได้เพียงหนึ่งคนต่อหนึ่ง Workspace เท่านั้น",
   "workspace.lite.promo.title": "OpenCode Lite",
   "workspace.lite.promo.description":
-    "เข้าถึงโมเดลเปิดที่ดีที่สุด — Kimi K2.5, GLM-5 และ MiniMax M2.5 — พร้อมขีดจำกัดการใช้งานมากมายในราคา $10 ต่อเดือน",
+    "เข้าถึงโมเดลเปิดที่ดีที่สุด — GPT 5.2, Claude Sonnet 4.5 และ Gemini 3 Pro — พร้อมขีดจำกัดการใช้งานมากมายในราคา $10 ต่อเดือน",
   "workspace.lite.promo.subscribe": "สมัครสมาชิก Lite",
   "workspace.lite.promo.subscribing": "กำลังเปลี่ยนเส้นทาง...",
 

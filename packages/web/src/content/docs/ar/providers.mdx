@@ -432,7 +432,7 @@ OpenCode Zen هي قائمة نماذج يوفّرها فريق OpenCode وقد 
    └ enter
    ```
 
-4. شغّل الأمر `/models` لاختيار نموذج مثل _Qwen 3 Coder 480B_.
+4. شغّل الأمر `/models` لاختيار نموذج مثل _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -517,7 +517,7 @@ OpenCode Zen هي قائمة نماذج يوفّرها فريق OpenCode وقد 
    └ enter
    ```
 
-4. شغّل الأمر `/models` لاختيار نموذج مثل _Kimi K2 Instruct_.
+4. شغّل الأمر `/models` لاختيار نموذج مثل _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -525,32 +525,6 @@ OpenCode Zen هي قائمة نماذج يوفّرها فريق OpenCode وقد 
 
 ---
 
-### DeepSeek
-
-1. توجّه إلى [DeepSeek console](https://platform.deepseek.com/)، وأنشئ حسابا، ثم انقر **Create new API key**.
-
-2. شغّل الأمر `/connect` وابحث عن **DeepSeek**.
-
-   ```txt
-   /connect
-   ```
-
-3. أدخل مفتاح API الخاص بـ DeepSeek.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. شغّل الأمر `/models` لاختيار نموذج من DeepSeek مثل _DeepSeek Reasoner_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -625,7 +599,7 @@ OpenCode Zen هي قائمة نماذج يوفّرها فريق OpenCode وقد 
    └ enter
    ```
 
-4. شغّل الأمر `/models` لاختيار نموذج مثل _Kimi K2 Instruct_.
+4. شغّل الأمر `/models` لاختيار نموذج مثل _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -909,7 +883,7 @@ export GITLAB_OAUTH_CLIENT_ID=your_application_id_here
    └ enter
    ```
 
-4. شغّل الأمر `/models` لاختيار نموذج مثل _Kimi-K2-Instruct_ أو _GLM-4.6_.
+4. شغّل الأمر `/models` لاختيار نموذج مثل _Claude Sonnet 4_ أو _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1045,8 +1019,8 @@ npm install -g opencode-helicone-session
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1131,61 +1105,7 @@ npm install -g opencode-helicone-session
 
 ---
 
-### Moonshot AI
 
-لاستخدام Kimi K2 من Moonshot AI:
-
-1. توجّه إلى [Moonshot AI console](https://platform.moonshot.ai/console)، وأنشئ حسابا، ثم انقر **Create API key**.
-
-2. شغّل الأمر `/connect` وابحث عن **Moonshot AI**.
-
-   ```txt
-   /connect
-   ```
-
-3. أدخل مفتاح API الخاص بـ Moonshot.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. شغّل الأمر `/models` لاختيار _Kimi K2_.
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. توجّه إلى [MiniMax API Console](https://platform.minimax.io/login)، وأنشئ حسابا، ثم أنشئ مفتاح API.
-
-2. شغّل الأمر `/connect` وابحث عن **MiniMax**.
-
-   ```txt
-   /connect
-   ```
-
-3. أدخل مفتاح API الخاص بـ MiniMax.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. شغّل الأمر `/models` لاختيار نموذج مثل _M2.1_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1206,7 +1126,7 @@ npm install -g opencode-helicone-session
    └ enter
    ```
 
-4. شغّل الأمر `/models` لاختيار نموذج مثل _Kimi K2 Instruct_.
+4. شغّل الأمر `/models` لاختيار نموذج مثل _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1349,7 +1269,7 @@ OpenCode Zen هي قائمة من النماذج التي تم اختبارها 
    └ enter
    ```
 
-4. شغّل الأمر `/models` لاختيار نموذج مثل _Qwen 3 Coder 480B_.
+4. شغّل الأمر `/models` لاختيار نموذج مثل _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1405,7 +1325,7 @@ OpenCode Zen هي قائمة من النماذج التي تم اختبارها 
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1551,7 +1471,7 @@ OpenCode Zen هي قائمة من النماذج التي تم اختبارها 
    └ enter
    ```
 
-4. شغّل الأمر `/models` لاختيار نموذج مثل _Kimi K2 Instruct_.
+4. شغّل الأمر `/models` لاختيار نموذج مثل _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1669,34 +1589,6 @@ OpenCode Zen هي قائمة من النماذج التي تم اختبارها 
 
 ---
 
-### Z.AI
-
-1. توجّه إلى [Z.AI API console](https://z.ai/manage-apikey/apikey-list)، وأنشئ حسابا، ثم انقر **Create a new API key**.
-
-2. شغّل الأمر `/connect` وابحث عن **Z.AI**.
-
-   ```txt
-   /connect
-   ```
-
-   إذا كنت مشتركا في **GLM Coding Plan**، فاختر **Z.AI Coding Plan**.
-
-3. أدخل مفتاح API الخاص بـ Z.AI.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. شغّل الأمر `/models` لاختيار نموذج مثل _GLM-4.7_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### ZenMux
 

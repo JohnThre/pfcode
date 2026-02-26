@@ -428,7 +428,7 @@ Hvis du støder på "Beklager, men jeg kan ikke hjælpe med den anmodning"-fejl,
    └ enter
    ```
 
-4. Kør kommandoen `/models` for at vælge en model som _Qwen 3 Coder 480B_.
+4. Kør kommandoen `/models` for at vælge en model som _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -513,7 +513,7 @@ Cloudflare AI Gateway lader dig få adgang til modeller fra OpenAI, Anthropic, W
    └ enter
    ```
 
-4. Kør kommandoen `/models` for at vælge en model som _Kimi K2 Instruct_.
+4. Kør kommandoen `/models` for at vælge en model som _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -521,32 +521,6 @@ Cloudflare AI Gateway lader dig få adgang til modeller fra OpenAI, Anthropic, W
 
 ---
 
-### DeepSeek
-
-1. Gå til [DeepSeek-konsollen](https://platform.deepseek.com/), opret en konto og klik på **Create API Key**.
-
-2. Kør kommandoen `/connect` og søg efter **DeepSeek**.
-
-   ```txt
-   /connect
-   ```
-
-3. Indtast DeepSeek API-nøglen.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Kør kommandoen `/models` for at vælge en DeepSeek-model som _DeepSeek Reasoner_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -621,7 +595,7 @@ Cloudflare AI Gateway lader dig få adgang til modeller fra OpenAI, Anthropic, W
    └ enter
    ```
 
-4. Kør kommandoen `/models` for at vælge en model som _Kimi K2 Instruct_.
+4. Kør kommandoen `/models` for at vælge en model som _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -907,7 +881,7 @@ Sådan bruger du Google Vertex AI med OpenCode:
    └ enter
    ```
 
-4. Kør kommandoen `/models` for at vælge en model som _Kimi-K2-Instruct_ eller _GLM-4.6_.
+4. Kør kommandoen `/models` for at vælge en model som _Claude Sonnet 4_ eller _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1043,8 +1017,8 @@ Du kan konfigurere opencode til at bruge lokale modeller gennem [llama.cpps](htt
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1129,61 +1103,7 @@ I dette eksempel:
 
 ---
 
-### Moonshot AI
 
-Sådan bruger du Kimi K2 fra Moonshot AI:
-
-1. Gå til [Moonshot AI-konsollen](https://platform.moonshot.ai/console), opret en konto og klik på **Create API Key**.
-
-2. Kør kommandoen `/connect` og søg efter **Moonshot AI**.
-
-   ```txt
-   /connect
-   ```
-
-3. Indtast Moonshot API-nøglen.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Kør kommandoen `/models` for at vælge _Kimi K2_.
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. Gå til [MiniMax API-konsollen](https://platform.minimax.io/login), opret en konto og generer en API-nøgle.
-
-2. Kør kommandoen `/connect` og søg efter **MiniMax**.
-
-   ```txt
-   /connect
-   ```
-
-3. Indtast MiniMax API-nøglen.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Kør kommandoen `/models` for at vælge en model som _M2.1_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1204,7 +1124,7 @@ Sådan bruger du Kimi K2 fra Moonshot AI:
    └ enter
    ```
 
-4. Kør kommandoen `/models` for at vælge en model som _Kimi K2 Instruct_.
+4. Kør kommandoen `/models` for at vælge en model som _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1347,7 +1267,7 @@ OpenCode Zen er en liste over testede og verificerede modeller leveret af OpenCo
    └ enter
    ```
 
-4. Kør kommandoen `/models` for at vælge en model som _Qwen 3 Coder 480B_.
+4. Kør kommandoen `/models` for at vælge en model som _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1403,7 +1323,7 @@ OpenCode Zen er en liste over testede og verificerede modeller leveret af OpenCo
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1549,7 +1469,7 @@ Sådan bruger du [Scaleway Generative APIs](https://www.scaleway.com/en/docs/gen
    └ enter
    ```
 
-4. Kør kommandoen `/models` for at vælge en model som _Kimi K2 Instruct_.
+4. Kør kommandoen `/models` for at vælge en model som _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1667,34 +1587,6 @@ Nogle nyttige rutealternativer:
 
 ---
 
-### Z.AI
-
-1. Gå til [Z.AI API-konsollen](https://z.ai/manage-apikey/apikey-list), opret en konto og klik på **Create new API Key**.
-
-2. Kør kommandoen `/connect` og søg efter **Z.AI**.
-
-   ```txt
-   /connect
-   ```
-
-   Hvis du abonnerer på **GLM Coding Plan**, vælg **Z.AI Coding Plan**.
-
-3. Indtast Z.AI API-nøglen.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Kør kommandoen `/models` for at vælge en model som _GLM-4.7_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### ZenMux
 

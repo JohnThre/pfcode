@@ -503,7 +503,7 @@ export const dict = {
     "عضو آخر في مساحة العمل هذه مشترك بالفعل في OpenCode Lite. يمكن لعضو واحد فقط لكل مساحة عمل الاشتراك.",
   "workspace.lite.promo.title": "OpenCode Lite",
   "workspace.lite.promo.description":
-    "احصل على وصول إلى أفضل النماذج المفتوحة — Kimi K2.5، و GLM-5، و MiniMax M2.5 — مع حدود استخدام سخية مقابل $10 شهريًا.",
+    "احصل على وصول إلى أفضل النماذج المفتوحة — GPT 5.2، و Claude Sonnet 4.5، و Gemini 3 Pro — مع حدود استخدام سخية مقابل $10 شهريًا.",
   "workspace.lite.promo.subscribe": "الاشتراك في Lite",
   "workspace.lite.promo.subscribing": "جارٍ إعادة التوجيه...",
 

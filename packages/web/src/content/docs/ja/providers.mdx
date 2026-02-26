@@ -437,7 +437,7 @@ OpenCode が正しく動作するには、デプロイメント名がモデル�
    └ enter
    ```
 
-4. `/models` コマンドを実行して、_Qwen 3 Coder 480B_ のようなモデルを選択します。
+4. `/models` コマンドを実行して、_Claude Sonnet 4_ のようなモデルを選択します。
 
    ```txt
    /models
@@ -522,7 +522,7 @@ OpenCode 設定を通じてモデルを追加することもできます。
    └ enter
    ```
 
-4. `/models` コマンドを実行して、_Kimi K2 Instruct_ のようなモデルを選択します。
+4. `/models` コマンドを実行して、_Claude Sonnet 4_ のようなモデルを選択します。
 
    ```txt
    /models
@@ -530,32 +530,6 @@ OpenCode 設定を通じてモデルを追加することもできます。
 
 ---
 
-### DeepSeek
-
-1. [DeepSeek コンソール ](https://platform.deepseek.com/) に移動し、アカウントを作成し、**新しい API キーの作成** をクリックします。
-
-2. `/connect` コマンドを実行し、**DeepSeek** を検索します。
-
-   ```txt
-   /connect
-   ```
-
-3. DeepSeek API キーを入力します。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. `/models` コマンドを実行して、_DeepSeek Reasoner_ のような DeepSeek モデルを選択します。
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -630,7 +604,7 @@ OpenCode 設定を通じてモデルを追加することもできます。
    └ enter
    ```
 
-4. `/models` コマンドを実行して、_Kimi K2 Instruct_ のようなモデルを選択します。
+4. `/models` コマンドを実行して、_Claude Sonnet 4_ のようなモデルを選択します。
 
    ```txt
    /models
@@ -918,7 +892,7 @@ opencode の実行中に設定します。
    └ enter
    ```
 
-4. `/models` コマンドを実行して、_Kimi-K2-Instruct_ や _GLM-4.6_ などのモデルを選択します。
+4. `/models` コマンドを実行して、_Claude Sonnet 4_ や _Claude Sonnet 4_ などのモデルを選択します。
 
    ```txt
    /models
@@ -1054,8 +1028,8 @@ npm install -g opencode-helicone-session
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1140,61 +1114,7 @@ LM Studio を通じてローカルモデルを使用するように opencode を
 
 ---
 
-### Moonshot AI
 
-Moonshot AI の Kim K2 を使用するには:
-
-1. [Moonshot AI console](https://platform.moonshot.ai/console) に移動し、アカウントを作成し、[**API キーの作成**] をクリックします。
-
-2. `/connect` コマンドを実行し、**Moonshot AI** を検索します。
-
-   ```txt
-   /connect
-   ```
-
-3. Moonshot API キーを入力します。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. `/models` コマンドを実行して、_Kimi K2_ を選択します。
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. [MiniMax API Console](https://platform.minimax.io/login) に移動し、アカウントを作成し、API キーを生成します。
-
-2. `/connect` コマンドを実行し、**MiniMax** を検索します。
-
-   ```txt
-   /connect
-   ```
-
-3. MiniMax API キーを入力します。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. `/models` コマンドを実行して、_M2.1_ のようなモデルを選択します。
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1215,7 +1135,7 @@ Moonshot AI の Kim K2 を使用するには:
    └ enter
    ```
 
-4. `/models` コマンドを実行して、_Kimi K2 Instruct_ のようなモデルを選択します。
+4. `/models` コマンドを実行して、_Claude Sonnet 4_ のようなモデルを選択します。
 
    ```txt
    /models
@@ -1358,7 +1278,7 @@ OpenCode Zen は、OpenCode チームによって提供される、テストお�
    └ enter
    ```
 
-4. `/models` コマンドを実行して、_Qwen 3 Coder 480B_ のようなモデルを選択します。
+4. `/models` コマンドを実行して、_Claude Sonnet 4_ のようなモデルを選択します。
 
    ```txt
    /models
@@ -1414,7 +1334,7 @@ OpenCode 設定を通じて追加のモデルを追加することもできま�
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1560,7 +1480,7 @@ SAP AI コアは、統合プラットフォームを通じて、OpenAI、Anthrop
    └ enter
    ```
 
-4. `/models` コマンドを実行して、_Kimi K2 Instruct_ のようなモデルを選択します。
+4. `/models` コマンドを実行して、_Claude Sonnet 4_ のようなモデルを選択します。
 
    ```txt
    /models
@@ -1678,34 +1598,6 @@ OpenCode 設定を通じてモデルをカスタマイズすることもでき�
 
 ---
 
-### Z.AI
-
-1. [Z.AI API コンソール ](https://z.ai/manage-apikey/apikey-list) に移動し、アカウントを作成し、**新しい API キーの作成** をクリックします。
-
-2. `/connect` コマンドを実行し、**Z.AI** を検索します。
-
-   ```txt
-   /connect
-   ```
-
-**GLM コーディングプラン**に加入している場合は、**Z.AI コーディングプラン**を選択します。
-
-3. Z.AI API キーを入力します。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. `/models` コマンドを実行して、_GLM-4.7_ のようなモデルを選択します。
-
-   ```txt
-   /models
-   ```
-
----
 
 ### ZenMux
 

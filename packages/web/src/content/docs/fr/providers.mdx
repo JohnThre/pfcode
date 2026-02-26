@@ -437,7 +437,7 @@ Ou ajoutez-le à votre profil bash :
    └ enter
    ```
 
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Qwen 3 Coder 480B_.
+4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -522,7 +522,7 @@ Vous pouvez également ajouter des modèles via votre configuration opencode.
    └ enter
    ```
 
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Kimi K2 Instruct_.
+4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -530,32 +530,6 @@ Vous pouvez également ajouter des modèles via votre configuration opencode.
 
 ---
 
-### DeepSeek
-
-1. Rendez-vous sur la [console DeepSeek](https://platform.deepseek.com/), créez un compte et cliquez sur **Créer une nouvelle clé API**.
-
-2. Exécutez la commande `/connect` et recherchez **DeepSeek**.
-
-   ```txt
-   /connect
-   ```
-
-3. Entrez votre clé DeepSeek API.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Exécutez la commande `/models` pour sélectionner un modèle DeepSeek tel que _DeepSeek Reasoner_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Deep Infra
 
@@ -630,7 +604,7 @@ Vous pouvez également ajouter des modèles via votre configuration opencode.
    └ enter
    ```
 
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Kimi K2 Instruct_.
+4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -920,7 +894,7 @@ La région `global` améliore la disponibilité et réduit les erreurs sans frai
    └ enter
    ```
 
-4. Exécutez la commande `/models` pour sélectionner un modèle comme _Kimi-K2-Instruct_ ou _GLM-4.6_.
+4. Exécutez la commande `/models` pour sélectionner un modèle comme _Claude Sonnet 4_ ou _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1056,8 +1030,8 @@ Vous pouvez configurer opencode pour utiliser des modèles locaux via l'utilitai
         "baseURL": "http://127.0.0.1:8080/v1"
       },
       "models": {
-        "qwen3-coder:a3b": {
-          "name": "Qwen3-Coder: a3b-30b (local)",
+        "llama-3.3-70b-instruct": {
+          "name": "Llama 3.3 70B Instruct (local)",
           "limit": {
             "context": 128000,
             "output": 65536
@@ -1142,61 +1116,7 @@ Dans cet exemple :
 
 ---
 
-### Moonshot AI
 
-Pour utiliser Kimi K2 de Moonshot AI :
-
-1. Rendez-vous sur la [console Moonshot AI](https://platform.moonshot.ai/console), créez un compte et cliquez sur **Créer une clé API**.
-
-2. Exécutez la commande `/connect` et recherchez **Moonshot AI**.
-
-   ```txt
-   /connect
-   ```
-
-3. Entrez votre clé Moonshot API.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Exécutez la commande `/models` pour sélectionner _Kimi K2_.
-
-   ```txt
-   /models
-   ```
-
----
-
-### MiniMax
-
-1. Rendez-vous sur la [Console MiniMax API](https://platform.minimax.io/login), créez un compte et générez une clé API.
-
-2. Exécutez la commande `/connect` et recherchez **MiniMax**.
-
-   ```txt
-   /connect
-   ```
-
-3. Entrez votre clé MiniMax API.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _M2.1_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### Nebius Token Factory
 
@@ -1217,7 +1137,7 @@ Pour utiliser Kimi K2 de Moonshot AI :
    └ enter
    ```
 
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Kimi K2 Instruct_.
+4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1360,7 +1280,7 @@ OpenCode Zen est une liste de modèles testés et vérifiés fournie par l'équi
    └ enter
    ```
 
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Qwen 3 Coder 480B_.
+4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1416,7 +1336,7 @@ Vous pouvez également ajouter des modèles supplémentaires via votre configura
      "provider": {
        "openrouter": {
          "models": {
-           "moonshotai/kimi-k2": {
+           "anthropic/claude-sonnet-4": {
              "options": {
                "provider": {
                  "order": ["baseten"],
@@ -1562,7 +1482,7 @@ Pour utiliser [Scaleway Generative APIs](https://www.scaleway.com/en/docs/genera
    └ enter
    ```
 
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Kimi K2 Instruct_.
+4. Exécutez la commande `/models` pour sélectionner un modèle tel que _Claude Sonnet 4_.
 
    ```txt
    /models
@@ -1680,34 +1600,6 @@ Quelques options de routage utiles :
 
 ---
 
-### Z.AI
-
-1. Rendez-vous sur la [console Z.AI API](https://z.ai/manage-apikey/apikey-list), créez un compte et cliquez sur **Créer une nouvelle clé API**.
-
-2. Exécutez la commande `/connect` et recherchez **Z.AI**.
-
-   ```txt
-   /connect
-   ```
-
-Si vous êtes abonné au **Plan de codage GLM**, sélectionnez **Plan de codage Z.AI**.
-
-3. Entrez votre clé Z.AI API.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Exécutez la commande `/models` pour sélectionner un modèle tel que _GLM-4.7_.
-
-   ```txt
-   /models
-   ```
-
----
 
 ### ZenMux
 

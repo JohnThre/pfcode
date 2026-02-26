@@ -509,7 +509,7 @@ export const dict = {
     "Un altro membro in questo workspace è già abbonato a OpenCode Lite. Solo un membro per workspace può abbonarsi.",
   "workspace.lite.promo.title": "OpenCode Lite",
   "workspace.lite.promo.description":
-    "Ottieni l'accesso ai migliori modelli aperti — Kimi K2.5, GLM-5 e MiniMax M2.5 — con limiti di utilizzo generosi per $10 al mese.",
+    "Ottieni l'accesso ai migliori modelli aperti — GPT 5.2, Claude Sonnet 4.5 e Gemini 3 Pro — con limiti di utilizzo generosi per $10 al mese.",
   "workspace.lite.promo.subscribe": "Abbonati a Lite",
   "workspace.lite.promo.subscribing": "Reindirizzamento...",
 
