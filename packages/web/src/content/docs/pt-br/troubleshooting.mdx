@@ -12,7 +12,6 @@ Para depurar problemas com o opencode, comece verificando os logs e os dados loc
 Os arquivos de log são gravados em:
 
 - **macOS/Linux**: `~/.local/share/opencode/log/`
-- **Windows**: Pressione `WIN+R` e cole `%USERPROFILE%\.local\share\opencode\log`
 
 Os arquivos de log são nomeados com timestamps (por exemplo, `2025-01-09T123456.log`) e os 10 arquivos de log mais recentes são mantidos.
 
@@ -25,7 +24,6 @@ Você pode definir o nível de log com a opção de linha de comando `--log-leve
 O opencode armazena dados de sessão e outros dados do aplicativo no disco em:
 
 - **macOS/Linux**: `~/.local/share/opencode/`
-- **Windows**: Pressione `WIN+R` e cole `%USERPROFILE%\.local\share\opencode`
 
 Este diretório contém:
 
@@ -59,7 +57,6 @@ Abra seu arquivo de configuração global e procure uma chave `plugin`.
 
 - **macOS/Linux**: `~/.config/opencode/opencode.jsonc` (ou `~/.config/opencode/opencode.json`)
 - **macOS/Linux** (instalações mais antigas): `~/.local/share/opencode/opencode.jsonc`
-- **Windows**: Pressione `WIN+R` e cole `%USERPROFILE%\.config\opencode\opencode.jsonc`
 
 Se você tiver plugins configurados, desative-os temporariamente removendo a chave ou definindo-a como um array vazio:
 
@@ -76,7 +73,6 @@ O opencode também pode carregar plugins locais do disco. Mova-os temporariament
 
 - **Plugins globais**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
-  - **Windows**: Pressione `WIN+R` e cole `%USERPROFILE%\.config\opencode\plugins`
 - **Plugins de projeto** (apenas se você usar configuração por projeto)
   - `<your-project>/.opencode/plugins/`
 
@@ -93,7 +89,6 @@ Se desativar plugins não ajudar (ou se a instalação de um plugin estiver trav
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> cole `~/.cache/opencode`
 - **Linux**: exclua `~/.cache/opencode` (ou execute `rm -rf ~/.cache/opencode`)
-- **Windows**: Pressione `WIN+R` e cole `%USERPROFILE%\.cache\opencode`
 
 3. Reinicie o opencode Desktop.
 
@@ -130,15 +125,11 @@ No Linux, algumas configurações do Wayland podem causar janelas em branco ou e
 
 ---
 
-### Windows: Runtime do WebView2
 
-No Windows, o opencode Desktop requer o **WebView2 Runtime** do Microsoft Edge. Se o aplicativo abrir em uma janela em branco ou não iniciar, instale/atualize o WebView2 e tente novamente.
 
 ---
 
-### Windows: Problemas gerais de desempenho
 
-Se você estiver enfrentando desempenho lento, problemas de acesso a arquivos ou problemas no terminal no Windows, tente usar [WSL (Windows Subsystem for Linux)](/docs/windows-wsl). O WSL fornece um ambiente Linux que funciona de forma mais integrada com os recursos do opencode.
 
 ---
 
@@ -165,7 +156,6 @@ Para encontrar o diretório rapidamente:
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> `~/Library/Application Support` (depois pesquise pelos nomes dos arquivos acima)
 - **Linux**: pesquise em `~/.local/share` pelos nomes dos arquivos acima
-- **Windows**: Pressione `WIN+R` -> `%APPDATA%` (depois pesquise pelos nomes dos arquivos acima)
 
 ---
 
@@ -243,7 +233,6 @@ Para resolver isso:
    rm -rf ~/.local/share/opencode
    ```
 
-   No Windows, pressione `WIN+R` e exclua: `%USERPROFILE%\.local\share\opencode`
 
 3. Reautentique-se com seu provedor usando o comando `/connect` na TUI.
 
@@ -261,7 +250,6 @@ Para resolver problemas com pacotes de provedores:
    rm -rf ~/.cache/opencode
    ```
 
-   No Windows, pressione `WIN+R` e exclua: `%USERPROFILE%\.cache\opencode`
 
 2. Reinicie o opencode para reinstalar os pacotes de provedores mais recentes
 

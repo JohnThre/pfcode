@@ -72,7 +72,7 @@ export default function TermsOfService() {
               <p>
                 OpenCode is an AI-powered coding agent that helps you write, understand, and modify code using large
                 language models. Certain of these large language models are provided by third parties ("Third Party
-                Models") and certain of these models are provided directly by us if you use the OpenCode Zen paid
+                Models") and certain of these models are provided directly by us if you use the supported providers paid
                 offering ("Zen"). Regardless of whether you use Third Party Models or Zen, OpenCode enables you to
                 access the functionality of models through a coding agent running within your terminal.
               </p>
@@ -262,7 +262,7 @@ export default function TermsOfService() {
               <p>
                 Certain of our Services, including Zen, may be subject to payments now or in the future (the "Paid
                 Services"). Please see our Paid Services page{" "}
-                <a href={language.route("/zen")}>https://jpfchang.org/pfcode/zen</a> for a description of the current Paid
+                <a href={language.route("/zen")}>https://jpfchang.org/pfcode/docs/providers</a> for a description of the current Paid
                 Services. Please note that any payment terms presented to you in the process of using or signing up for
                 a Paid Service are deemed part of these Terms.
               </p>

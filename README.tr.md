@@ -61,7 +61,6 @@ pfcode ayrıca masaüstü uygulaması olarak da mevcuttur. Doğrudan [sürüm sa
 | --------------------- | ------------------------------------- |
 | macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
 | macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
-| Windows               | `pfcode-desktop-windows-x64.exe`    |
 | Linux                 | `.deb`, `.rpm` veya AppImage          |
 
 ```bash
@@ -118,7 +117,7 @@ pfcode ile ilgili bir proje üzerinde çalışıyorsanız ve projenizin adının
 Yetenekler açısından Claude Code'a çok benzer. İşte temel farklar:
 
 - %100 açık kaynak
-- Herhangi bir sağlayıcıya bağlı değil. [pfcode Zen](https://jpfchang.org/pfcode/zen) üzerinden sunduğumuz modelleri önermekle birlikte; pfcode, Claude, OpenAI, Google veya hatta yerel modellerle kullanılabilir. Modeller geliştikçe aralarındaki farklar kapanacak ve fiyatlar düşecek, bu nedenle sağlayıcıdan bağımsız olmak önemlidir.
+- Herhangi bir sağlayıcıya bağlı değil. [provider documentation](https://jpfchang.org/pfcode/docs/providers) üzerinden sunduğumuz modelleri önermekle birlikte; pfcode, Claude, OpenAI, Google veya hatta yerel modellerle kullanılabilir. Modeller geliştikçe aralarındaki farklar kapanacak ve fiyatlar düşecek, bu nedenle sağlayıcıdan bağımsız olmak önemlidir.
 - Kurulum gerektirmeyen hazır LSP desteği
 - TUI odaklı yaklaşım. pfcode, neovim kullanıcıları ve [terminal.shop](https://terminal.shop)'un geliştiricileri tarafından geliştirilmektedir; terminalde olabileceklerin sınırlarını zorlayacağız.
 - İstemci/sunucu (client/server) mimarisi. Bu, örneğin pfcode'un bilgisayarınızda çalışması ve siz onu bir mobil uygulamadan uzaktan yönetmenizi sağlar. TUI arayüzü olası istemcilerden sadece biridir.

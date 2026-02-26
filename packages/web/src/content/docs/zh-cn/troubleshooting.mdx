@@ -12,7 +12,6 @@ description: 常见问题及其解决方法。
 日志文件写入位置：
 
 - **macOS/Linux**: `~/.local/share/opencode/log/`
-- **Windows**: 按 `WIN+R` 并粘贴 `%USERPROFILE%\.local\share\opencode\log`
 
 日志文件以时间戳命名（例如 `2025-01-09T123456.log`），并保留最近的 10 个日志文件。
 
@@ -25,7 +24,6 @@ description: 常见问题及其解决方法。
 OpenCode 将会话数据和其他应用数据存储在磁盘上：
 
 - **macOS/Linux**: `~/.local/share/opencode/`
-- **Windows**: 按 `WIN+R` 并粘贴 `%USERPROFILE%\.local\share\opencode`
 
 该目录包含：
 
@@ -59,7 +57,6 @@ OpenCode Desktop 会在后台运行一个本地 OpenCode 服务器（即 `openco
 
 - **macOS/Linux**: `~/.config/opencode/opencode.jsonc`（或 `~/.config/opencode/opencode.json`）
 - **macOS/Linux**（旧版安装）: `~/.local/share/opencode/opencode.jsonc`
-- **Windows**: 按 `WIN+R` 并粘贴 `%USERPROFILE%\.config\opencode\opencode.jsonc`
 
 如果你配置了插件，请通过移除该键或将其设置为空数组来临时禁用它们：
 
@@ -76,7 +73,6 @@ OpenCode 还可以从磁盘加载本地插件。临时将这些插件移走（�
 
 - **全局插件**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
-  - **Windows**: 按 `WIN+R` 并粘贴 `%USERPROFILE%\.config\opencode\plugins`
 - **项目插件**（仅当你使用了项目级配置时）
   - `<your-project>/.opencode/plugins/`
 
@@ -93,7 +89,6 @@ OpenCode 还可以从磁盘加载本地插件。临时将这些插件移走（�
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> 粘贴 `~/.cache/opencode`
 - **Linux**: 删除 `~/.cache/opencode`（或运行 `rm -rf ~/.cache/opencode`）
-- **Windows**: 按 `WIN+R` 并粘贴 `%USERPROFILE%\.cache\opencode`
 
 3. 重新启动 OpenCode Desktop。
 
@@ -130,15 +125,11 @@ OpenCode Desktop 可以启动自己的本地服务器（默认行为），也可
 
 ---
 
-### Windows: WebView2 运行时
 
-在 Windows 上，OpenCode Desktop 需要 Microsoft Edge **WebView2 Runtime**。如果应用打开后是空白窗口或无法启动，请安装或更新 WebView2 后重试。
 
 ---
 
-### Windows: 常见性能问题
 
-如果你在 Windows 上遇到性能缓慢、文件访问问题或终端问题，请尝试使用 [WSL (Windows Subsystem for Linux)](/docs/windows-wsl)。WSL 提供了一个 Linux 环境，能更好地与 OpenCode 的功能兼容。
 
 ---
 
@@ -165,7 +156,6 @@ OpenCode Desktop 仅在以下情况下显示系统通知：
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> `~/Library/Application Support`（然后搜索上述文件名）
 - **Linux**: 在 `~/.local/share` 下搜索上述文件名
-- **Windows**: 按 `WIN+R` -> `%APPDATA%`（然后搜索上述文件名）
 
 ---
 
@@ -243,7 +233,6 @@ OpenCode Desktop 仅在以下情况下显示系统通知：
    rm -rf ~/.local/share/opencode
    ```
 
-   在 Windows 上，按 `WIN+R` 并删除：`%USERPROFILE%\.local\share\opencode`
 
 3. 在 TUI 中使用 `/connect` 命令重新与提供商进行身份验证。
 
@@ -261,7 +250,6 @@ OpenCode Desktop 仅在以下情况下显示系统通知：
    rm -rf ~/.cache/opencode
    ```
 
-   在 Windows 上，按 `WIN+R` 并删除：`%USERPROFILE%\.cache\opencode`
 
 2. 重新启动 OpenCode 以重新安装最新的提供商包
 

@@ -48,13 +48,13 @@ Du kan tilpasse base-URL-en for enhver leverandør ved å angi alternativet `bas
 
 ---
 
-## OpenCode Zen
+## provider documentation
 
-OpenCode Zen er en liste over modeller levert av OpenCode-teamet som har vært
-testet og verifisert for å fungere godt med OpenCode. [Finn ut mer](/docs/zen).
+provider documentation er en liste over modeller levert av OpenCode-teamet som har vært
+testet og verifisert for å fungere godt med OpenCode. [Finn ut mer](/docs/providers).
 
 :::tip
-Hvis du er ny, anbefaler vi å starte med OpenCode Zen.
+Hvis du er ny, anbefaler vi å starte med provider documentation.
 :::
 
 1. Kjør kommandoen `/connect` i TUI, velg opencode og gå til [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth).
@@ -1252,13 +1252,13 @@ Hvis du allerede har en API-nøkkel, kan du velge **Angi API-nøkkel manuelt** o
 
 ---
 
-### OpenCode Zen
+### provider documentation
 
-OpenCode Zen er en liste over testede og verifiserte modeller levert av OpenCode-teamet. [Finn ut mer](/docs/zen).
+provider documentation er en liste over testede og verifiserte modeller levert av OpenCode-teamet. [Finn ut mer](/docs/providers).
 
-1. Logg på **<a href={console}>OpenCode Zen</a>** og klikk på **Create API Key**.
+1. Logg på **<a href={console}>provider documentation</a>** og klikk på **Create API Key**.
 
-2. Kjør kommandoen `/connect` og søk etter **OpenCode Zen**.
+2. Kjør kommandoen `/connect` og søk etter **provider documentation**.
 
    ```txt
    /connect
@@ -1594,188 +1594,3 @@ Noen nyttige rutealternativer:
 ---
 
 
-### ZenMux
-
-1. Gå over til [ZenMux-dashbordet](https://zenmux.ai/settings/keys), klikk på **Create API Key**, og kopier nøkkelen.
-
-2. Kjør kommandoen `/connect` og søk etter ZenMux.
-
-   ```txt
-   /connect
-   ```
-
-3. Skriv inn API-nøkkelen for leverandøren.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Mange ZenMux-modeller er forhåndslastet som standard, kjør kommandoen `/models` for å velge den du ønsker.
-
-   ```txt
-   /models
-   ```
-
-   Du kan også legge til flere modeller gjennom OpenCode-konfigurasjonen.
-
-   ```json title="opencode.json" {6}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "zenmux": {
-         "models": {
-           "somecoolnewmodel": {}
-         }
-       }
-     }
-   }
-   ```
-
----
-
-## Egendefinert leverandør
-
-Slik legger du til en **OpenAI-kompatibel**-leverandør som ikke er oppført i `/connect`-kommandoen:
-
-:::tip
-Du kan bruke hvilken som helst OpenAI-kompatibel leverandør med OpenCode. De fleste moderne AI-leverandører tilbyr OpenAI-kompatible APIer.
-:::
-
-1. Kjør kommandoen `/connect` og rull ned til **Annet**.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◆  Select provider
-   │  ...
-   │  ● Other
-   └
-   ```
-
-2. Skriv inn en unik ID for leverandøren.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◇  Enter provider id
-   │  myprovider
-   └
-   ```
-
-   :::note
-   Velg en minneverdig ID, du vil bruke denne i konfigurasjonsfilen din.
-   :::
-
-3. Skriv inn API-nøkkelen for leverandøren.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ▲  This only stores a credential for myprovider - you will need to configure it in opencode.json, check the docs for examples.
-   │
-   ◇  Enter your API key
-   │  sk-...
-   └
-   ```
-
-4. Opprett eller oppdater `opencode.json`-filen i prosjektkatalogen:
-
-   ```json title="opencode.json" ""myprovider"" {5-15}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "myprovider": {
-         "npm": "@ai-sdk/openai-compatible",
-         "name": "My AI ProviderDisplay Name",
-         "options": {
-           "baseURL": "https://api.myprovider.com/v1"
-         },
-         "models": {
-           "my-model-name": {
-             "name": "My Model Display Name"
-           }
-         }
-       }
-     }
-   }
-   ```
-
-   Her er konfigurasjonsalternativene:
-   - **npm**: AI SDK pakke å bruke, `@ai-sdk/openai-compatible` for OpenAI-kompatible leverandører
-   - **navn**: Visningsnavn i UI.
-   - **modeller**: Tilgjengelige modeller.
-   - **options.baseURL**: API endepunkt URL.
-   - **options.apiKey**: Angi API-nøkkelen hvis du ikke bruker auth.
-   - **options.headers**: Angi egendefinerte overskrifter.
-
-   Mer om de avanserte alternativene i eksemplet nedenfor.
-
-5. Kjør kommandoen `/models` og din egendefinerte leverandør og modeller vil vises i utvalgslisten.
-
----
-
-##### Eksempel
-
-Her er et eksempel på innstilling av alternativene `apiKey`, `headers` og modell `limit`.
-
-```json title="opencode.json" {9,11,17-20}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1",
-        "apiKey": "{env:ANTHROPIC_API_KEY}",
-        "headers": {
-          "Authorization": "Bearer custom-token"
-        }
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-Konfigurasjonsdetaljer:
-
-- **apiKey**: Angi med `env` variabel syntaks, [finn ut mer](/docs/config#env-vars).
-- **headere**: Egendefinerte headere sendt med hver forespørsel.
-- **limit.context**: Maksimalt Input Tokens som modellen godtar.
-- **limit.output**: Maksimalt antall tokens modellen kan generere.
-
-`limit`-feltene lar OpenCode forstå hvor mye kontekst du har igjen. Standardleverandører henter disse automatisk fra models.dev.
-
----
-
-## Feilsøking
-
-Hvis du har problemer med å konfigurere en leverandør, sjekk følgende:
-
-1. **Sjekk autentiseringsoppsettet**: Kjør `opencode auth list` for å se om legitimasjonen
-   for leverandøren legges til konfigurasjonen din.
-
-   Dette gjelder ikke leverandører som Amazon Bedrock, som er avhengige av miljøvariabler for godkjenning.
-
-2. For tilpassede leverandører, sjekk OpenCode-konfigurasjonen og:
-   - Sørg for at leverandør-ID-en som brukes i `/connect`-kommandoen samsvarer med ID i OpenCode-konfigurasjonen.
-   - Den riktige npm-pakken brukes for leverandøren. Bruk for eksempel `@ai-sdk/cerebras` for Cerebras. Og for alle andre OpenAI-kompatible leverandører, bruk `@ai-sdk/openai-compatible`.
-   - Kontroller at riktig API-endepunkt er brukt i `options.baseURL`-feltet.

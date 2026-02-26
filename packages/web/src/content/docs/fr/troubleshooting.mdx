@@ -12,7 +12,6 @@ Pour déboguer les problèmes avec OpenCode, commencez par vérifier les journau
 Les fichiers journaux sont écrits dans :
 
 - **macOS/Linux** : `~/.local/share/opencode/log/`
-- **Windows** : appuyez sur `WIN+R` et collez `%USERPROFILE%\.local\share\opencode\log`
 
 Les fichiers journaux sont nommés avec des horodatages (par exemple, `2025-01-09T123456.log`) et les 10 fichiers journaux les plus récents sont conservés.
 
@@ -25,7 +24,6 @@ Vous pouvez définir le niveau de journalisation avec l'option de ligne de comma
 opencode stocke les données de session et autres données d'application sur le disque à l'emplacement :
 
 - **macOS/Linux** : `~/.local/share/opencode/`
-- **Windows** : appuyez sur `WIN+R` et collez `%USERPROFILE%\.local\share\opencode`
 
 Ce répertoire contient :
 
@@ -59,7 +57,6 @@ Ouvrez votre fichier de configuration global et recherchez une clé `plugin`.
 
 - **macOS/Linux** : `~/.config/opencode/opencode.jsonc` (ou `~/.config/opencode/opencode.json`)
 - **macOS/Linux** (anciennes installations) : `~/.local/share/opencode/opencode.jsonc`
-- **Windows** : appuyez sur `WIN+R` et collez `%USERPROFILE%\.config\opencode\opencode.jsonc`
 
 Si vous avez configuré des plugins, désactivez-les temporairement en supprimant la clé ou en la définissant sur un tableau vide :
 
@@ -76,7 +73,6 @@ OpenCode peut également charger des plugins locaux à partir du disque. Écarte
 
 - **Plugins mondiaux**
   - **macOS/Linux** : `~/.config/opencode/plugins/`
-  - **Windows** : appuyez sur `WIN+R` et collez `%USERPROFILE%\.config\opencode\plugins`
 - **Plugins de projet** (uniquement si vous utilisez une configuration par projet)
   - `<your-project>/.opencode/plugins/`
 
@@ -93,7 +89,6 @@ Si la désactivation des plugins ne résout pas le problème (ou si l'installati
 
 - **macOS** : Finder -> `Cmd+Shift+G` -> coller `~/.cache/opencode`
 - **Linux** : supprimez `~/.cache/opencode` (ou exécutez `rm -rf ~/.cache/opencode`)
-- **Windows** : appuyez sur `WIN+R` et collez `%USERPROFILE%\.cache\opencode`
 
 3. Redémarrez le bureau OpenCode.
 
@@ -130,15 +125,11 @@ Sur Linux, certaines configurations Wayland peuvent provoquer des fenêtres vide
 
 ---
 
-### Windows : exécution WebView2
 
-Sur Windows, OpenCode Desktop nécessite Microsoft Edge **WebView2 Runtime**. Si l'application s'ouvre sur une fenêtre vide ou ne démarre pas, installez/mettez à jour WebView2 et réessayez.
 
 ---
 
-### Windows : problèmes de performances généraux
 
-Si vous rencontrez des performances lentes, des problèmes d'accès aux fichiers ou des problèmes de terminal sur Windows, essayez d'utiliser [WSL (Windows Sous-système pour Linux)](/docs/windows-wsl). WSL fournit un environnement Linux qui fonctionne de manière plus transparente avec les fonctionnalités de OpenCode.
 
 ---
 
@@ -165,7 +156,6 @@ Pour trouver rapidement le répertoire :
 
 - **macOS** : Finder -> `Cmd+Shift+G` -> `~/Library/Application Support` (puis recherchez les noms de fichiers ci-dessus)
 - **Linux** : recherchez sous `~/.local/share` les noms de fichiers ci-dessus
-- **Windows** : appuyez sur `WIN+R` -> `%APPDATA%` (puis recherchez les noms de fichiers ci-dessus)
 
 ---
 
@@ -244,7 +234,6 @@ Pour résoudre ce problème :
    rm -rf ~/.local/share/opencode
    ```
 
-Sur Windows, appuyez sur `WIN+R` et supprimez : `%USERPROFILE%\.local\share\opencode`
 
 3. Ré-authentifiez-vous auprès de votre fournisseur à l'aide de la commande `/connect` dans le TUI.
 
@@ -262,7 +251,6 @@ Pour résoudre les problèmes liés au package du fournisseur :
    rm -rf ~/.cache/opencode
    ```
 
-Sur Windows, appuyez sur `WIN+R` et supprimez : `%USERPROFILE%\.cache\opencode`
 
 2. Redémarrez opencode pour réinstaller les derniers packages du fournisseur
 

@@ -61,7 +61,6 @@ pfcode 也提供桌面版应用。可直接从 [发布页 (releases page)](https
 | --------------------- | ------------------------------------- |
 | macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
 | macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
-| Windows               | `pfcode-desktop-windows-x64.exe`    |
 | Linux                 | `.deb`、`.rpm` 或 AppImage            |
 
 ```bash
@@ -129,7 +128,7 @@ pfcode 内置两种 Agent，可用 `Tab` 键快速切换：
 功能上很相似，关键差异：
 
 - 100% 开源。
-- 不绑定特定提供商。推荐使用 [pfcode Zen](https://jpfchang.org/pfcode/zen) 的模型，但也可搭配 Claude、OpenAI、Google 甚至本地模型。模型迭代会缩小差异、降低成本，因此保持 provider-agnostic 很重要。
+- 不绑定特定提供商。推荐使用 [provider documentation](https://jpfchang.org/pfcode/docs/providers) 的模型，但也可搭配 Claude、OpenAI、Google 甚至本地模型。模型迭代会缩小差异、降低成本，因此保持 provider-agnostic 很重要。
 - 内置 LSP 支持。
 - 聚焦终端界面 (TUI)。pfcode 由 Neovim 爱好者和 [terminal.shop](https://terminal.shop) 的创建者打造，会持续探索终端的极限。
 - 客户端/服务器架构。可在本机运行，同时用移动设备远程驱动。TUI 只是众多潜在客户端之一。

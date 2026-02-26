@@ -12,7 +12,6 @@ description: المشكلات الشائعة وكيفية حلها.
 يتم حفظ ملفات السجل في:
 
 - **macOS/Linux**: `~/.local/share/opencode/log/`
-- **Windows**: اضغط `WIN+R` والصق `%USERPROFILE%\.local\share\opencode\log`
 
 تتم تسمية ملفات السجل بطوابع زمنية (مثل `2025-01-09T123456.log`) ويتم الاحتفاظ بأحدث 10 ملفات سجل.
 
@@ -25,7 +24,6 @@ description: المشكلات الشائعة وكيفية حلها.
 يخزن opencode بيانات الجلسات وبيانات التطبيق الأخرى على القرص في:
 
 - **macOS/Linux**: `~/.local/share/opencode/`
-- **Windows**: اضغط `WIN+R` والصق `%USERPROFILE%\.local\share\opencode`
 
 يحتوي هذا الدليل على:
 
@@ -59,7 +57,6 @@ description: المشكلات الشائعة وكيفية حلها.
 
 - **macOS/Linux**: `~/.config/opencode/opencode.jsonc` (أو `~/.config/opencode/opencode.json`)
 - **macOS/Linux** (عمليات تثبيت أقدم): `~/.local/share/opencode/opencode.jsonc`
-- **Windows**: اضغط `WIN+R` والصق `%USERPROFILE%\.config\opencode\opencode.jsonc`
 
 إذا كانت لديك إضافات مضبوطة، فقم بتعطيلها مؤقتا بإزالة المفتاح أو ضبطه على مصفوفة فارغة:
 
@@ -76,7 +73,6 @@ description: المشكلات الشائعة وكيفية حلها.
 
 - **إضافات عامة**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
-  - **Windows**: اضغط `WIN+R` والصق `%USERPROFILE%\.config\opencode\plugins`
 - **إضافات المشروع** (فقط إذا كنت تستخدم إعدادات لكل مشروع)
   - `<your-project>/.opencode/plugins/`
 
@@ -93,7 +89,6 @@ description: المشكلات الشائعة وكيفية حلها.
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> الصق `~/.cache/opencode`
 - **Linux**: احذف `~/.cache/opencode` (أو شغّل `rm -rf ~/.cache/opencode`)
-- **Windows**: اضغط `WIN+R` والصق `%USERPROFILE%\.cache\opencode`
 
 3. أعد تشغيل OpenCode Desktop.
 
@@ -130,15 +125,11 @@ description: المشكلات الشائعة وكيفية حلها.
 
 ---
 
-### Windows: بيئة تشغيل WebView2
 
-على Windows، يتطلب OpenCode Desktop وجود **WebView2 Runtime** الخاصة بـ Microsoft Edge. إذا فتح التطبيق نافذة فارغة أو لم يبدأ، فقم بتثبيت/تحديث WebView2 ثم جرّب مجددا.
 
 ---
 
-### Windows: مشكلات الأداء العامة
 
-إذا كنت تواجه بطءا في الأداء، أو مشكلات في الوصول إلى الملفات، أو مشكلات في terminal على Windows، فجرّب استخدام [WSL (نظام Windows الفرعي لـ Linux)](/docs/windows-wsl). يوفر WSL بيئة Linux تعمل بسلاسة أكبر مع ميزات OpenCode.
 
 ---
 
@@ -165,7 +156,6 @@ description: المشكلات الشائعة وكيفية حلها.
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> `~/Library/Application Support` (ثم ابحث عن أسماء الملفات أعلاه)
 - **Linux**: ابحث ضمن `~/.local/share` عن أسماء الملفات أعلاه
-- **Windows**: اضغط `WIN+R` -> `%APPDATA%` (ثم ابحث عن أسماء الملفات أعلاه)
 
 ---
 
@@ -243,7 +233,6 @@ description: المشكلات الشائعة وكيفية حلها.
    rm -rf ~/.local/share/opencode
    ```
 
-   على Windows، اضغط `WIN+R` واحذف: `%USERPROFILE%\.local\share\opencode`
 
 3. أعد المصادقة مع المزوّد باستخدام الأمر `/connect` في واجهة TUI.
 
@@ -261,7 +250,6 @@ description: المشكلات الشائعة وكيفية حلها.
    rm -rf ~/.cache/opencode
    ```
 
-   على Windows، اضغط `WIN+R` واحذف: `%USERPROFILE%\.cache\opencode`
 
 2. أعد تشغيل opencode لإعادة تثبيت أحدث حزم المزوّد
 

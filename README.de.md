@@ -60,7 +60,6 @@ pfcode ist auch als Desktop-Anwendung verfügbar. Lade sie direkt von der [Relea
 | --------------------- | ------------------------------------- |
 | macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
 | macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
-| Windows               | `pfcode-desktop-windows-x64.exe`    |
 | Linux                 | `.deb`, `.rpm` oder AppImage          |
 
 ```bash
@@ -129,7 +128,7 @@ Wenn du an einem Projekt arbeitest, das mit pfcode zusammenhängt und "pfcode" a
 In Bezug auf die Fähigkeiten ist es Claude Code sehr ähnlich. Hier sind die wichtigsten Unterschiede:
 
 - 100% open source
-- Nicht an einen Anbieter gekoppelt. Wir empfehlen die Modelle aus [pfcode Zen](https://jpfchang.org/pfcode/zen); pfcode kann aber auch mit Claude, OpenAI, Google oder sogar lokalen Modellen genutzt werden. Mit der Weiterentwicklung der Modelle werden die Unterschiede kleiner und die Preise sinken, deshalb ist Provider-Unabhängigkeit wichtig.
+- Nicht an einen Anbieter gekoppelt. Wir empfehlen die Modelle aus [provider documentation](https://jpfchang.org/pfcode/docs/providers); pfcode kann aber auch mit Claude, OpenAI, Google oder sogar lokalen Modellen genutzt werden. Mit der Weiterentwicklung der Modelle werden die Unterschiede kleiner und die Preise sinken, deshalb ist Provider-Unabhängigkeit wichtig.
 - LSP-Unterstützung direkt nach dem Start
 - Fokus auf TUI. pfcode wird von Neovim-Nutzern und den Machern von [terminal.shop](https://terminal.shop) gebaut; wir treiben die Grenzen dessen, was im Terminal möglich ist.
 - Client/Server-Architektur. Das ermöglicht z.B., pfcode auf deinem Computer laufen zu lassen, während du es von einer mobilen App aus fernsteuerst. Das TUI-Frontend ist nur einer der möglichen Clients.

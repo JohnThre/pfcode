@@ -12,7 +12,6 @@ Wenn OpenCode Probleme macht, starte mit Logs und lokal gespeicherten Daten auf 
 Logdateien werden hier gespeichert:
 
 - **macOS/Linux**: `~/.local/share/opencode/log/`
-- **Windows**: Press `WIN+R` and paste `%USERPROFILE%\.local\share\opencode\log`
 
 Dateinamen enthalten Zeitstempel (z. B. `2025-01-09T123456.log`) und es bleiben die letzten 10 Logs erhalten.
 
@@ -25,7 +24,6 @@ Mit `--log-level` bekommst du detailliertere Diagnoseinfos, z. B. `opencode --lo
 opencode speichert Sitzungs- und App-Daten auf der Festplatte unter:
 
 - **macOS/Linux**: `~/.local/share/opencode/`
-- **Windows**: Press `WIN+R` and paste `%USERPROFILE%\.local\share\opencode`
 
 Dieses Verzeichnis enthaelt:
 
@@ -60,7 +58,6 @@ Open your global config file and look for a `plugin` key.
 
 - **macOS/Linux**: `~/.config/opencode/opencode.jsonc` (or `~/.config/opencode/opencode.json`)
 - **macOS/Linux** (older installs): `~/.local/share/opencode/opencode.jsonc`
-- **Windows**: Press `WIN+R` and paste `%USERPROFILE%\.config\opencode\opencode.jsonc`
 
 If you have plugins configured, temporarily disable them by removing the key or setting it to an empty array:
 
@@ -77,7 +74,6 @@ OpenCode can also load local plugins from disk. Temporarily move these out of th
 
 - **Global plugins**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
-  - **Windows**: Press `WIN+R` and paste `%USERPROFILE%\.config\opencode\plugins`
 - **Project plugins** (only if you use per-project config)
   - `<your-project>/.opencode/plugins/`
 
@@ -94,7 +90,6 @@ If disabling plugins doesn't help (or a plugin install is stuck), clear the cach
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> paste `~/.cache/opencode`
 - **Linux**: delete `~/.cache/opencode` (or run `rm -rf ~/.cache/opencode`)
-- **Windows**: Press `WIN+R` and paste `%USERPROFILE%\.cache\opencode`
 
 3. Restart OpenCode Desktop.
 
@@ -131,15 +126,11 @@ On Linux, some Wayland setups can cause blank windows or compositor errors.
 
 ---
 
-### Windows: WebView2-Laufzeit
 
-On Windows, OpenCode Desktop requires the Microsoft Edge **WebView2 Runtime**. If the app opens to a blank window or won't start, install/update WebView2 and try again.
 
 ---
 
-### Windows: Allgemeine Performance-Probleme
 
-If you're experiencing slow performance, file access issues, or terminal problems on Windows, try using [WSL (Windows Subsystem for Linux)](/docs/windows-wsl). WSL provides a Linux environment that works more seamlessly with OpenCode's features.
 
 ---
 
@@ -166,7 +157,6 @@ To find the directory quickly:
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> `~/Library/Application Support` (then search for the filenames above)
 - **Linux**: search under `~/.local/share` for the filenames above
-- **Windows**: Press `WIN+R` -> `%APPDATA%` (then search for the filenames above)
 
 ---
 
@@ -245,7 +235,6 @@ To resolve this:
    rm -rf ~/.local/share/opencode
    ```
 
-   On Windows, press `WIN+R` and delete: `%USERPROFILE%\.local\share\opencode`
 
 3. Re-authenticate with your provider using the `/connect` command in the TUI.
 
@@ -263,7 +252,6 @@ To resolve provider package issues:
    rm -rf ~/.cache/opencode
    ```
 
-   On Windows, press `WIN+R` and delete: `%USERPROFILE%\.cache\opencode`
 
 2. Restart opencode to reinstall the latest provider packages
 

@@ -12,7 +12,6 @@ opencode ile ilgili bir sorunu ayiklamak icin once loglari ve diskte tuttugu yer
 Log dosyalari su konuma yazilir:
 
 - **macOS/Linux**: `~/.local/share/opencode/log/`
-- **Windows**: `WIN+R` tuslayip `%USERPROFILE%\.local\share\opencode\log` yapistirin
 
 Log dosyalari zaman damgasiyla adlandirilir (ornegin `2025-01-09T123456.log`) ve en yeni 10 log dosyasi tutulur.
 
@@ -25,7 +24,6 @@ Daha ayrintili ayiklama bilgisi icin `--log-level` komut satiri secenegini kulla
 opencode, oturum verilerini ve diger uygulama verilerini diskte su konumda saklar:
 
 - **macOS/Linux**: `~/.local/share/opencode/`
-- **Windows**: `WIN+R` tuslayip `%USERPROFILE%\.local\share\opencode` yapistirin
 
 Bu dizin sunlari icerir:
 
@@ -59,7 +57,6 @@ Global config dosyanizi acin ve `plugin` anahtarini arayin.
 
 - **macOS/Linux**: `~/.config/opencode/opencode.jsonc` (veya `~/.config/opencode/opencode.json`)
 - **macOS/Linux** (eski kurulumlar): `~/.local/share/opencode/opencode.jsonc`
-- **Windows**: `WIN+R` tuslayip `%USERPROFILE%\.config\opencode\opencode.jsonc` yapistirin
 
 Plugin tanimliysa anahtari kaldirarak veya bos bir diziye cekerek gecici olarak devre disi birakin:
 
@@ -76,7 +73,6 @@ opencode diskten yerel plugin de yukleyebilir. Bu dizinleri gecici olarak tasiyi
 
 - **Global plugins**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
-  - **Windows**: `WIN+R` tuslayip `%USERPROFILE%\.config\opencode\plugins` yapistirin
 - **Project plugins** (sadece proje bazli config kullaniyorsaniz)
   - `<your-project>/.opencode/plugins/`
 
@@ -93,7 +89,6 @@ Pluginleri kapatmak ise yaramazsa (veya plugin kurulumu takili kaldiysa), openco
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> `~/.cache/opencode`
 - **Linux**: `~/.cache/opencode` dizinini silin (veya `rm -rf ~/.cache/opencode` calistirin)
-- **Windows**: `WIN+R` tuslayip `%USERPROFILE%\.cache\opencode` yapistirin
 
 3. opencode Desktop'u yeniden baslatin
 
@@ -130,15 +125,11 @@ Linux'ta bazi Wayland kurulumlari bos pencere veya compositor hatalarina yol aca
 
 ---
 
-### Windows: WebView2 Çalışma Zamanı
 
-Windows'ta opencode Desktop, Microsoft Edge **WebView2 Runtime** gerektirir. Uygulama bos pencereyle aciliyorsa veya hic baslamiyorsa WebView2'yi kurup/guncelleyip tekrar deneyin.
 
 ---
 
-### Windows: Genel performans sorunları
 
-Windows'ta yavaslik, dosya erisim sorunlari veya terminal problemleri yasiyorsaniz [WSL (Windows Subsystem for Linux)](/docs/windows-wsl) kullanmayi deneyin. WSL, opencode ozellikleriyle daha sorunsuz calisan bir Linux ortami saglar.
 
 ---
 
@@ -165,7 +156,6 @@ Dizini hizlica bulmak icin:
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> `~/Library/Application Support` (ardindan yukaridaki dosya adlarini aratin)
 - **Linux**: `~/.local/share` altinda bu dosya adlarini aratin
-- **Windows**: `WIN+R` -> `%APPDATA%` (ardindan bu dosya adlarini aratin)
 
 ---
 
@@ -243,7 +233,6 @@ Cozum adimlari:
    rm -rf ~/.local/share/opencode
    ```
 
-   Windows'ta `WIN+R` tuslayip su konumu silin: `%USERPROFILE%\.local\share\opencode`
 
 3. TUI'da `/connect` komutuyla provider kimlik dogrulamasini tekrar yapin
 
@@ -261,7 +250,6 @@ Provider paket sorunlarini gidermek icin:
    rm -rf ~/.cache/opencode
    ```
 
-   Windows'ta `WIN+R` tuslayip su konumu silin: `%USERPROFILE%\.cache\opencode`
 
 2. En guncel provider paketlerini yeniden kurmak icin opencode'u yeniden baslatin
 

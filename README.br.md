@@ -61,7 +61,6 @@ O pfcode também está disponível como aplicativo desktop. Baixe diretamente pe
 | --------------------- | ------------------------------------- |
 | macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
 | macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
-| Windows               | `pfcode-desktop-windows-x64.exe`    |
 | Linux                 | `.deb`, `.rpm` ou AppImage            |
 
 ```bash
@@ -130,7 +129,7 @@ Se você estiver trabalhando em um projeto relacionado ao pfcode e estiver usand
 É muito parecido com o Claude Code em termos de capacidade. Aqui estão as principais diferenças:
 
 - 100% open source
-- Não está acoplado a nenhum provedor. Embora recomendemos os modelos que oferecemos pelo [pfcode Zen](https://jpfchang.org/pfcode/zen); o pfcode pode ser usado com Claude, OpenAI, Google ou até modelos locais. À medida que os modelos evoluem, as diferenças diminuem e os preços caem, então ser provider-agnostic é importante.
+- Não está acoplado a nenhum provedor. Embora recomendemos os modelos que oferecemos pelo [provider documentation](https://jpfchang.org/pfcode/docs/providers); o pfcode pode ser usado com Claude, OpenAI, Google ou até modelos locais. À medida que os modelos evoluem, as diferenças diminuem e os preços caem, então ser provider-agnostic é importante.
 - Suporte a LSP pronto para uso
 - Foco em TUI. O pfcode é construído por usuários de neovim e pelos criadores do [terminal.shop](https://terminal.shop); vamos levar ao limite o que é possível no terminal.
 - Arquitetura cliente/servidor. Isso, por exemplo, permite executar o pfcode no seu computador enquanto você o controla remotamente por um aplicativo mobile. Isso significa que o frontend TUI é apenas um dos possíveis clientes.

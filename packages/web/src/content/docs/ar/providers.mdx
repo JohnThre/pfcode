@@ -47,13 +47,13 @@ export const console = config.console
 
 ---
 
-## OpenCode Zen
+## provider documentation
 
-OpenCode Zen هي قائمة نماذج يوفّرها فريق OpenCode وقد تم
-اختبارها والتحقق من أنها تعمل بشكل جيد مع OpenCode. [اعرف المزيد](/docs/zen).
+provider documentation هي قائمة نماذج يوفّرها فريق OpenCode وقد تم
+اختبارها والتحقق من أنها تعمل بشكل جيد مع OpenCode. [اعرف المزيد](/docs/providers).
 
 :::tip
-إذا كنت جديدا، فننصح بالبدء مع OpenCode Zen.
+إذا كنت جديدا، فننصح بالبدء مع provider documentation.
 :::
 
 1. شغّل الأمر `/connect` في TUI، واختر opencode، ثم انتقل إلى [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth).
@@ -1248,13 +1248,13 @@ npm install -g opencode-helicone-session
 
 ---
 
-### OpenCode Zen
+### provider documentation
 
-OpenCode Zen هي قائمة من النماذج التي تم اختبارها والتحقق منها مقدّمة من فريق OpenCode. [اعرف المزيد](/docs/zen).
+provider documentation هي قائمة من النماذج التي تم اختبارها والتحقق منها مقدّمة من فريق OpenCode. [اعرف المزيد](/docs/providers).
 
-1. سجّل الدخول إلى **<a href={console}>OpenCode Zen</a>** وانقر **Create API Key**.
+1. سجّل الدخول إلى **<a href={console}>provider documentation</a>** وانقر **Create API Key**.
 
-2. شغّل الأمر `/connect` وابحث عن **OpenCode Zen**.
+2. شغّل الأمر `/connect` وابحث عن **provider documentation**.
 
    ```txt
    /connect
@@ -1590,188 +1590,3 @@ OpenCode Zen هي قائمة من النماذج التي تم اختبارها 
 ---
 
 
-### ZenMux
-
-1. توجّه إلى [ZenMux dashboard](https://zenmux.ai/settings/keys)، وانقر **Create API Key**، ثم انسخ المفتاح.
-
-2. شغّل الأمر `/connect` وابحث عن ZenMux.
-
-   ```txt
-   /connect
-   ```
-
-3. أدخل مفتاح API الخاص بالمزوّد.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. يتم تحميل العديد من نماذج ZenMux مسبقا بشكل افتراضي؛ شغّل الأمر `/models` لاختيار ما تريده.
-
-   ```txt
-   /models
-   ```
-
-   يمكنك أيضا إضافة نماذج إضافية عبر إعدادات opencode.
-
-   ```json title="opencode.json" {6}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "zenmux": {
-         "models": {
-           "somecoolnewmodel": {}
-         }
-       }
-     }
-   }
-   ```
-
----
-
-## موفّر مخصّص
-
-لإضافة أي مزوّد **OpenAI-compatible** غير موجود ضمن الأمر `/connect`:
-
-:::tip
-يمكنك استخدام أي مزوّد OpenAI-compatible مع opencode. معظم مزوّدي الذكاء الاصطناعي الحديثة يقدّمون APIs متوافقة مع OpenAI.
-:::
-
-1. شغّل الأمر `/connect` ومرّر للأسفل حتى **Other**.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◆  Select provider
-   │  ...
-   │  ● Other
-   └
-   ```
-
-2. أدخل ID فريدا للمزوّد.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◇  Enter provider id
-   │  myprovider
-   └
-   ```
-
-   :::note
-   اختر ID سهل التذكر؛ ستستخدمه في ملف الإعدادات.
-   :::
-
-3. أدخل مفتاح API الخاص بالمزوّد.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ▲  This only stores a credential for myprovider - you will need to configure it in opencode.json, check the docs for examples.
-   │
-   ◇  Enter your API key
-   │  sk-...
-   └
-   ```
-
-4. أنشئ أو حدّث ملف `opencode.json` في دليل مشروعك:
-
-   ```json title="opencode.json" ""myprovider"" {5-15}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "myprovider": {
-         "npm": "@ai-sdk/openai-compatible",
-         "name": "My AI ProviderDisplay Name",
-         "options": {
-           "baseURL": "https://api.myprovider.com/v1"
-         },
-         "models": {
-           "my-model-name": {
-             "name": "My Model Display Name"
-           }
-         }
-       }
-     }
-   }
-   ```
-
-   خيارات التهيئة هي:
-   - **npm**: حزمة AI SDK المستخدمة؛ استخدم `@ai-sdk/openai-compatible` للمزوّدات OpenAI-compatible
-   - **name**: اسم العرض في واجهة المستخدم.
-   - **models**: النماذج المتاحة.
-   - **options.baseURL**: عنوان URL لنقطة نهاية API.
-   - **options.apiKey**: تعيين مفتاح API اختياريا إذا لم تكن تستخدم auth.
-   - **options.headers**: تعيين ترويسات مخصّصة اختياريا.
-
-   مزيد من التفاصيل حول الخيارات المتقدمة في المثال التالي.
-
-5. شغّل الأمر `/models` وستظهر المزوّدات والنماذج المخصّصة في قائمة الاختيار.
-
----
-
-##### مثال
-
-إليك مثالا يضبط خيارات `apiKey` و`headers` وخيارات `limit` الخاصة بالنموذج.
-
-```json title="opencode.json" {9,11,17-20}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1",
-        "apiKey": "{env:ANTHROPIC_API_KEY}",
-        "headers": {
-          "Authorization": "Bearer custom-token"
-        }
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-تفاصيل التهيئة:
-
-- **apiKey**: يتم تعيينه عبر صيغة متغيرات `env`، [اعرف المزيد](/docs/config#env-vars).
-- **headers**: ترويسات مخصّصة تُرسل مع كل طلب.
-- **limit.context**: الحد الأقصى لرموز الإدخال التي يقبلها النموذج.
-- **limit.output**: الحد الأقصى للرموز التي يمكن للنموذج توليدها.
-
-تسمح حقول `limit` لـ OpenCode بفهم مقدار السياق المتبقي لديك. تسحب المزوّدات القياسية هذه القيم تلقائيا من models.dev.
-
----
-
-## استكشاف الأخطاء وإصلاحها
-
-إذا كنت تواجه مشكلة في تهيئة مزوّد، فتحقق مما يلي:
-
-1. **تحقق من إعداد auth**: شغّل `opencode auth list` لمعرفة ما إذا كانت بيانات الاعتماد
-   الخاصة بالمزوّد قد أضيفت إلى إعداداتك.
-
-   لا ينطبق هذا على مزوّدات مثل Amazon Bedrock التي تعتمد على متغيرات البيئة لـ auth.
-
-2. للمزوّدات المخصّصة، راجع إعدادات opencode وتأكد من:
-   - أن provider ID المستخدم في الأمر `/connect` يطابق الـ ID في إعدادات opencode.
-   - استخدام حزمة npm الصحيحة للمزوّد. على سبيل المثال استخدم `@ai-sdk/cerebras` لـ Cerebras. ولكل المزوّدات الأخرى المتوافقة مع OpenAI استخدم `@ai-sdk/openai-compatible`.
-   - استخدام نقطة نهاية API الصحيحة في الحقل `options.baseURL`.

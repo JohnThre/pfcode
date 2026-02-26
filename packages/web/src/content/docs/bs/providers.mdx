@@ -48,13 +48,13 @@ Možete prilagoditi osnovni URL za bilo kojeg provajdera postavljanjem opcije `b
 
 ---
 
-## OpenCode Zen
+## provider documentation
 
-OpenCode Zen je lista modela koje je obezbedio OpenCode tim koji su bili
-testirano i potvrđeno da dobro radi sa OpenCode. [Saznajte više](/docs/zen).
+provider documentation je lista modela koje je obezbedio OpenCode tim koji su bili
+testirano i potvrđeno da dobro radi sa OpenCode. [Saznajte više](/docs/providers).
 
 :::tip
-Ako ste novi, preporučujemo da počnete sa OpenCode Zen.
+Ako ste novi, preporučujemo da počnete sa provider documentation.
 :::
 
 1. Pokrenite naredbu `/connect` u TUI-u, odaberite opencode i idite na [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth).
@@ -1257,13 +1257,13 @@ Ako već imate API ključ, možete odabrati **Ručno unesite API ključ** i zali
 
 ---
 
-### OpenCode Zen
+### provider documentation
 
-OpenCode Zen je lista testiranih i verifikovanih modela koju je obezbedio OpenCode tim. [Saznajte više](/docs/zen).
+provider documentation je lista testiranih i verifikovanih modela koju je obezbedio OpenCode tim. [Saznajte više](/docs/providers).
 
-1. Prijavite se na **<a href={console}>OpenCode Zen</a>** i kliknite na **Kreiraj API ključ**.
+1. Prijavite se na **<a href={console}>provider documentation</a>** i kliknite na **Kreiraj API ključ**.
 
-2. Pokrenite naredbu `/connect` i potražite **OpenCode Zen**.
+2. Pokrenite naredbu `/connect` i potražite **provider documentation**.
 
 ```txt
    /connect
@@ -1599,189 +1599,3 @@ Neke korisne opcije rutiranja:
 ---
 
 
-### ZenMux
-
-1. Idite na [ZenMux kontrolnu tablu](https://zenmux.ai/settings/keys), kliknite na **Kreiraj API ključ** i kopirajte ključ.
-
-2. Pokrenite naredbu `/connect` i potražite ZenMux.
-
-```txt
-   /connect
-```
-
-3. Unesite API ključ za provajdera.
-
-```txt
-   ┌ API key
-   │
-   │
-   └ enter
-```
-
-4. Mnogi ZenMux modeli su unaprijed učitani po defaultu, pokrenite naredbu `/models` da odaberete onaj koji želite.
-
-```txt
-   /models
-```
-
-Također možete dodati dodatne modele putem vaše opencode konfiguracije.
-
-```json title="opencode.json" {6}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "zenmux": {
-      "models": {
-        "somecoolnewmodel": {}
-      }
-    }
-  }
-}
-```
-
----
-
-## Prilagođeni provajder
-
-Da biste dodali bilo kojeg **OpenAI-kompatibilnog** provajdera koji nije naveden u naredbi `/connect`:
-
-:::tip
-Možete koristiti bilo kojeg OpenAI kompatibilnog provajdera s opencode-om. Većina modernih AI provajdera nudi API-je kompatibilne sa OpenAI.
-:::
-
-1. Pokrenite naredbu `/connect` i pomaknite se prema dolje do **Ostalo**.
-
-```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◆  Select provider
-   │  ...
-   │  ● Other
-   └
-```
-
-2. Unesite jedinstveni ID za provajdera.
-
-```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◇  Enter provider id
-   │  myprovider
-   └
-```
-
-:::note
-Odaberite ID koji se pamti, to ćete koristiti u svom konfiguracijskom fajlu.
-:::
-
-3. Unesite svoj API ključ za provajdera.
-
-```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ▲  This only stores a credential for myprovider - you will need to configure it in opencode.json, check the docs for examples.
-   │
-   ◇  Enter your API key
-   │  sk-...
-   └
-```
-
-4. Kreirajte ili ažurirajte svoju `opencode.json` datoteku u direktoriju projekta:
-
-```json title="opencode.json" ""myprovider"" {5-15}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1"
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name"
-        }
-      }
-    }
-  }
-}
-```
-
-Evo opcija konfiguracije:
-
-- **npm**: AI SDK paket za korištenje, `@ai-sdk/openai-compatible` za OpenAI-kompatibilne provajdere
-- **name**: Ime za prikaz u korisničkom sučelju.
-- **modeli**: Dostupni modeli.
-- **options.baseURL**: URL krajnje tačke API-ja.
-- **options.apiKey**: Opciono postavite API ključ, ako ne koristite auth.
-- **options.headers**: Opciono postavite prilagođena zaglavlja.
-
-Više o naprednim opcijama u primjeru ispod.
-
-5. Pokrenite naredbu `/models` i vaš prilagođeni provajder i modeli će se pojaviti na listi izbora.
-
----
-
-##### Primjer
-
-Evo primjera postavljanja opcija `apiKey`, `headers` i modela `limit`.
-
-```json title="opencode.json" {9,11,17-20}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1",
-        "apiKey": "{env:ANTHROPIC_API_KEY}",
-        "headers": {
-          "Authorization": "Bearer custom-token"
-        }
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-Detalji konfiguracije:
-
-- **apiKey**: Postavite pomoću sintakse varijable `env`, [saznajte više](/docs/config#env-vars).
-- **zaglavlja**: Prilagođena zaglavlja se šalju sa svakim zahtjevom.
-- **limit.context**: Maksimalni ulazni tokeni koje model prihvata.
-- **limit.output**: Maksimalni tokeni koje model može generirati.
-
-Polja `limit` omogućavaju OpenCode da shvati koliko vam je konteksta ostalo. Standardni dobavljači ih automatski preuzimaju sa models.dev.
-
----
-
-## Rješavanje problema
-
-Ako imate problema s konfiguracijom provajdera, provjerite sljedeće:
-
-1. **Provjerite postavke autentifikacije**: Pokrenite `opencode auth list` da vidite da li su vjerodajnice
-   za provajdera se dodaju u vašu konfiguraciju.
-
-   Ovo se ne odnosi na dobavljače kao što je Amazon Bedrock, koji se oslanjaju na varijable okruženja za svoju autentifikaciju.
-
-2. Za prilagođene provajdere, provjerite OpenCode konfiguraciju i:
-   - Uvjerite se da ID provajdera korišten u naredbi `/connect` odgovara ID-u u vašoj opencode konfiguraciji.
-   - Za provajdera se koristi pravi npm paket. Na primjer, koristite `@ai-sdk/cerebras` za Cerebras. A za sve ostale OpenAI kompatibilne provajdere, koristite `@ai-sdk/openai-compatible`.
-   - Provjerite da li se ispravna krajnja tačka API-ja koristi u polju `options.baseURL`.

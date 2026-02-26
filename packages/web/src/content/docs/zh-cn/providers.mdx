@@ -47,12 +47,12 @@ OpenCode 使用 [AI SDK](https://ai-sdk.dev/) 和 [Models.dev](https://models.de
 
 ---
 
-## OpenCode Zen
+## provider documentation
 
-OpenCode Zen 是由 OpenCode 团队提供的模型列表，这些模型已经过测试和验证，能够与 OpenCode 良好配合使用。[了解更多](/docs/zen)。
+provider documentation 是由 OpenCode 团队提供的模型列表，这些模型已经过测试和验证，能够与 OpenCode 良好配合使用。[了解更多](/docs/providers)。
 
 :::tip
-如果你是新用户，我们建议从 OpenCode Zen 开始。
+如果你是新用户，我们建议从 provider documentation 开始。
 :::
 
 1. 在 TUI 中执行 `/connect` 命令，选择 opencode，然后前往 [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth)。
@@ -1236,13 +1236,13 @@ Ollama 可以自动为 OpenCode 进行配置。详见 [Ollama 集成文档](http
 
 ---
 
-### OpenCode Zen
+### provider documentation
 
-OpenCode Zen 是由 OpenCode 团队提供的经过测试和验证的模型列表。[了解更多](/docs/zen)。
+provider documentation 是由 OpenCode 团队提供的经过测试和验证的模型列表。[了解更多](/docs/providers)。
 
-1. 登录 **<a href={console}>OpenCode Zen</a>** 并点击 **Create API Key**。
+1. 登录 **<a href={console}>provider documentation</a>** 并点击 **Create API Key**。
 
-2. 执行 `/connect` 命令并搜索 **OpenCode Zen**。
+2. 执行 `/connect` 命令并搜索 **provider documentation**。
 
    ```txt
    /connect
@@ -1611,187 +1611,3 @@ Vercel AI Gateway 允许你通过统一端点访问来自 OpenAI、Anthropic、G
 ---
 
 
-### ZenMux
-
-1. 前往 [ZenMux 仪表盘](https://zenmux.ai/settings/keys)，点击 **Create API Key** 并复制密钥。
-
-2. 执行 `/connect` 命令并搜索 ZenMux。
-
-   ```txt
-   /connect
-   ```
-
-3. 输入该提供商的 API 密钥。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. 默认已预加载了许多 ZenMux 模型，执行 `/models` 命令选择你想要的模型。
-
-   ```txt
-   /models
-   ```
-
-   你也可以通过 OpenCode 配置添加更多模型。
-
-   ```json title="opencode.json" {6}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "zenmux": {
-         "models": {
-           "somecoolnewmodel": {}
-         }
-       }
-     }
-   }
-   ```
-
----
-
-## 自定义提供商
-
-要添加 `/connect` 命令中未列出的任何 **OpenAI 兼容**提供商：
-
-:::tip
-你可以在 OpenCode 中使用任何 OpenAI 兼容的提供商。大多数现代 AI 提供商都提供 OpenAI 兼容的 API。
-:::
-
-1. 执行 `/connect` 命令，向下滚动到 **Other**。
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◆  Select provider
-   │  ...
-   │  ● Other
-   └
-   ```
-
-2. 输入该提供商的唯一 ID。
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◇  Enter provider id
-   │  myprovider
-   └
-   ```
-
-   :::note
-   请选择一个容易记住的 ID，你将在配置文件中使用它。
-   :::
-
-3. 输入该提供商的 API 密钥。
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ▲  This only stores a credential for myprovider - you will need to configure it in opencode.json, check the docs for examples.
-   │
-   ◇  Enter your API key
-   │  sk-...
-   └
-   ```
-
-4. 在项目目录中创建或更新 `opencode.json` 文件：
-
-   ```json title="opencode.json" ""myprovider"" {5-15}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "myprovider": {
-         "npm": "@ai-sdk/openai-compatible",
-         "name": "My AI ProviderDisplay Name",
-         "options": {
-           "baseURL": "https://api.myprovider.com/v1"
-         },
-         "models": {
-           "my-model-name": {
-             "name": "My Model Display Name"
-           }
-         }
-       }
-     }
-   }
-   ```
-
-   以下是配置选项说明：
-   - **npm**：要使用的 AI SDK 包，对于 OpenAI 兼容的提供商使用 `@ai-sdk/openai-compatible`
-   - **name**：在 UI 中显示的名称。
-   - **models**：可用模型。
-   - **options.baseURL**：API 端点 URL。
-   - **options.apiKey**：可选，如果不使用 auth 认证，可直接设置 API 密钥。
-   - **options.headers**：可选，设置自定义请求头。
-
-   更多高级选项请参见下面的示例。
-
-5. 执行 `/models` 命令，你自定义的提供商和模型将出现在选择列表中。
-
----
-
-##### 示例
-
-以下是设置 `apiKey`、`headers` 和模型 `limit` 选项的示例。
-
-```json title="opencode.json" {9,11,17-20}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1",
-        "apiKey": "{env:ANTHROPIC_API_KEY}",
-        "headers": {
-          "Authorization": "Bearer custom-token"
-        }
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-配置详情：
-
-- **apiKey**：使用 `env` 变量语法设置，[了解更多](/docs/config#env-vars)。
-- **headers**：随每个请求发送的自定义请求头。
-- **limit.context**：模型接受的最大输入 Token 数。
-- **limit.output**：模型可生成的最大 Token 数。
-
-`limit` 字段让 OpenCode 了解你还剩余多少上下文空间。标准提供商会自动从 models.dev 拉取这些信息。
-
----
-
-## 故障排除
-
-如果你在配置提供商时遇到问题，请检查以下几点：
-
-1. **检查认证设置**：运行 `opencode auth list` 查看该提供商的凭据是否已添加到配置中。
-
-   这不适用于 Amazon Bedrock 等依赖环境变量进行认证的提供商。
-
-2. 对于自定义提供商，请检查 OpenCode 配置并确认：
-   - `/connect` 命令中使用的提供商 ID 与 OpenCode 配置中的 ID 一致。
-   - 使用了正确的 npm 包。例如，Cerebras 应使用 `@ai-sdk/cerebras`。对于其他所有 OpenAI 兼容的提供商，使用 `@ai-sdk/openai-compatible`。
-   - `options.baseURL` 字段中的 API 端点地址正确。

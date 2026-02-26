@@ -48,13 +48,13 @@ config.
 
 ---
 
-## OpenCode Zen
+## provider documentation
 
-OpenCode Zen, opencode ekibi tarafından sağlanan modellerin bir listesidir.
-opencode ile iyi çalıştığı test edilip doğrulandı. [Daha fazla bilgi](/docs/zen).
+provider documentation, opencode ekibi tarafından sağlanan modellerin bir listesidir.
+opencode ile iyi çalıştığı test edilip doğrulandı. [Daha fazla bilgi](/docs/providers).
 
 :::tip
-Yeniyseniz OpenCode Zen ile başlamanızı öneririz.
+Yeniyseniz provider documentation ile başlamanızı öneririz.
 :::
 
 1. TUI'de `/connect` komutunu çalıştırın, opencode'u seçin ve [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth)'ye gidin.
@@ -1253,13 +1253,13 @@ Zaten bir API anahtarınız varsa, **API Anahtarını Manuel Olarak Girin** seç
 
 ---
 
-### OpenCode Zen
+### provider documentation
 
-OpenCode Zen, opencode ekibinin test edip doğruladığı modellerin bir listesidir. [Daha fazla bilgi](/docs/zen).
+provider documentation, opencode ekibinin test edip doğruladığı modellerin bir listesidir. [Daha fazla bilgi](/docs/providers).
 
-1. **<a href={console}>OpenCode Zen</a>**'de oturum açın ve **API Anahtarı Oluştur**'u tıklayın.
+1. **<a href={console}>provider documentation</a>**'de oturum açın ve **API Anahtarı Oluştur**'u tıklayın.
 
-2. `/connect` komutunu çalıştırın ve **OpenCode Zen**'i arayın.
+2. `/connect` komutunu çalıştırın ve **provider documentation**'i arayın.
 
    ```txt
    /connect
@@ -1595,188 +1595,3 @@ Bazı yararlı yönlendirme seçenekleri:
 ---
 
 
-### ZenMux
-
-1. [ZenMux dashboard](https://zenmux.ai/settings/keys)'a gidin, **API Anahtarı Oluştur**'a tıklayın ve anahtarı kopyalayın.
-
-2. `/connect` komutunu çalıştırın ve ZenMux'u arayın.
-
-   ```txt
-   /connect
-   ```
-
-3. Sağlayıcının API anahtarını girin.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Çoğu ZenMux modeli varsayılan olarak önceden yüklenmiştir; istediğinizi seçmek için `/models` komutunu çalıştırın.
-
-   ```txt
-   /models
-   ```
-
-   opencode yapılandırmanız aracılığıyla ek modeller de ekleyebilirsiniz.
-
-   ```json title="opencode.json" {6}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "zenmux": {
-         "models": {
-           "somecoolnewmodel": {}
-         }
-       }
-     }
-   }
-   ```
-
----
-
-## Özel sağlayıcı
-
-`/connect` komutunda listelenmeyen herhangi bir **OpenAI uyumlu** sağlayıcıyı eklemek için:
-
-:::tip
-OpenAI uyumlu herhangi bir sağlayıcıyı opencode ile kullanabilirsiniz. Çoğu modern yapay zeka sağlayıcısı OpenAI uyumlu API'ler sunar.
-:::
-
-1. `/connect` komutunu çalıştırın ve **Diğer** seçeneğine ilerleyin.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◆  Select provider
-   │  ...
-   │  ● Other
-   └
-   ```
-
-2. Sağlayıcı için benzersiz bir kimlik girin.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◇  Enter provider id
-   │  myprovider
-   └
-   ```
-
-   :::note
-   Unutulmaz bir kimlik seçin, bunu yapılandırma dosyanızda kullanacaksınız.
-   :::
-
-3. Sağlayıcı için API anahtarınızı girin.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ▲  This only stores a credential for myprovider - you will need to configure it in opencode.json, check the docs for examples.
-   │
-   ◇  Enter your API key
-   │  sk-...
-   └
-   ```
-
-4. Proje dizininizde `opencode.json` dosyanızı oluşturun veya güncelleyin:
-
-   ```json title="opencode.json" ""myprovider"" {5-15}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "myprovider": {
-         "npm": "@ai-sdk/openai-compatible",
-         "name": "My AI ProviderDisplay Name",
-         "options": {
-           "baseURL": "https://api.myprovider.com/v1"
-         },
-         "models": {
-           "my-model-name": {
-             "name": "My Model Display Name"
-           }
-         }
-       }
-     }
-   }
-   ```
-
-   Yapılandırma seçenekleri şunlardır:
-   - **npm**: Kullanılacak AI SDK paketi, OpenAI uyumlu sağlayıcılar için `@ai-sdk/openai-compatible`
-   - **name**: UI'daki görünen ad.
-   - **modeller**: Mevcut modeller.
-   - **options.baseURL**: API endpoint URL.
-   - **options.apiKey**: Kimlik doğrulama kullanılmıyorsa isteğe bağlı olarak API anahtarını ayarlayın.
-   - **options.headers**: İsteğe bağlı olarak özel başlıklar ayarlayın.
-
-   Aşağıdaki örnekte gelişmiş seçenekler hakkında daha fazla bilgi bulabilirsiniz.
-
-5. `/models` komutunu çalıştırın; özel sağlayıcınız ve modelleriniz seçim listesinde görünecektir.
-
----
-
-##### Örnek
-
-Burada `apiKey`, `headers` ve model `limit` seçeneklerini ayarlayan bir örnek verilmiştir.
-
-```json title="opencode.json" {9,11,17-20}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1",
-        "apiKey": "{env:ANTHROPIC_API_KEY}",
-        "headers": {
-          "Authorization": "Bearer custom-token"
-        }
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-Yapılandırma ayrıntıları:
-
-- **apiKey**: `env` değişken söz dizimini kullanarak ayarlayın, [daha fazla bilgi](/docs/config#env-vars).
-- **headers**: Her istekle birlikte gönderilen özel başlıklar.
-- **limit.context**: Modelin kabul ettiği maksimum giriş tokenları.
-- **limit.output**: Modelin üretebileceği maksimum token sayısı.
-
-`limit` alanları opencode'un ne kadar bağlamınız kaldığını anlamasını sağlar. Standart sağlayıcılar bunları models.dev'den otomatik olarak alır.
-
----
-
-## Sorun Giderme
-
-Sağlayıcıyı yapılandırma konusunda sorun yaşıyorsanız aşağıdakileri kontrol edin:
-
-1. **Kimlik doğrulama kurulumunu kontrol edin**: Kimlik bilgilerinin geçerli olup olmadığını görmek için `opencode auth list` komutunu çalıştırın.
-   sağlayıcı için yapılandırmanıza eklenir.
-
-   Bu, kimlik doğrulaması için ortam değişkenlerine güvenen Amazon Bedrock gibi sağlayıcılar için geçerli değildir.
-
-2. Özel sağlayıcılar için opencode yapılandırmasını kontrol edin ve:
-   - `/connect` komutunda kullanılan sağlayıcı kimliğinin, opencode yapılandırmanızdaki kimlikle eşleştiğinden emin olun.
-   - Sağlayıcı için doğru npm paketi kullanılıyor. Örneğin Cerebras için `@ai-sdk/cerebras` kullanın. Diğer tüm OpenAI uyumlu sağlayıcılar için `@ai-sdk/openai-compatible` kullanın.
-   - `options.baseURL` alanında doğru API bitiş noktasının kullanıldığını kontrol edin.

@@ -652,7 +652,7 @@ function App() {
         DialogAlert.show(
           dialog,
           "Warning",
-          "While openrouter is a convenient way to access LLMs your request will often be routed to subpar providers that do not work well in our testing.\n\nFor reliable access to models check out OpenCode Zen\nhttps://jpfchang.org/pfcode/zen",
+          "While openrouter is a convenient way to access LLMs your request will often be routed to subpar providers that do not work well in our testing.\n\nFor reliable access to models configure one of the supported providers directly.\nhttps://jpfchang.org/pfcode/docs/providers",
         ).then(() => kv.set("openrouter_warning", true))
       })
     }

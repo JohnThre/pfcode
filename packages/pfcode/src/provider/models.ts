@@ -15,6 +15,8 @@ export namespace ModelsDev {
   const log = Log.create({ service: "models.dev" })
   const filepath = path.join(Global.Path.cache, "models.json")
   const BLOCKED_PROVIDER_IDS = new Set([
+    "opencode",
+    "zenmux",
     "alibaba",
     "alibaba-cn",
     "deepseek",

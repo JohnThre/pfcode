@@ -48,13 +48,13 @@ Sie können die Base URL für jeden Anbieter anpassen, indem Sie die Option `bas
 
 ---
 
-## OpenCode Zen
+## provider documentation
 
-OpenCode Zen ist eine Liste von Modellen, die vom OpenCode-Team bereitgestellt wurden
-Getestet und verifiziert, dass es gut mit OpenCode funktioniert. [Learn more](/docs/zen).
+provider documentation ist eine Liste von Modellen, die vom OpenCode-Team bereitgestellt wurden
+Getestet und verifiziert, dass es gut mit OpenCode funktioniert. [Learn more](/docs/providers).
 
 :::tip
-Wenn Sie neu sind, empfehlen wir Ihnen, mit OpenCode Zen zu beginnen.
+Wenn Sie neu sind, empfehlen wir Ihnen, mit provider documentation zu beginnen.
 :::
 
 1. Führen Sie den Befehl `/connect` in TUI aus, wählen Sie OpenCode aus und gehen Sie zu [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth).
@@ -1252,13 +1252,13 @@ Wenn Sie bereits über einen API-Schlüssel verfügen, können Sie **API-Schlüs
 
 ---
 
-### OpenCode Zen
+### provider documentation
 
-OpenCode Zen ist eine Liste getesteter und verifizierter Modelle, die vom OpenCode-Team bereitgestellt werden. [Learn more](/docs/zen).
+provider documentation ist eine Liste getesteter und verifizierter Modelle, die vom OpenCode-Team bereitgestellt werden. [Learn more](/docs/providers).
 
-1. Melden Sie sich bei **<a href={console}>OpenCode Zen</a>** an und klicken Sie auf **Create API Key**.
+1. Melden Sie sich bei **<a href={console}>provider documentation</a>** an und klicken Sie auf **Create API Key**.
 
-2. Führen Sie den Befehl `/connect` aus und suchen Sie nach **OpenCode Zen**.
+2. Führen Sie den Befehl `/connect` aus und suchen Sie nach **provider documentation**.
 
    ```txt
    /connect
@@ -1594,188 +1594,3 @@ Einige nützliche Routing-Optionen:
 ---
 
 
-### ZenMux
-
-1. Gehen Sie zu [ZenMux dashboard](https://zenmux.ai/settings/keys), klicken Sie auf **Create API Key** und kopieren Sie den Schlüssel.
-
-2. Führen Sie den Befehl `/connect` aus und suchen Sie nach ZenMux.
-
-   ```txt
-   /connect
-   ```
-
-3. Geben Sie den Schlüssel API für den Anbieter ein.
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. Viele ZenMux-Modelle sind standardmäßig vorinstalliert. Führen Sie den Befehl `/models` aus, um das gewünschte Modell auszuwählen.
-
-   ```txt
-   /models
-   ```
-
-   Sie können auch zusätzliche Modelle über Ihre OpenCode-Konfiguration hinzufügen.
-
-   ```json title="opencode.json" {6}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "zenmux": {
-         "models": {
-           "somecoolnewmodel": {}
-         }
-       }
-     }
-   }
-   ```
-
----
-
-## Benutzerdefinierter Anbieter
-
-So fügen Sie einen **OpenAI-kompatiblen** Anbieter hinzu, der nicht im Befehl `/connect` aufgeführt ist:
-
-:::tip
-Sie können jeden OpenAI-kompatiblen Anbieter mit OpenCode verwenden. Die meisten modernen AI-Anbieter bieten OpenAI-kompatible APIs an.
-:::
-
-1. Führen Sie den Befehl `/connect` aus und scrollen Sie nach unten zu **Andere**.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◆  Select provider
-   │  ...
-   │  ● Other
-   └
-   ```
-
-2. Geben Sie einen eindeutigen ID für den Anbieter ein.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◇  Enter provider id
-   │  myprovider
-   └
-   ```
-
-   :::note
-   Wählen Sie einen einprägsamen ID, den Sie in Ihrer Konfigurationsdatei verwenden.
-   :::
-
-3. Geben Sie Ihren API-Schlüssel für den Anbieter ein.
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ▲  This only stores a credential for myprovider - you will need to configure it in opencode.json, check the docs for examples.
-   │
-   ◇  Enter your API key
-   │  sk-...
-   └
-   ```
-
-4. Erstellen oder aktualisieren Sie Ihre `opencode.json`-Datei in Ihrem Projektverzeichnis:
-
-   ```json title="opencode.json" ""myprovider"" {5-15}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "myprovider": {
-         "npm": "@ai-sdk/openai-compatible",
-         "name": "My AI ProviderDisplay Name",
-         "options": {
-           "baseURL": "https://api.myprovider.com/v1"
-         },
-         "models": {
-           "my-model-name": {
-             "name": "My Model Display Name"
-           }
-         }
-       }
-     }
-   }
-   ```
-
-   Hier sind die Konfigurationsmöglichkeiten:
-   - **npm**: AI SDK zu verwendendes Paket, `@ai-sdk/openai-compatible` für OpenAI-kompatible Anbieter
-   - **Name**: Anzeigename in UI.
-   - **Modelle**: Verfügbare Modelle.
-   - **options.baseURL**: API endpoint URL.
-   - **Optionen.apiKey**: Legen Sie optional den Schlüssel API fest, wenn Sie keine Authentifizierung verwenden.
-   - **options.headers**: Optional benutzerdefinierte Header festlegen.
-
-   Mehr zu den erweiterten Optionen im Beispiel unten.
-
-5. Führen Sie den Befehl `/models` aus und Ihr benutzerdefinierter Anbieter und Ihre Modelle werden in der Auswahlliste angezeigt.
-
----
-
-##### Beispiel
-
-Hier ist ein Beispiel für die Einstellung der Optionen `apiKey`, `headers` und Modell `limit`.
-
-```json title="opencode.json" {9,11,17-20}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1",
-        "apiKey": "{env:ANTHROPIC_API_KEY}",
-        "headers": {
-          "Authorization": "Bearer custom-token"
-        }
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-Konfigurationsdetails:
-
-- **apiKey**: Wird mit der Variablensyntax `env`, [learn more](/docs/config#env-vars), festgelegt.
-- **Header**: Benutzerdefinierte Header, die mit jeder Anfrage gesendet werden.
-- **limit.context**: Maximale Eingabetokens, die das Modell akzeptiert.
-- **limit.output**: Maximale Token, die das Modell generieren kann.
-
-Mithilfe der `limit`-Felder kann OpenCode erkennen, wie viel Kontext Sie noch haben. Standardanbieter beziehen diese automatisch von models.dev.
-
----
-
-## Fehlerbehebung
-
-Wenn Sie Probleme beim Konfigurieren eines Anbieters haben, überprüfen Sie Folgendes:
-
-1. **Überprüfen Sie die Authentifizierungseinrichtung**: Führen Sie `opencode auth list` aus, um zu sehen, ob die Anmeldeinformationen vorhanden sind
-   für den Anbieter werden Ihrer Konfiguration hinzugefügt.
-
-   Dies gilt nicht für Anbieter wie Amazon Bedrock, die für ihre Authentifizierung auf Umgebungsvariablen angewiesen sind.
-
-2. Überprüfen Sie bei benutzerdefinierten Anbietern die OpenCode-Konfiguration und:
-   - Stellen Sie sicher, dass der im Befehl `/connect` verwendete Anbieter ID mit dem ID in Ihrer OpenCode-Konfiguration übereinstimmt.
-   - Für den Anbieter wird das richtige npm-Paket verwendet. Verwenden Sie beispielsweise `@ai-sdk/cerebras` für Cerebras. Und für alle anderen OpenAI-kompatiblen Anbieter verwenden Sie `@ai-sdk/openai-compatible`.
-   - Überprüfen Sie, ob im Feld `options.baseURL` der richtige Endpunkt API verwendet wird.

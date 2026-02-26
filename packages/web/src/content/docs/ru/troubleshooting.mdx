@@ -12,7 +12,6 @@ description: Распространенные проблемы и способы
 Лог-файлы записываются в:
 
 - **macOS/Linux**: `~/.local/share/opencode/log/`
-- **Windows**: нажмите `WIN+R` и вставьте `%USERPROFILE%\.local\share\opencode\log`.
 
 Файлам журналов присваиваются имена с метками времени (например, `2025-01-09T123456.log`), и сохраняются 10 последних файлов журналов.
 
@@ -25,7 +24,6 @@ description: Распространенные проблемы и способы
 opencode хранит данные сеанса и другие данные приложения на диске по адресу:
 
 - **macOS/Linux**: `~/.local/share/opencode/`
-- **Windows**: нажмите `WIN+R` и вставьте `%USERPROFILE%\.local\share\opencode`.
 
 Этот каталог содержит:
 
@@ -59,7 +57,6 @@ opencode Desktop запускает локальный сервер opencode (с
 
 - **macOS/Linux**: `~/.config/opencode/opencode.jsonc` (или `~/.config/opencode/opencode.json`)
 - **macOS/Linux** (более ранние версии): `~/.local/share/opencode/opencode.jsonc`
-- **Windows**: нажмите `WIN+R` и вставьте `%USERPROFILE%\.config\opencode\opencode.jsonc`.
 
 Если у вас настроены плагины, временно отключите их, удалив ключ или установив для него пустой массив:
 
@@ -76,7 +73,6 @@ opencode также может загружать локальные плаги�
 
 - **Глобальные плагины**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
-  - **Windows**: нажмите `WIN+R` и вставьте `%USERPROFILE%\.config\opencode\plugins`.
 - **Плагины проекта** (только если вы используете конфигурацию для каждого проекта)
   - `<your-project>/.opencode/plugins/`
 
@@ -93,7 +89,6 @@ opencode также может загружать локальные плаги�
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> вставить `~/.cache/opencode`.
 - **Linux**: удалите `~/.cache/opencode` (или запустите `rm -rf ~/.cache/opencode`).
-- **Windows**: нажмите `WIN+R` и вставьте `%USERPROFILE%\.cache\opencode`.
 
 3. Перезапустите рабочий стол opencode.
 
@@ -130,15 +125,11 @@ opencode Desktop может либо запустить собственный �
 
 ---
 
-### Windows: среда выполнения WebView2.
 
-В Windows для opencode Desktop требуется Microsoft Edge **WebView2 Runtime**. Если приложение открывается в пустом окне или не запускается, установите/обновите WebView2 и повторите попытку.
 
 ---
 
-### Windows: общие проблемы с производительностью
 
-Если вы испытываете низкую производительность, проблемы с доступом к файлам или проблемы с terminal в Windows, попробуйте использовать [WSL (подсистема Windows для Linux)](/docs/windows-wsl). WSL предоставляет среду Linux, которая более эффективно работает с функциями opencode.
 
 ---
 
@@ -165,7 +156,6 @@ opencode Desktop отображает системные уведомления 
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> `~/Library/Application Support` (затем найдите имена файлов, указанные выше)
 - **Linux**: найдите в `~/.local/share` имена файлов, указанные выше.
-- **Windows**: нажмите `WIN+R` -> `%APPDATA%` (затем найдите имена файлов, указанные выше).
 
 ---
 
@@ -244,7 +234,6 @@ opencode Desktop отображает системные уведомления 
    rm -rf ~/.local/share/opencode
    ```
 
-   В Windows нажмите `WIN+R` и удалите: `%USERPROFILE%\.local\share\opencode`.
 
 3. Повторно выполните аутентификацию у своего провайдера, используя команду `/connect` в TUI.
 
@@ -262,7 +251,6 @@ opencode Desktop отображает системные уведомления 
    rm -rf ~/.cache/opencode
    ```
 
-   В Windows нажмите `WIN+R` и удалите: `%USERPROFILE%\.cache\opencode`.
 
 2. Перезапустите opencode, чтобы переустановить последние пакеты поставщиков.
 

@@ -39,7 +39,7 @@ export default function () {
         <p>
           <span>
             {i18n.t("workspace.home.banner.beforeLink")}{" "}
-            <a target="_blank" href={language.route("/docs/zen")}>
+            <a target="_blank" href={language.route("/docs/providers")}>
               {i18n.t("common.learnMore")}
             </a>
             .

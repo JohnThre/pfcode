@@ -48,13 +48,13 @@ config.
 
 ---
 
-## OpenCode Zen
+## provider documentation
 
-OpenCode Zen は、OpenCode チームが提供するモデルのリストです。
-OpenCode で適切に動作することがテストおよび検証されています。 [詳細はこちら](/docs/zen)。
+provider documentation は、OpenCode チームが提供するモデルのリストです。
+OpenCode で適切に動作することがテストおよび検証されています。 [詳細はこちら](/docs/providers)。
 
 :::tip
-初めての方は、OpenCode Zen から始めることをお勧めします。
+初めての方は、provider documentation から始めることをお勧めします。
 :::
 
 1. TUI で `/connect` コマンドを実行し、opencode を選択して、[jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth) で認証します。
@@ -1257,13 +1257,13 @@ OpenCode で Ollama Cloud を使用するには:
 
 ---
 
-### OpenCode Zen
+### provider documentation
 
-OpenCode Zen は、OpenCode チームによって提供される、テストおよび検証されたモデルのリストです。 [詳細はこちら](/docs/zen)。
+provider documentation は、OpenCode チームによって提供される、テストおよび検証されたモデルのリストです。 [詳細はこちら](/docs/providers)。
 
-1. **<a href={console}>OpenCode Zen</a>** にサインインし、**API キーの作成** をクリックします。
+1. **<a href={console}>provider documentation</a>** にサインインし、**API キーの作成** をクリックします。
 
-2. `/connect` コマンドを実行し、**OpenCode Zen** を検索します。
+2. `/connect` コマンドを実行し、**provider documentation** を検索します。
 
    ```txt
    /connect
@@ -1599,189 +1599,3 @@ OpenCode 設定を通じてモデルをカスタマイズすることもでき�
 ---
 
 
-### ZenMux
-
-1. [ZenMux ダッシュボード](https://zenmux.ai/settings/keys) に移動し、[**API キーの作成**] をクリックして、キーをコピーします。
-
-2. `/connect` コマンドを実行し、ZenMux を検索します。
-
-   ```txt
-   /connect
-   ```
-
-3. プロバイダーの API キーを入力します。
-
-   ```txt
-   ┌ API key
-   │
-   │
-   └ enter
-   ```
-
-4. 多くの ZenMux モデルはデフォルトでプリロードされており、`/models` コマンドを実行して必要なモデルを選択します。
-
-   ```txt
-   /models
-   ```
-
-OpenCode 設定を通じて追加のモデルを追加することもできます。
-
-```json title="opencode.json" {6}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "zenmux": {
-      "models": {
-        "somecoolnewmodel": {}
-      }
-    }
-  }
-}
-```
-
----
-
-## カスタムプロバイダー
-
-`/connect` コマンドにリストされていない **OpenAI 互換**プロバイダーを追加するには:
-
-:::tip
-OpenAI と互換性のある任意のプロバイダーを OpenCode で使用できます。最新の AI プロバイダーのほとんどは、OpenAI 互換の API を提供しています。
-:::
-
-1. `/connect` コマンドを実行し、**その他**まで下にスクロールします。
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◆  Select provider
-   │  ...
-   │  ● Other
-   └
-   ```
-
-2. プロバイダーの一意の ID を入力します。
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ◇  Enter provider id
-   │  myprovider
-   └
-   ```
-
-:::note
-覚えやすい ID を選択してください。これを設定ファイルで使用します。
-:::
-
-3. プロバイダーの API キーを入力します。
-
-   ```bash
-   $ /connect
-
-   ┌  Add credential
-   │
-   ▲  This only stores a credential for myprovider - you will need to configure it in opencode.json, check the docs for examples.
-   │
-   ◇  Enter your API key
-   │  sk-...
-   └
-   ```
-
-4. プロジェクトディレクトリで `opencode.json` ファイルを作成または更新します。
-
-   ```json title="opencode.json" ""myprovider"" {5-15}
-   {
-     "$schema": "https://jpfchang.org/pfcode/config.json",
-     "provider": {
-       "myprovider": {
-         "npm": "@ai-sdk/openai-compatible",
-         "name": "My AI ProviderDisplay Name",
-         "options": {
-           "baseURL": "https://api.myprovider.com/v1"
-         },
-         "models": {
-           "my-model-name": {
-             "name": "My Model Display Name"
-           }
-         }
-       }
-     }
-   }
-   ```
-
-構成オプションは次のとおりです。
-
-- **npm**: 使用する AI SDK パッケージ、OpenAI 互換プロバイダーの場合は `@ai-sdk/openai-compatible`
-- **name**: UI での表示名。
-- **models**: 利用可能なモデル。
-- **options.baseURL**: API エンドポイント URL。
-- **options.apiKey**: 認証を使用しない場合は、オプションで API キーを設定します。
-- **options.headers**: 必要に応じてカスタムヘッダーを設定します。
-
-詳細オプションの詳細については、以下の例を参照してください。
-
-5. `/models` コマンドを実行すると、カスタムプロバイダーとモデルが選択リストに表示されます。
-
----
-
-##### 例
-
-次に、`apiKey`、`headers`、およびモデル `limit` オプションを設定する例を示します。
-
-```json title="opencode.json" {9,11,17-20}
-{
-  "$schema": "https://jpfchang.org/pfcode/config.json",
-  "provider": {
-    "myprovider": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "My AI ProviderDisplay Name",
-      "options": {
-        "baseURL": "https://api.myprovider.com/v1",
-        "apiKey": "{env:ANTHROPIC_API_KEY}",
-        "headers": {
-          "Authorization": "Bearer custom-token"
-        }
-      },
-      "models": {
-        "my-model-name": {
-          "name": "My Model Display Name",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-設定の詳細:
-
-- **apiKey**: `env` 変数構文を使用して設定します。[詳細については ](/docs/config#env-vars).
-- **headers**: 各リクエストとともに送信されるカスタムヘッダー。
-- **limit.context**: モデルが受け入れる最大入力トークン。
-- **limit.output**: モデルが生成できる最大出力トークン。
-
-`limit` フィールドを使用すると、OpenCode はコンテキストがどのくらい残っているかを理解できます。標準プロバイダーは、これらを models.dev から自動的に取得します。
-
----
-
-## トラブルシューティング
-
-プロバイダーの設定で問題が発生した場合は、次の点を確認してください。
-
-1. **認証設定を確認します**: `opencode auth list` を実行して、資格情報が正しいかどうかを確認します。
-   プロバイダー用のものが設定に追加されます。
-
-これは、認証に環境変数に依存する Amazon Bedrock のようなプロバイダーには当てはまりません。
-
-2. カスタムプロバイダーの場合は、OpenCode 設定を確認し、次のことを行います。
-   - `/connect` コマンドで使用されるプロバイダー ID が、OpenCode 設定内の ID と一致することを確認してください。
-   - プロバイダーには適切な npm パッケージが使用されます。たとえば、Cerebras には `@ai-sdk/cerebras` を使用します。他のすべての OpenAI 互換プロバイダーの場合は、`@ai-sdk/openai-compatible` を使用します。
-   - `options.baseURL` フィールドで正しい API エンドポイントが使用されていることを確認してください。
