@@ -45,13 +45,10 @@
 
 ```bash
 # YOLO
-curl -fsSL https://jpfchang.org/pfcode/install | bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 
 # Package managers
-npm i -g pfcode-ai@latest        # or bun/pnpm/yarn
-brew install anomalyco/tap/opencode # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-mise use -g opencode               # Any OS
+brew install anomalyco/tap/opencode # macOS only
 ```
 
 > [!TIP]
@@ -84,8 +81,8 @@ brew install --cask opencode-desktop
 
 ```bash
 # উদাহরণ
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 ```
 
 ### এজেন্টস (Agents)

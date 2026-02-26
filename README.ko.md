@@ -44,13 +44,10 @@
 
 ```bash
 # YOLO
-curl -fsSL https://jpfchang.org/pfcode/install | bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 
 # 패키지 매니저
-npm i -g pfcode-ai@latest        # bun/pnpm/yarn 도 가능
-brew install anomalyco/tap/opencode # macOS 및 Linux (권장, 항상 최신)
-brew install opencode              # macOS 및 Linux (공식 brew formula, 업데이트 빈도 낮음)
-mise use -g opencode               # 어떤 OS든
+brew install anomalyco/tap/opencode # macOS only
 ```
 
 > [!TIP]
@@ -83,8 +80,20 @@ brew install --cask opencode-desktop
 
 ```bash
 # 예시
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+```
+
+#### Release Verification
+
+All releases are signed with GPG key `9DDD9EC49DFE94CF`:
+
+`Pengfan Chang <cv@jpfchang.org>`
+
+```bash
+gpg --keyserver keyserver.ubuntu.com --recv-keys 9DDD9EC49DFE94CF
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 -c SHA256SUMS
 ```
 
 ### Agents

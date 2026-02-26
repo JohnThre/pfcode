@@ -31,105 +31,34 @@ export const console = config.console
 
 ## 安装
 
-安装 OpenCode 最简单的方法是通过安装脚本。
+Use the platform-specific supported installer:
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+brew install anomalyco/tap/opencode
 ```
 
-你也可以使用以下方式安装：
+macOS support is Homebrew-only.
 
-- **使用 Node.js**
+GNU/Linux support is only through the Linux installer script, and only on:
 
-        <Tabs>
+- Ubuntu
+- Debian
+- Fedora
+- Guix
 
-      <TabItem label="npm">
-      ```bash
-      npm install -g opencode-ai
-      ```
+```bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+```
 
-          </TabItem>
+#### Verify release signatures
 
-        <TabItem label="Bun">
-        ```bash
-        bun install -g opencode-ai
-        ```
+All release artifacts are covered by `SHA256SUMS` signed with key `9DDD9EC49DFE94CF` (`Pengfan Chang <cv@jpfchang.org>`).
 
-          </TabItem>
-
-        <TabItem label="pnpm">
-        ```bash
-        pnpm install -g opencode-ai
-        ```
-
-          </TabItem>
-
-        <TabItem label="Yarn">
-        ```bash
-        yarn global add opencode-ai
-        ```
-
-      </TabItem>
-
-  </Tabs>
-
-- **在 macOS 和 Linux 上使用 Homebrew**
-
-  ```bash
-  brew install anomalyco/tap/opencode
-  ```
-
-  > 我们推荐使用 OpenCode tap 以获取最新版本。官方的 `brew install opencode` formula 由 Homebrew 团队维护，更新频率较低。
-
-- **在 Arch Linux 上安装**
-
-  ```bash
-  sudo pacman -S opencode           # Arch Linux (Stable)
-  paru -S opencode-bin              # Arch Linux (Latest from AUR)
-  ```
-
-#### Windows
-
-:::tip[推荐：使用 WSL]
-为了在 Windows 上获得最佳体验，我们推荐使用 [Windows Subsystem for Linux (WSL)](/docs/windows-wsl)。它提供更好的性能，并完全兼容 OpenCode 的所有功能。
-:::
-
-- **使用 Chocolatey**
-
-  ```bash
-  choco install opencode
-  ```
-
-- **使用 Scoop**
-
-  ```bash
-  scoop install opencode
-  ```
-
-- **使用 NPM**
-
-  ```bash
-  npm install -g opencode-ai
-  ```
-
-- **使用 Mise**
-
-  ```bash
-  mise use -g github:anomalyco/opencode
-  ```
-
-- **使用 Docker**
-
-  ```bash
-  docker run -it --rm ghcr.io/anomalyco/opencode
-  ```
-
-在 Windows 上通过 Bun 安装 OpenCode 的支持目前正在开发中。
-
-你也可以从 [Releases](https://github.com/anomalyco/opencode/releases) 页面直接下载二进制文件。
-
----
-
+```bash
+gpg --keyserver keyserver.ubuntu.com --recv-keys 9DDD9EC49DFE94CF
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 -c SHA256SUMS
+```
 ## 配置
 
 通过 OpenCode，你可以配置 API 密钥来使用任意 LLM 提供商。

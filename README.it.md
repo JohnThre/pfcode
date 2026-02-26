@@ -44,13 +44,10 @@
 
 ```bash
 # YOLO
-curl -fsSL https://jpfchang.org/pfcode/install | bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 
 # Package manager
-npm i -g pfcode-ai@latest        # oppure bun/pnpm/yarn
-brew install anomalyco/tap/opencode # macOS e Linux (consigliato, sempre aggiornato)
-brew install opencode              # macOS e Linux (formula brew ufficiale, aggiornata meno spesso)
-mise use -g opencode               # Qualsiasi OS
+brew install anomalyco/tap/opencode # macOS only
 ```
 
 > [!TIP]
@@ -83,8 +80,8 @@ Lo script di installazione rispetta il seguente ordine di priorità per il perco
 
 ```bash
 # Esempi
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 ```
 
 ### Agenti

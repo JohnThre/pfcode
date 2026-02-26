@@ -45,13 +45,10 @@
 
 ```bash
 # YOLO
-curl -fsSL https://jpfchang.org/pfcode/install | bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 
 # Package manageri
-npm i -g pfcode-ai@latest        # ili bun/pnpm/yarn
-brew install anomalyco/tap/opencode # macOS i Linux (preporučeno, uvijek ažurno)
-brew install opencode              # macOS i Linux (zvanična brew formula, rjeđe se ažurira)
-mise use -g opencode               # Bilo koji OS
+brew install anomalyco/tap/opencode # macOS only
 ```
 
 > [!TIP]
@@ -84,8 +81,8 @@ Instalacijska skripta koristi sljedeći redoslijed prioriteta za putanju instala
 
 ```bash
 # Primjeri
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 ```
 
 ### Agenti

@@ -31,105 +31,34 @@ export const console = config.console
 
 ## 설치
 
-OpenCode를 설치하는 가장 쉬운 방법은 설치 스크립트를 사용하는 것입니다.
+Use the platform-specific supported installer:
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+brew install anomalyco/tap/opencode
 ```
 
-다음 명령으로도 설치할 수 있습니다.
+macOS support is Homebrew-only.
 
-- **Node.js 사용**
+GNU/Linux support is only through the Linux installer script, and only on:
 
-        <Tabs>
+- Ubuntu
+- Debian
+- Fedora
+- Guix
 
-      <TabItem label="npm">
-      ```bash
-      npm install -g opencode-ai
-      ```
+```bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+```
 
-          </TabItem>
+#### Verify release signatures
 
-        <TabItem label="Bun">
-        ```bash
-        bun install -g opencode-ai
-        ```
+All release artifacts are covered by `SHA256SUMS` signed with key `9DDD9EC49DFE94CF` (`Pengfan Chang <cv@jpfchang.org>`).
 
-          </TabItem>
-
-        <TabItem label="pnpm">
-        ```bash
-        pnpm install -g opencode-ai
-        ```
-
-          </TabItem>
-
-        <TabItem label="Yarn">
-        ```bash
-        yarn global add opencode-ai
-        ```
-
-      </TabItem>
-
-  </Tabs>
-
-- **macOS/Linux에서 Homebrew 사용**
-
-  ```bash
-  brew install anomalyco/tap/opencode
-  ```
-
-  > 최신 릴리스를 사용하려면 OpenCode tap 사용을 권장합니다. 공식 `brew install opencode` formula는 Homebrew 팀이 관리하며 업데이트 주기가 더 깁니다.
-
-- **Arch Linux에 설치**
-
-  ```bash
-  sudo pacman -S opencode           # Arch Linux (Stable)
-  paru -S opencode-bin              # Arch Linux (Latest from AUR)
-  ```
-
-#### Windows
-
-:::tip[권장: WSL 사용]
-Windows에서는 [Windows Subsystem for Linux (WSL)](/docs/windows-wsl) 사용을 권장합니다. 성능이 더 좋고 OpenCode 기능과의 완전한 호환성을 제공합니다.
-:::
-
-- **Chocolatey 사용**
-
-  ```bash
-  choco install opencode
-  ```
-
-- **Scoop 사용**
-
-  ```bash
-  scoop install opencode
-  ```
-
-- **NPM 사용**
-
-  ```bash
-  npm install -g opencode-ai
-  ```
-
-- **Mise 사용**
-
-  ```bash
-  mise use -g github:anomalyco/opencode
-  ```
-
-- **Docker 사용**
-
-  ```bash
-  docker run -it --rm ghcr.io/anomalyco/opencode
-  ```
-
-현재 Windows에서 Bun을 사용한 OpenCode 설치 지원은 준비 중입니다.
-
-[Releases](https://github.com/anomalyco/opencode/releases)에서 바이너리를 직접 받아 설치할 수도 있습니다.
-
----
-
+```bash
+gpg --keyserver keyserver.ubuntu.com --recv-keys 9DDD9EC49DFE94CF
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 -c SHA256SUMS
+```
 ## 구성
 
 OpenCode는 API 키를 설정하면 원하는 LLM 제공자를 사용할 수 있습니다.

@@ -31,105 +31,34 @@ For at bruge OpenCode i din terminal skal du bruge:
 
 ## Installation
 
-Den nemmeste måde at installere OpenCode på er gennem installationsscriptet.
+Use the platform-specific supported installer:
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+brew install anomalyco/tap/opencode
 ```
 
-Du kan også installere det med følgende kommandoer:
+macOS support is Homebrew-only.
 
-- **Bruger Node.js**
+GNU/Linux support is only through the Linux installer script, and only on:
 
-        <Tabs>
+- Ubuntu
+- Debian
+- Fedora
+- Guix
 
-      <TabItem label="npm">
-      ```bash
-      npm install -g opencode-ai
-      ```
+```bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+```
 
-          </TabItem>
+#### Verify release signatures
 
-        <TabItem label="Bun">
-        ```bash
-        bun install -g opencode-ai
-        ```
+All release artifacts are covered by `SHA256SUMS` signed with key `9DDD9EC49DFE94CF` (`Pengfan Chang <cv@jpfchang.org>`).
 
-          </TabItem>
-
-        <TabItem label="pnpm">
-        ```bash
-        pnpm install -g opencode-ai
-        ```
-
-          </TabItem>
-
-        <TabItem label="Yarn">
-        ```bash
-        yarn global add opencode-ai
-        ```
-
-      </TabItem>
-
-  </Tabs>
-
-- **Brug af Homebrew på macOS og Linux**
-
-  ```bash
-  brew install anomalyco/tap/opencode
-  ```
-
-  > Vi anbefaler at bruge OpenCode-tap for at få de mest opdaterede udgivelser. Den officielle `brew install opencode`-formel vedligeholdes af Homebrew-teamet og opdateret sjældnere.
-
-- **Brug af Paru på Arch Linux**
-
-  ```bash
-  sudo pacman -S opencode           # Arch Linux (Stable)
-  paru -S opencode-bin              # Arch Linux (Latest from AUR)
-  ```
-
-#### Windows
-
-:::tip[Anbefalet: Brug WSL]
-For at få den bedste oplevelse på Windows anbefaler vi at bruge [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). Det giver bedre ydeevne og fuld kompatibilitet med OpenCodes funktioner.
-:::
-
-- **Brug af Chocolatey**
-
-  ```bash
-  choco install opencode
-  ```
-
-- **Brug af Scoop**
-
-  ```bash
-  scoop install opencode
-  ```
-
-- **Bruger NPM**
-
-  ```bash
-  npm install -g opencode-ai
-  ```
-
-- **Brug af Mise**
-
-  ```bash
-  mise use -g github:anomalyco/opencode
-  ```
-
-- **Brug af Docker**
-
-  ```bash
-  docker run -it --rm ghcr.io/anomalyco/opencode
-  ```
-
-Support til installation af OpenCode på Windows ved hjælp af Bun er i gang.
-
-Du kan også få fat i binæren fra [Releases](https://github.com/anomalyco/opencode/releases).
-
----
-
+```bash
+gpg --keyserver keyserver.ubuntu.com --recv-keys 9DDD9EC49DFE94CF
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 -c SHA256SUMS
+```
 ## Konfiguration
 
 Med OpenCode kan du bruge enhver LLM udbyder ved at konfigurere deres API-nøgler.

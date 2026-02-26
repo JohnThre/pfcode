@@ -31,105 +31,34 @@ Para usar OpenCode en su terminal, necesitará:
 
 ## Instalar
 
-La forma más sencilla de instalar OpenCode es mediante el script de instalación.
+Use the platform-specific supported installer:
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+brew install anomalyco/tap/opencode
 ```
 
-También puedes instalarlo con los siguientes comandos:
+macOS support is Homebrew-only.
 
-- **Usando Node.js**
+GNU/Linux support is only through the Linux installer script, and only on:
 
-        <Tabs>
+- Ubuntu
+- Debian
+- Fedora
+- Guix
 
-      <TabItem label="npm">
-      ```bash
-      npm install -g opencode-ai
-      ```
+```bash
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+```
 
-          </TabItem>
+#### Verify release signatures
 
-        <TabItem label="Bun">
-        ```bash
-        bun install -g opencode-ai
-        ```
+All release artifacts are covered by `SHA256SUMS` signed with key `9DDD9EC49DFE94CF` (`Pengfan Chang <cv@jpfchang.org>`).
 
-          </TabItem>
-
-        <TabItem label="pnpm">
-        ```bash
-        pnpm install -g opencode-ai
-        ```
-
-          </TabItem>
-
-        <TabItem label="Yarn">
-        ```bash
-        yarn global add opencode-ai
-        ```
-
-      </TabItem>
-
-  </Tabs>
-
-- **Usando Homebrew en macOS y Linux**
-
-  ```bash
-  brew install anomalyco/tap/opencode
-  ```
-
-  > Recomendamos utilizar el tap OpenCode para las versiones más actualizadas. La fórmula oficial `brew install opencode` la mantiene el equipo Homebrew y se actualiza con menos frecuencia.
-
-- **Usando Paru en Arch Linux**
-
-  ```bash
-  sudo pacman -S opencode           # Arch Linux (Stable)
-  paru -S opencode-bin              # Arch Linux (Latest from AUR)
-  ```
-
-#### Windows
-
-:::tip[Recomendado: Usar WSL]
-Para obtener la mejor experiencia en Windows, recomendamos utilizar [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). Proporciona un mejor rendimiento y compatibilidad total con las funciones de OpenCode.
-:::
-
-- **Usando Chocolatey**
-
-  ```bash
-  choco install opencode
-  ```
-
-- **Usando Scoop**
-
-  ```bash
-  scoop install opencode
-  ```
-
-- **Usando NPM**
-
-  ```bash
-  npm install -g opencode-ai
-  ```
-
-- **Usando Mise**
-
-  ```bash
-  mise use -g github:anomalyco/opencode
-  ```
-
-- **Usando Docker**
-
-  ```bash
-  docker run -it --rm ghcr.io/anomalyco/opencode
-  ```
-
-Actualmente se encuentra en progreso el soporte para instalar OpenCode en Windows usando Bun.
-
-También puede obtener el binario de [Versiones](https://github.com/anomalyco/opencode/releases).
-
----
-
+```bash
+gpg --keyserver keyserver.ubuntu.com --recv-keys 9DDD9EC49DFE94CF
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 -c SHA256SUMS
+```
 ## Configuración
 
 Con OpenCode puedes usar cualquier proveedor LLM configurando sus claves API.

@@ -43,16 +43,12 @@
 ### Installation
 
 ```bash
-# YOLO
-curl -fsSL https://jpfchang.org/pfcode/install | bash
+# macOS (Homebrew only)
+brew install anomalyco/tap/opencode # macOS only
 
-# Paketmanager
-npm i -g pfcode-ai@latest        # oder bun/pnpm/yarn
-brew install anomalyco/tap/opencode # macOS und Linux (empfohlen, immer aktuell)
-brew install opencode              # macOS und Linux (offizielle Brew-Formula, seltener aktualisiert)
-mise use -g opencode               # jedes Betriebssystem
+# GNU/Linux (Ubuntu, Debian, Fedora, Guix only)
+curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 ```
-
 > [!TIP]
 > Entferne Versionen älter als 0.1.x vor der Installation.
 
@@ -83,8 +79,20 @@ Das Installationsskript beachtet die folgende Prioritätsreihenfolge für den In
 
 ```bash
 # Beispiele
-PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install | bash
+PFCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
+```
+
+#### Release Verification
+
+All releases are signed with GPG key `9DDD9EC49DFE94CF`:
+
+`Pengfan Chang <cv@jpfchang.org>`
+
+```bash
+gpg --keyserver keyserver.ubuntu.com --recv-keys 9DDD9EC49DFE94CF
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 -c SHA256SUMS
 ```
 
 ### Agents
