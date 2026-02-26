@@ -276,6 +276,25 @@ jobs:
           opencode-app-id: ${{ vars.PFCODE_APP_ID }}
           opencode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
 
+      - name: Import release GPG key
+        run: |
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -p "$GNUPGHOME"
+          chmod 700 "$GNUPGHOME"
+          cat > "$RUNNER_TEMP/gpg-loopback" <<'EOF'
+          #!/usr/bin/env bash
+          exec gpg --batch --pinentry-mode loopback --passphrase "$RELEASE_GPG_PASSPHRASE" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/gpg-loopback"
+          echo "${{ secrets.RELEASE_GPG_PRIVATE_KEY }}" | gpg --batch --import
+          gpg --batch --list-secret-keys 9DDD9EC49DFE94CF
+          git config --global user.signingkey 9DDD9EC49DFE94CF
+          git config --global tag.gpgSign true
+          git config --global gpg.program "$RUNNER_TEMP/gpg-loopback"
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+        env:
+          RELEASE_GPG_PASSPHRASE: ${{ secrets.RELEASE_GPG_PASSPHRASE }}
+
       - uses: actions/download-artifact@v4
         with:
           name: opencode-cli
@@ -288,3 +307,39 @@ jobs:
           GITHUB_TOKEN: ${{ steps.committer.outputs.token }}
           GH_REPO: ${{ needs.version.outputs.repo }}
           NPM_CONFIG_PROVENANCE: false
+          RELEASE_GPG_PASSPHRASE: ${{ secrets.RELEASE_GPG_PASSPHRASE }}
+
+      - name: Sign release checksums
+        env:
+          GH_TOKEN: ${{ steps.committer.outputs.token }}
+          GH_REPO: ${{ needs.version.outputs.repo }}
+          PFCODE_VERSION: ${{ needs.version.outputs.version }}
+          RELEASE_GPG_PASSPHRASE: ${{ secrets.RELEASE_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/release-assets"
+          rm -rf "$dir"
+          mkdir -p "$dir"
+
+          gh release download "v${PFCODE_VERSION}" --repo "$GH_REPO" --dir "$dir"
+          (
+            cd "$dir"
+            find . -maxdepth 1 -type f ! -name 'SHA256SUMS' ! -name 'SHA256SUMS.asc' -print0 \
+              | sort -z \
+              | xargs -0 shasum -a 256 > SHA256SUMS
+          )
+
+          gpg --batch --yes \
+            --pinentry-mode loopback \
+            --passphrase "$RELEASE_GPG_PASSPHRASE" \
+            --local-user 9DDD9EC49DFE94CF \
+            --armor \
+            --detach-sign \
+            --output "$dir/SHA256SUMS.asc" \
+            "$dir/SHA256SUMS"
+
+          gh release upload "v${PFCODE_VERSION}" \
+            "$dir/SHA256SUMS" \
+            "$dir/SHA256SUMS.asc" \
+            --repo "$GH_REPO" \
+            --clobber
