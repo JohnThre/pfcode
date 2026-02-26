@@ -47,7 +47,7 @@
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # Менеджеры пакетов
-brew install anomalyco/tap/pfcode # macOS only
+brew install JohnThre/pfcode/pfcode # macOS only
 ```
 
 > [!TIP]
@@ -137,4 +137,4 @@ shasum -a 256 -c SHA256SUMS
 
 ---
 
-**Присоединяйтесь к нашему сообществу** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**Присоединяйтесь к нашему сообществу** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)

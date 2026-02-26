@@ -48,7 +48,7 @@
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # Менеджери пакетів
-brew install anomalyco/tap/pfcode # macOS only
+brew install JohnThre/pfcode/pfcode # macOS only
 ```
 
 > [!TIP]
@@ -127,4 +127,4 @@ pfcode містить два вбудовані агенти, між якими 
 
 ---
 
-**Приєднуйтеся до нашої спільноти** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**Приєднуйтеся до нашої спільноти** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)

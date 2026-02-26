@@ -35,7 +35,7 @@ config.
 
 ```json title="opencode.json" {6}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "anthropic": {
       "options": {
@@ -57,7 +57,7 @@ OpenCode で適切に動作することがテストおよび検証されてい�
 初めての方は、OpenCode Zen から始めることをお勧めします。
 :::
 
-1. TUI で `/connect` コマンドを実行し、opencode を選択して、[opencode.ai/auth](https://opencode.ai/auth) で認証します。
+1. TUI で `/connect` コマンドを実行し、opencode を選択して、[jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth) で認証します。
 
    ```txt
    /connect
@@ -163,7 +163,7 @@ opencode の実行中に次の環境変数のいずれかを設定します。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       "options": {
@@ -191,7 +191,7 @@ Bedrock の VPC エンドポイントを使用している場合:
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       "options": {
@@ -237,7 +237,7 @@ Amazon Bedrock は次の認証優先度を使用します。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       // ...
@@ -489,7 +489,7 @@ OpenCode 設定を通じてモデルを追加することもできます。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "cloudflare-ai-gateway": {
       "models": {
@@ -732,7 +732,7 @@ export GITLAB_OAUTH_CLIENT_ID=your_application_id_here
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "gitlab": {
       "options": {
@@ -753,7 +753,7 @@ GitLab ツール (マージリクエスト、問題、パイプライン、CI/CD
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "plugin": ["@gitlab/opencode-gitlab-plugin"]
 }
 ```
@@ -937,7 +937,7 @@ OpenCode を通じて自動的に構成されていない Helicone の機能ま�
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "helicone": {
       "npm": "@ai-sdk/openai-compatible",
@@ -965,7 +965,7 @@ Helicone は、キャッシュ、ユーザー追跡、セッション管理な�
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "helicone": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1019,7 +1019,7 @@ npm install -g opencode-helicone-session
 
 ```json title="opencode.json" "llama.cpp" {5, 6, 8, 10-15}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "llama.cpp": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1086,7 +1086,7 @@ LM Studio を通じてローカルモデルを使用するように opencode を
 
 ```json title="opencode.json" "lmstudio" {5, 6, 8, 10-14}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "lmstudio": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1153,7 +1153,7 @@ Ollama は OpenCode 用に自動的に構成できます。詳細については
 
 ```json title="opencode.json" "ollama" {5, 6, 8, 10-14}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1315,7 +1315,7 @@ OpenCode 設定を通じて追加のモデルを追加することもできま�
 
 ```json title="opencode.json" {6}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "openrouter": {
       "models": {
@@ -1330,7 +1330,7 @@ OpenCode 設定を通じて追加のモデルを追加することもできま�
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "openrouter": {
          "models": {
@@ -1546,7 +1546,7 @@ OpenCode 設定を通じてモデルをカスタマイズすることもでき�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "vercel": {
       "models": {
@@ -1628,7 +1628,7 @@ OpenCode 設定を通じて追加のモデルを追加することもできま�
 
 ```json title="opencode.json" {6}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "zenmux": {
       "models": {
@@ -1696,7 +1696,7 @@ OpenAI と互換性のある任意のプロバイダーを OpenCode で使用で
 
    ```json title="opencode.json" ""myprovider"" {5-15}
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "myprovider": {
          "npm": "@ai-sdk/openai-compatible",
@@ -1735,7 +1735,7 @@ OpenAI と互換性のある任意のプロバイダーを OpenCode で使用で
 
 ```json title="opencode.json" {9,11,17-20}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "myprovider": {
       "npm": "@ai-sdk/openai-compatible",

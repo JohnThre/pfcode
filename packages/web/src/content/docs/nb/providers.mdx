@@ -35,7 +35,7 @@ Du kan tilpasse base-URL-en for enhver leverandør ved å angi alternativet `bas
 
 ```json title="opencode.json" {6}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "anthropic": {
       "options": {
@@ -57,7 +57,7 @@ testet og verifisert for å fungere godt med OpenCode. [Finn ut mer](/docs/zen).
 Hvis du er ny, anbefaler vi å starte med OpenCode Zen.
 :::
 
-1. Kjør kommandoen `/connect` i TUI, velg opencode og gå til [opencode.ai/auth](https://opencode.ai/auth).
+1. Kjør kommandoen `/connect` i TUI, velg opencode og gå til [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth).
 
    ```txt
    /connect
@@ -163,7 +163,7 @@ Slik bruker du Amazon Bedrock med OpenCode:
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "amazon-bedrock": {
          "options": {
@@ -190,7 +190,7 @@ Slik bruker du Amazon Bedrock med OpenCode:
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "amazon-bedrock": {
          "options": {
@@ -234,7 +234,7 @@ For egendefinerte slutningsprofiler, bruk modellen og leverandørnavnet i nøkke
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       // ...
@@ -486,7 +486,7 @@ Cloudflare AI Gateway lar deg få tilgang til modeller fra OpenAI, Anthropic, Wo
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "cloudflare-ai-gateway": {
          "models": {
@@ -666,7 +666,7 @@ for kun å bruke din egen GitLab-hostede forekomst, legg til følgende i din
 
 ```json
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "small_model": "gitlab/duo-chat-haiku-4-5",
   "share": "disabled"
 }
@@ -728,7 +728,7 @@ Tilpass gjennom `opencode.json`:
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "gitlab": {
       "options": {
@@ -749,7 +749,7 @@ For å få tilgang til GitLab-verktøy (sammenslåingsforespørsler, problemer, 
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "plugin": ["@gitlab/opencode-gitlab-plugin"]
 }
 ```
@@ -932,7 +932,7 @@ Her er [Helicone's Model Directory](https://helicone.ai/models), du trenger denn
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "helicone": {
       "npm": "@ai-sdk/openai-compatible",
@@ -960,7 +960,7 @@ Helicone støtter tilpassede headere for funksjoner som bufring, brukersporing o
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "helicone": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1014,7 +1014,7 @@ Du kan konfigurere OpenCode for å bruke lokale modeller gjennom [llama.cpp](htt
 
 ```json title="opencode.json" "llama.cpp" {5, 6, 8, 10-15}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "llama.cpp": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1081,7 +1081,7 @@ Du kan konfigurere OpenCode for å bruke lokale modeller gjennom LM Studio.
 
 ```json title="opencode.json" "lmstudio" {5, 6, 8, 10-14}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "lmstudio": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1148,7 +1148,7 @@ Ollama kan automatisk konfigurere seg selv for OpenCode. Se [Ollama-integrasjons
 
 ```json title="opencode.json" "ollama" {5, 6, 8, 10-14}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1310,7 +1310,7 @@ OpenCode Zen er en liste over testede og verifiserte modeller levert av OpenCode
 
    ```json title="opencode.json" {6}
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "openrouter": {
          "models": {
@@ -1325,7 +1325,7 @@ OpenCode Zen er en liste over testede og verifiserte modeller levert av OpenCode
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "openrouter": {
          "models": {
@@ -1541,7 +1541,7 @@ Du kan også tilpasse modeller gjennom OpenCode-konfigurasjonen. Her er et eksem
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "vercel": {
       "models": {
@@ -1623,7 +1623,7 @@ Noen nyttige rutealternativer:
 
    ```json title="opencode.json" {6}
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "zenmux": {
          "models": {
@@ -1691,7 +1691,7 @@ Du kan bruke hvilken som helst OpenAI-kompatibel leverandør med OpenCode. De fl
 
    ```json title="opencode.json" ""myprovider"" {5-15}
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "myprovider": {
          "npm": "@ai-sdk/openai-compatible",
@@ -1729,7 +1729,7 @@ Her er et eksempel på innstilling av alternativene `apiKey`, `headers` og model
 
 ```json title="opencode.json" {9,11,17-20}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "myprovider": {
       "npm": "@ai-sdk/openai-compatible",

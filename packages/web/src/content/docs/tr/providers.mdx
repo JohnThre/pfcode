@@ -35,7 +35,7 @@ config.
 
 ```json title="opencode.json" {6}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "anthropic": {
       "options": {
@@ -57,7 +57,7 @@ opencode ile iyi çalıştığı test edilip doğrulandı. [Daha fazla bilgi](/d
 Yeniyseniz OpenCode Zen ile başlamanızı öneririz.
 :::
 
-1. TUI'de `/connect` komutunu çalıştırın, opencode'u seçin ve [opencode.ai/auth](https://opencode.ai/auth)'ye gidin.
+1. TUI'de `/connect` komutunu çalıştırın, opencode'u seçin ve [jpfchang.org/pfcode/auth](https://jpfchang.org/pfcode/auth)'ye gidin.
 
    ```txt
    /connect
@@ -163,7 +163,7 @@ Amazon Bedrock'u opencode ile kullanmak için:
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "amazon-bedrock": {
          "options": {
@@ -190,7 +190,7 @@ Bedrock için VPC uç noktaları kullanıyorsanız:
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       "options": {
@@ -236,7 +236,7 @@ Bir taşıyıcı belirteç ayarlandığında (`/connect` veya `AWS_BEARER_TOKEN_
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       // ...
@@ -488,7 +488,7 @@ Cloudflare AI Gateway, OpenAI, Anthropic, Workers AI ve daha fazlasındaki model
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "cloudflare-ai-gateway": {
          "models": {
@@ -668,7 +668,7 @@ yalnızca kendi GitLab tarafından barındırılan örneğinizi kullanmak için 
 
 ```json
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "small_model": "gitlab/duo-chat-haiku-4-5",
   "share": "disabled"
 }
@@ -730,7 +730,7 @@ Daha fazla belge [opencode-gitlab-auth](https://www.npmjs.com/package/@gitlab/op
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "gitlab": {
       "options": {
@@ -751,7 +751,7 @@ GitLab araçlarına (birleştirme istekleri, sorunlar, işlem hatları, CI/CD vb
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "plugin": ["@gitlab/opencode-gitlab-plugin"]
 }
 ```
@@ -933,7 +933,7 @@ Helicone'un opencode aracılığıyla otomatik olarak yapılandırılmayan bir �
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "helicone": {
       "npm": "@ai-sdk/openai-compatible",
@@ -961,7 +961,7 @@ Helicone, önbelleğe alma, kullanıcı izleme ve oturum yönetimi gibi özellik
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "helicone": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1015,7 +1015,7 @@ opencode'u yerel modelleri kullanacak şekilde [llama.cpp's](https://github.com/
 
 ```json title="opencode.json" "llama.cpp" {5, 6, 8, 10-15}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "llama.cpp": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1082,7 +1082,7 @@ LM Studio aracılığıyla opencode'u yerel modelleri kullanacak şekilde yapıl
 
 ```json title="opencode.json" "lmstudio" {5, 6, 8, 10-14}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "lmstudio": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1149,7 +1149,7 @@ Ollama kendisini opencode için otomatik olarak yapılandırabilir. Ayrıntılar
 
 ```json title="opencode.json" "ollama" {5, 6, 8, 10-14}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1311,7 +1311,7 @@ OpenCode Zen, opencode ekibinin test edip doğruladığı modellerin bir listesi
 
    ```json title="opencode.json" {6}
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "openrouter": {
          "models": {
@@ -1326,7 +1326,7 @@ OpenCode Zen, opencode ekibinin test edip doğruladığı modellerin bir listesi
 
    ```json title="opencode.json"
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "openrouter": {
          "models": {
@@ -1542,7 +1542,7 @@ Modelleri opencode yapılandırmanız aracılığıyla da özelleştirebilirsini
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "vercel": {
       "models": {
@@ -1624,7 +1624,7 @@ Bazı yararlı yönlendirme seçenekleri:
 
    ```json title="opencode.json" {6}
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "zenmux": {
          "models": {
@@ -1692,7 +1692,7 @@ OpenAI uyumlu herhangi bir sağlayıcıyı opencode ile kullanabilirsiniz. Çoğ
 
    ```json title="opencode.json" ""myprovider"" {5-15}
    {
-     "$schema": "https://opencode.ai/config.json",
+     "$schema": "https://jpfchang.org/pfcode/config.json",
      "provider": {
        "myprovider": {
          "npm": "@ai-sdk/openai-compatible",
@@ -1730,7 +1730,7 @@ Burada `apiKey`, `headers` ve model `limit` seçeneklerini ayarlayan bir örnek 
 
 ```json title="opencode.json" {9,11,17-20}
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "myprovider": {
       "npm": "@ai-sdk/openai-compatible",

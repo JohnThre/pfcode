@@ -47,7 +47,7 @@
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # 패키지 매니저
-brew install anomalyco/tap/pfcode # macOS only
+brew install JohnThre/pfcode/pfcode # macOS only
 ```
 
 > [!TIP]
@@ -137,4 +137,4 @@ pfcode 와 관련된 프로젝트를 진행하면서 이름에 "pfcode"(예: "pf
 
 ---
 
-**커뮤니티에 참여하기** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**커뮤니티에 참여하기** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)

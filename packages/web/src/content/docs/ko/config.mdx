@@ -13,7 +13,7 @@ OpenCode는 **JSON**과 **JSONC**(주석이 포함된 JSON) 형식을 모두 지
 
 ```jsonc title="opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   // Theme configuration
   "theme": "opencode",
   "model": "anthropic/claude-sonnet-4-5",
@@ -142,7 +142,7 @@ custom 디렉토리는 전역 config와 `.opencode` 디렉토리 뒤에 로드�
 
 ## Schema
 
-config 파일의 schema는 [**`opencode.ai/config.json`**](https://opencode.ai/config.json)에 정의되어 있습니다.
+config 파일의 schema는 [**`jpfchang.org/pfcode/config.json`**](https://jpfchang.org/pfcode/config.json)에 정의되어 있습니다.
 
 편집기에서 이 schema를 기반으로 validation과 autocomplete를 사용할 수 있습니다.
 
@@ -154,7 +154,7 @@ config 파일의 schema는 [**`opencode.ai/config.json`**](https://opencode.ai/c
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "tui": {
     "scroll_speed": 3,
     "scroll_acceleration": {
@@ -181,7 +181,7 @@ config 파일의 schema는 [**`opencode.ai/config.json`**](https://opencode.ai/c
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "server": {
     "port": 4096,
     "hostname": "0.0.0.0",
@@ -210,7 +210,7 @@ config 파일의 schema는 [**`opencode.ai/config.json`**](https://opencode.ai/c
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "tools": {
     "write": false,
     "bash": false
@@ -228,7 +228,7 @@ OpenCode config의 `provider`, `model`, `small_model` 옵션으로 사용할 pro
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {},
   "model": "anthropic/claude-sonnet-4-5",
   "small_model": "anthropic/claude-haiku-4-5"
@@ -241,7 +241,7 @@ provider 옵션에는 `timeout`, `setCacheKey`를 포함할 수 있습니다.
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "anthropic": {
       "options": {
@@ -270,7 +270,7 @@ Amazon Bedrock은 AWS 전용 config를 지원합니다.
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       "options": {
@@ -301,7 +301,7 @@ Bearer token(`AWS_BEARER_TOKEN_BEDROCK` 또는 `/connect`)은 profile 기반 인
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "theme": ""
 }
 ```
@@ -316,7 +316,7 @@ Bearer token(`AWS_BEARER_TOKEN_BEDROCK` 또는 `/connect`)은 profile 기반 인
 
 ```jsonc title="opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "agent": {
     "code-reviewer": {
       "description": "Reviews code for best practices and potential issues",
@@ -342,7 +342,7 @@ Bearer token(`AWS_BEARER_TOKEN_BEDROCK` 또는 `/connect`)은 profile 기반 인
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "default_agent": "plan"
 }
 ```
@@ -359,7 +359,7 @@ Bearer token(`AWS_BEARER_TOKEN_BEDROCK` 또는 `/connect`)은 profile 기반 인
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "share": "manual"
 }
 ```
@@ -380,7 +380,7 @@ Bearer token(`AWS_BEARER_TOKEN_BEDROCK` 또는 `/connect`)은 profile 기반 인
 
 ```jsonc title="opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "command": {
     "test": {
       "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and suggest fixes.",
@@ -406,7 +406,7 @@ Bearer token(`AWS_BEARER_TOKEN_BEDROCK` 또는 `/connect`)은 profile 기반 인
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "keybinds": {}
 }
 ```
@@ -421,7 +421,7 @@ OpenCode는 시작 시 새 업데이트를 자동으로 다운로드합니다. `
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "autoupdate": false
 }
 ```
@@ -437,7 +437,7 @@ OpenCode는 시작 시 새 업데이트를 자동으로 다운로드합니다. `
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "formatter": {
     "prettier": {
       "disabled": true
@@ -465,7 +465,7 @@ OpenCode는 시작 시 새 업데이트를 자동으로 다운로드합니다. `
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "permission": {
     "edit": "ask",
     "bash": "ask"
@@ -483,7 +483,7 @@ OpenCode는 시작 시 새 업데이트를 자동으로 다운로드합니다. `
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "compaction": {
     "auto": true,
     "prune": true,
@@ -504,7 +504,7 @@ OpenCode는 시작 시 새 업데이트를 자동으로 다운로드합니다. `
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "watcher": {
     "ignore": ["node_modules/**", "dist/**", ".git/**"]
   }
@@ -521,7 +521,7 @@ OpenCode는 시작 시 새 업데이트를 자동으로 다운로드합니다. `
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "mcp": {}
 }
 ```
@@ -538,7 +538,7 @@ plugin 파일은 `.opencode/plugins/` 또는 `~/.config/opencode/plugins/`에 �
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "plugin": ["opencode-helicone-session", "@my-org/custom-plugin"]
 }
 ```
@@ -553,7 +553,7 @@ plugin 파일은 `.opencode/plugins/` 또는 `~/.config/opencode/plugins/`에 �
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "instructions": ["CONTRIBUTING.md", "docs/guidelines.md", ".cursor/rules/*.md"]
 }
 ```
@@ -568,7 +568,7 @@ plugin 파일은 `.opencode/plugins/` 또는 `~/.config/opencode/plugins/`에 �
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "disabled_providers": ["openai", "gemini"]
 }
 ```
@@ -591,7 +591,7 @@ plugin 파일은 `.opencode/plugins/` 또는 `~/.config/opencode/plugins/`에 �
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "enabled_providers": ["anthropic", "openai"]
 }
 ```
@@ -612,7 +612,7 @@ provider를 하나씩 비활성화하는 대신, OpenCode가 특정 provider만 
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "experimental": {}
 }
 ```
@@ -635,7 +635,7 @@ config 파일에서 환경 변수와 파일 내용을 참조할 수 있도록 �
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "model": "{env:OPENCODE_MODEL}",
   "provider": {
     "anthropic": {
@@ -658,7 +658,7 @@ config 파일에서 환경 변수와 파일 내용을 참조할 수 있도록 �
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "instructions": ["./custom-instructions.md"],
   "provider": {
     "openai": {

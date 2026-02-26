@@ -44,7 +44,7 @@
 
 ```bash
 # macOS (Homebrew only)
-brew install anomalyco/tap/pfcode # macOS only
+brew install JohnThre/pfcode/pfcode # macOS only
 
 # GNU/Linux (Ubuntu, Debian, Fedora, Guix only)
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
@@ -136,4 +136,4 @@ C'est très similaire à Claude Code en termes de capacités. Voici les principa
 
 ---
 
-**Rejoignez notre communauté** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**Rejoignez notre communauté** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)

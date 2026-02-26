@@ -23,7 +23,6 @@ if ! command -v brew >/dev/null 2>&1; then
   exit 1
 fi
 
-echo -e "${MUTED}Installing OpenCode with Homebrew...${NC}"
-brew tap anomalyco/tap
-brew install anomalyco/tap/opencode
+echo -e "${MUTED}Installing pfcode with Homebrew...${NC}"
+brew install JohnThre/pfcode/pfcode
 echo -e "${MUTED}Done.${NC}"

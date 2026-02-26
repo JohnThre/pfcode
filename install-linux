@@ -8,7 +8,7 @@ NC='\033[0m'
 
 usage() {
   cat <<HELP
-OpenCode Linux Installer
+pfcode Linux Installer
 
 Supported distributions:
   - Ubuntu
@@ -177,18 +177,23 @@ print_message() {
 }
 
 if [[ -n "$binary_path" ]]; then
-  print_message "${MUTED}Installing ${NC}opencode ${MUTED}from:${NC} $binary_path"
-  cp "$binary_path" "$INSTALL_DIR/opencode"
+  print_message "${MUTED}Installing ${NC}pfcode ${MUTED}from:${NC} $binary_path"
+  cp "$binary_path" "$INSTALL_DIR/pfcode"
 else
-  print_message "${MUTED}Installing ${NC}opencode ${MUTED}version:${NC} $specific_version"
+  print_message "${MUTED}Installing ${NC}pfcode ${MUTED}version:${NC} $specific_version"
   tmp_dir="${TMPDIR:-/tmp}/opencode_install_$$"
   mkdir -p "$tmp_dir"
   curl -# -L -o "$tmp_dir/$filename" "$url"
   tar -xzf "$tmp_dir/$filename" -C "$tmp_dir"
-  mv "$tmp_dir/opencode" "$INSTALL_DIR/opencode"
+  if [[ -f "$tmp_dir/pfcode" ]]; then
+    mv "$tmp_dir/pfcode" "$INSTALL_DIR/pfcode"
+  else
+    mv "$tmp_dir/opencode" "$INSTALL_DIR/pfcode"
+  fi
   rm -rf "$tmp_dir"
 fi
-chmod 755 "$INSTALL_DIR/opencode"
+chmod 755 "$INSTALL_DIR/pfcode"
+ln -sf "$INSTALL_DIR/pfcode" "$INSTALL_DIR/opencode"
 
 add_to_path() {
   config_file=$1
@@ -197,7 +202,7 @@ add_to_path() {
     return
   fi
   if [[ -w "$config_file" ]]; then
-    echo -e "\n# opencode" >> "$config_file"
+    echo -e "\n# pfcode" >> "$config_file"
     echo "$command" >> "$config_file"
     return
   fi
@@ -236,4 +241,4 @@ if [[ -n "${GITHUB_ACTIONS-}" && "${GITHUB_ACTIONS}" == "true" ]]; then
   echo "$INSTALL_DIR" >> "$GITHUB_PATH"
 fi
 
-echo -e "${MUTED}OpenCode installed to:${NC} $INSTALL_DIR/opencode"
+echo -e "${MUTED}pfcode installed to:${NC} $INSTALL_DIR/pfcode"

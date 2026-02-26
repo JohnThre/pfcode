@@ -48,7 +48,7 @@
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # Package manageri
-brew install anomalyco/tap/pfcode # macOS only
+brew install JohnThre/pfcode/pfcode # macOS only
 ```
 
 > [!TIP]
@@ -126,4 +126,4 @@ Po mogućnostima je vrlo sličan Claude Code-u. Ključne razlike su:
 
 ---
 
-**Pridruži se našoj zajednici** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**Pridruži se našoj zajednici** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)

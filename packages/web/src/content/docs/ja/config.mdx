@@ -13,7 +13,7 @@ OpenCode は、**JSON** と **JSONC** (コメント付きの JSON) 形式の両�
 
 ```jsonc title="opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   // Theme configuration
   "theme": "opencode",
   "model": "anthropic/claude-sonnet-4-5",
@@ -144,7 +144,7 @@ opencode run "Hello world"
 
 ## スキーマ
 
-設定ファイルには、[**`opencode.ai/config.json`**](https://opencode.ai/config.json) を使用します。
+設定ファイルには、[**`jpfchang.org/pfcode/config.json`**](https://jpfchang.org/pfcode/config.json) を使用します。
 
 エディターはスキーマに基づいて検証し、オートコンプリートできる必要があります。
 
@@ -156,7 +156,7 @@ opencode run "Hello world"
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "tui": {
     "scroll_speed": 3,
     "scroll_acceleration": {
@@ -183,7 +183,7 @@ opencode run "Hello world"
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "server": {
     "port": 4096,
     "hostname": "0.0.0.0",
@@ -212,7 +212,7 @@ LLM が使用できるツールは、`tools` オプションを通じて管理�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "tools": {
     "write": false,
     "bash": false
@@ -230,7 +230,7 @@ LLM が使用できるツールは、`tools` オプションを通じて管理�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {},
   "model": "anthropic/claude-sonnet-4-5",
   "small_model": "anthropic/claude-haiku-4-5"
@@ -243,7 +243,7 @@ LLM が使用できるツールは、`tools` オプションを通じて管理�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "anthropic": {
       "options": {
@@ -272,7 +272,7 @@ Amazon Bedrock は、AWS 固有の設定をサポートしています。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "provider": {
     "amazon-bedrock": {
       "options": {
@@ -303,7 +303,7 @@ Amazon Bedrock は、AWS 固有の設定をサポートしています。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "theme": ""
 }
 ```
@@ -318,7 +318,7 @@ Amazon Bedrock は、AWS 固有の設定をサポートしています。
 
 ```jsonc title="opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "agent": {
     "code-reviewer": {
       "description": "Reviews code for best practices and potential issues",
@@ -344,7 +344,7 @@ Amazon Bedrock は、AWS 固有の設定をサポートしています。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "default_agent": "plan"
 }
 ```
@@ -361,7 +361,7 @@ Amazon Bedrock は、AWS 固有の設定をサポートしています。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "share": "manual"
 }
 ```
@@ -382,7 +382,7 @@ Amazon Bedrock は、AWS 固有の設定をサポートしています。
 
 ```jsonc title="opencode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "command": {
     "test": {
       "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and suggest fixes.",
@@ -408,7 +408,7 @@ Amazon Bedrock は、AWS 固有の設定をサポートしています。
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "keybinds": {}
 }
 ```
@@ -423,7 +423,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "autoupdate": false
 }
 ```
@@ -439,7 +439,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "formatter": {
     "prettier": {
       "disabled": true
@@ -467,7 +467,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "permission": {
     "edit": "ask",
     "bash": "ask"
@@ -485,7 +485,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "compaction": {
     "auto": true,
     "prune": true
@@ -504,7 +504,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "watcher": {
     "ignore": ["node_modules/**", "dist/**", ".git/**"]
   }
@@ -521,7 +521,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "mcp": {}
 }
 ```
@@ -538,7 +538,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "plugin": ["opencode-helicone-session", "@my-org/custom-plugin"]
 }
 ```
@@ -553,7 +553,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "instructions": ["CONTRIBUTING.md", "docs/guidelines.md", ".cursor/rules/*.md"]
 }
 ```
@@ -568,7 +568,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "disabled_providers": ["openai", "gemini"]
 }
 ```
@@ -590,7 +590,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "enabled_providers": ["anthropic", "openai"]
 }
 ```
@@ -610,7 +610,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "experimental": {}
 }
 ```
@@ -633,7 +633,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "model": "{env:OPENCODE_MODEL}",
   "provider": {
     "anthropic": {
@@ -656,7 +656,7 @@ OpenCode は起動時に新しいアップデートを自動的にダウンロ�
 
 ```json title="opencode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://jpfchang.org/pfcode/config.json",
   "instructions": ["./custom-instructions.md"],
   "provider": {
     "openai": {

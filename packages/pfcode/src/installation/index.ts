@@ -64,7 +64,7 @@ export namespace Installation {
     const checks = [
       {
         name: "brew" as const,
-        command: () => $`brew list --formula opencode`.throws(false).quiet().text(),
+        command: () => $`brew list --formula pfcode`.throws(false).quiet().text(),
       },
     ]
 
@@ -78,7 +78,7 @@ export namespace Installation {
 
     for (const check of checks) {
       const output = await check.command()
-      const installedName = "opencode"
+      const installedName = "pfcode"
       if (output.includes(installedName)) {
         return check.name
       }
@@ -95,11 +95,11 @@ export namespace Installation {
   )
 
   async function getBrewFormula() {
-    const tapFormula = await $`brew list --formula anomalyco/tap/opencode`.throws(false).quiet().text()
-    if (tapFormula.includes("opencode")) return "anomalyco/tap/opencode"
-    const coreFormula = await $`brew list --formula opencode`.throws(false).quiet().text()
-    if (coreFormula.includes("opencode")) return "opencode"
-    return "opencode"
+    const tapFormula = await $`brew list --formula JohnThre/pfcode/pfcode`.throws(false).quiet().text()
+    if (tapFormula.includes("pfcode")) return "JohnThre/pfcode/pfcode"
+    const coreFormula = await $`brew list --formula pfcode`.throws(false).quiet().text()
+    if (coreFormula.includes("pfcode")) return "pfcode"
+    return "JohnThre/pfcode/pfcode"
   }
 
   export async function upgrade(method: Method, target: string) {
@@ -114,13 +114,10 @@ export namespace Installation {
       case "brew": {
         const formula = await getBrewFormula()
         if (formula.includes("/")) {
-          cmd =
-            $`brew tap anomalyco/tap && cd "$(brew --repo anomalyco/tap)" && git pull --ff-only && brew upgrade ${formula}`.env(
-              {
-                HOMEBREW_NO_AUTO_UPDATE: "1",
-                ...process.env,
-              },
-            )
+          cmd = $`brew tap JohnThre/pfcode && brew upgrade ${formula}`.env({
+            HOMEBREW_NO_AUTO_UPDATE: "1",
+            ...process.env,
+          })
           break
         }
         cmd = $`brew upgrade ${formula}`.env({
@@ -150,7 +147,7 @@ export namespace Installation {
 
   export const VERSION = typeof PFCODE_VERSION === "string" ? PFCODE_VERSION : "local"
   export const CHANNEL = typeof PFCODE_CHANNEL === "string" ? PFCODE_CHANNEL : "local"
-  export const USER_AGENT = `opencode/${CHANNEL}/${VERSION}/${Flag.PFCODE_CLIENT}`
+  export const USER_AGENT = `pfcode/${CHANNEL}/${VERSION}/${Flag.PFCODE_CLIENT}`
 
   export async function latest(installMethod?: Method) {
     const detectedMethod = installMethod || (await method())
@@ -164,7 +161,7 @@ export namespace Installation {
         if (!version) throw new Error(`Could not detect version for tap formula: ${formula}`)
         return version
       }
-      return fetch("https://formulae.brew.sh/api/formula/opencode.json")
+      return fetch("https://formulae.brew.sh/api/formula/pfcode.json")
         .then((res) => {
           if (!res.ok) throw new Error(res.statusText)
           return res.json()

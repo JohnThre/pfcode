@@ -47,7 +47,7 @@
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 
 # パッケージマネージャー
-brew install anomalyco/tap/pfcode # macOS only
+brew install JohnThre/pfcode/pfcode # macOS only
 ```
 
 > [!TIP]
@@ -119,4 +119,4 @@ pfcode に関連するプロジェクトで、名前に "pfcode"（例: "pfcode-
 
 ---
 
-**コミュニティに参加** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**コミュニティに参加** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)
