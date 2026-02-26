@@ -103,13 +103,13 @@ export namespace ModelsDev {
 
   export type Provider = z.infer<typeof Provider>
 
-  function isMainlandProvider(provider: Provider) {
-    return BLOCKED_PROVIDER_IDS.has(provider.id)
+  export function isMainlandProviderID(providerID: string) {
+    return BLOCKED_PROVIDER_IDS.has(providerID)
   }
 
-  function isMainlandModel(model: Model) {
+  export function isMainlandModel(model: { id: string; name?: string; family?: string }) {
     const id = model.id.toLowerCase()
-    const name = model.name.toLowerCase()
+    const name = model.name?.toLowerCase() ?? ""
     const family = model.family?.toLowerCase() ?? ""
     return BLOCKED_MODEL_FAMILIES.some((token) => id.includes(token) || name.includes(token) || family.includes(token))
   }
@@ -118,7 +118,7 @@ export namespace ModelsDev {
     return Object.fromEntries(
       Object.entries(input)
         .map(([providerID, provider]) => {
-          if (isMainlandProvider(provider)) return undefined
+          if (isMainlandProviderID(provider.id)) return undefined
           const models = Object.fromEntries(
             Object.entries(provider.models).filter(([, model]) => !isMainlandModel(model)),
           )

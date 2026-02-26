@@ -294,7 +294,6 @@ export namespace Provider {
                 "nova-premier",
                 "nova-2",
                 "claude",
-                "deepseek",
               ].some((m) => modelID.includes(m))
               const isGovCloud = region.startsWith("us-gov")
               if (modelRequiresPrefix && !isGovCloud) {
@@ -986,6 +985,11 @@ export namespace Provider {
     }
 
     for (const [providerID, provider] of Object.entries(providers)) {
+      if (ModelsDev.isMainlandProviderID(providerID)) {
+        delete providers[providerID]
+        continue
+      }
+
       if (!isProviderAllowed(providerID)) {
         delete providers[providerID]
         continue
@@ -997,6 +1001,7 @@ export namespace Provider {
         model.api.id = model.api.id ?? model.id ?? modelID
         if (modelID === "gpt-5-chat-latest" || (providerID === "openrouter" && modelID === "openai/gpt-5-chat"))
           delete provider.models[modelID]
+        if (ModelsDev.isMainlandModel(model)) delete provider.models[modelID]
         if (model.status === "alpha" && !Flag.PFCODE_ENABLE_EXPERIMENTAL_MODELS) delete provider.models[modelID]
         if (model.status === "deprecated") delete provider.models[modelID]
         if (

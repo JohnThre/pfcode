@@ -1,7 +1,7 @@
 ---
 description: General coding and planning agent
 mode: subagent
-model: synthetic/hf:zai-org/GLM-4.7
+model: synthetic/hf:meta-llama/Llama-3.3-70B-Instruct
 tools:
   write: true
   read: true
