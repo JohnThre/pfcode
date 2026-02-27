@@ -35,9 +35,7 @@ Dieses Verzeichnis enthaelt:
 
 ---
 
-## Desktop-App
 
-OpenCode Desktop startet im Hintergrund einen lokalen OpenCode-Server (`opencode-cli`-Sidecar).
 Viele Probleme kommen von fehlerhaften Plugins, kaputtem Cache oder falschen Server-Einstellungen.
 
 ### Schnellchecks
@@ -50,7 +48,6 @@ Viele Probleme kommen von fehlerhaften Plugins, kaputtem Cache oder falschen Ser
 
 ### Plugins deaktivieren
 
-If the desktop app is crashing on launch, hanging, or behaving strangely, start by disabling plugins.
 
 #### Globale Konfiguration prüfen
 
@@ -70,7 +67,6 @@ If you have plugins configured, temporarily disable them by removing the key or 
 
 #### Plugin-Verzeichnisse prüfen
 
-OpenCode can also load local plugins from disk. Temporarily move these out of the way (or rename the folder) and restart the desktop app:
 
 - **Global plugins**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
@@ -85,33 +81,27 @@ If the app starts working again, re-enable plugins one at a time to find which o
 
 If disabling plugins doesn't help (or a plugin install is stuck), clear the cache so OpenCode can rebuild it.
 
-1. Quit OpenCode Desktop completely.
 2. Delete the cache directory:
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> paste `~/.cache/opencode`
 - **Linux**: delete `~/.cache/opencode` (or run `rm -rf ~/.cache/opencode`)
 
-3. Restart OpenCode Desktop.
 
 ---
 
 ### Server-Verbindungsprobleme beheben
 
-OpenCode Desktop can either start its own local server (default) or connect to a server URL you configured.
 
 If you see a **"Connection Failed"** dialog (or the app never gets past the splash screen), check for a custom server URL.
 
-#### Desktop-Standard-Server-URL löschen
 
 From the Home screen, click the server name (with the status dot) to open the Server picker. In the **Default server** section, click **Clear**.
 
 #### `server.port` / `server.hostname` aus Konfiguration entfernen
 
-If your `opencode.json(c)` contains a `server` section, temporarily remove it and restart the desktop app.
 
 #### Umgebungsvariablen prüfen
 
-If you have `OPENCODE_PORT` set in your environment, the desktop app will try to use that port for the local server.
 
 - Unset `OPENCODE_PORT` (or pick a free port) and restart.
 
@@ -136,21 +126,15 @@ On Linux, some Wayland setups can cause blank windows or compositor errors.
 
 ### Benachrichtigungen werden nicht angezeigt
 
-OpenCode Desktop only shows system notifications when:
 
 - notifications are enabled for OpenCode in your OS settings, and
 - the app window is not focused.
 
 ---
 
-### Desktop-App-Speicher zurücksetzen (letzter Ausweg)
 
-If the app won't start and you can't clear settings from inside the UI, reset the desktop app's saved state.
 
-1. Quit OpenCode Desktop.
-2. Find and delete these files (they live in the OpenCode Desktop app data directory):
 
-- `opencode.settings.dat` (desktop default server URL)
 - `opencode.global.dat` and `opencode.workspace.*.dat` (UI state like recent servers/projects)
 
 To find the directory quickly:

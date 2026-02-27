@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "使用 Tokyonight 主题的 OpenCode TUI",
 
   "home.banner.badge": "新",
-  "home.banner.text": "桌面应用 Beta 版现已推出",
   "home.banner.platforms": "支持 macOS, Windows, 和 Linux",
   "home.banner.downloadNow": "立即下载",
 
@@ -104,7 +103,6 @@ export const dict = {
   "home.install.ariaLabel": "安装选项",
 
   "home.what.title": "什么是 OpenCode？",
-  "home.what.body": "OpenCode 是一个开源代理，帮助您在终端、IDE 或桌面端编写代码。",
   "home.what.lsp.title": "支持 LSP",
   "home.what.lsp.body": "为 LLM 自动加载合适的 LSP",
   "home.what.multiSession.title": "多会话",
@@ -118,7 +116,6 @@ export const dict = {
   "home.what.anyModel.title": "任意模型",
   "home.what.anyModel.body": "通过 Models.dev 支持 75+ LLM 提供商，包括本地模型",
   "home.what.anyEditor.title": "任意编辑器",
-  "home.what.anyEditor.body": "提供终端界面、桌面应用及 IDE 扩展",
   "home.what.readDocs": "阅读文档",
 
   "home.growth.title": "开源 AI 编程代理",
@@ -134,7 +131,6 @@ export const dict = {
   "home.privacy.link": "隐私",
 
   "home.faq.q1": "什么是 OpenCode？",
-  "home.faq.a1": "OpenCode 是一个开源代理，帮助您使用任意 AI 模型编写和运行代码。它提供终端界面、桌面应用及 IDE 扩展。",
   "home.faq.q2": "如何使用 OpenCode？",
   "home.faq.a2.before": "最简单的入门方式是阅读",
   "home.faq.a2.link": "介绍",
@@ -149,8 +145,6 @@ export const dict = {
   "home.faq.a4.p1":
     "可以，OpenCode 支持所有主流提供商的订阅计划。您可以使用您的 Claude Pro/Max, ChatGPT Plus/Pro, 或 GitHub Copilot 订阅。",
   "home.faq.q5": "OpenCode 只能在终端使用吗？",
-  "home.faq.a5.beforeDesktop": "不再是了！OpenCode 现在也提供",
-  "home.faq.a5.desktop": "桌面端应用",
   "home.faq.a5.and": "和",
   "home.faq.a5.web": "网页端",
   "home.faq.q6": "OpenCode 多少钱？",
@@ -502,7 +496,6 @@ export const dict = {
   "download.hero.subtitle": "适用于 macOS, Windows, 和 Linux 的 Beta 版",
   "download.hero.button": "下载 {{os}} 版",
   "download.section.terminal": "OpenCode 终端",
-  "download.section.desktop": "OpenCode 桌面版 (Beta)",
   "download.section.extensions": "OpenCode 扩展",
   "download.section.integrations": "OpenCode 集成",
   "download.action.download": "下载",

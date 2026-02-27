@@ -53,19 +53,14 @@ brew install JohnThre/pfcode/pfcode # macOS only
 > [!TIP]
 > Fjern versjoner eldre enn 0.1.x før du installerer.
 
-### Desktop-app (BETA)
 
-pfcode er også tilgjengelig som en desktop-app. Last ned direkte fra [releases-siden](https://github.com/JohnThre/pfcode/releases) eller [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download).
 
 | Plattform             | Nedlasting                            |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
 | Linux                 | `.deb`, `.rpm` eller AppImage         |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask pfcode-desktop
 ```
 
 #### Installasjonsmappe

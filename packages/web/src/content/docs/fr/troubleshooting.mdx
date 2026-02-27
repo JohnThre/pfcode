@@ -37,7 +37,6 @@ Ce répertoire contient :
 
 ## Application de bureau
 
-OpenCode Desktop exécute un serveur OpenCode local (le side-car `opencode-cli`) en arrière-plan. La plupart des problèmes sont causés par un plugin qui se comporte mal, un cache corrompu ou un mauvais paramètre du serveur.
 
 ### Vérifications rapides
 
@@ -49,7 +48,6 @@ OpenCode Desktop exécute un serveur OpenCode local (le side-car `opencode-cli`)
 
 ### Désactiver les plugins
 
-Si l'application de bureau plante au lancement, se bloque ou se comporte étrangement, commencez par désactiver les plugins.
 
 #### Vérifiez la configuration globale
 
@@ -69,7 +67,6 @@ Si vous avez configuré des plugins, désactivez-les temporairement en suppriman
 
 #### Vérifiez les répertoires des plugins
 
-OpenCode peut également charger des plugins locaux à partir du disque. Écartez-les temporairement (ou renommez le dossier) et redémarrez l'application de bureau :
 
 - **Plugins mondiaux**
   - **macOS/Linux** : `~/.config/opencode/plugins/`
@@ -84,7 +81,6 @@ Si l'application recommence à fonctionner, réactivez les plugins un par un pou
 
 Si la désactivation des plugins ne résout pas le problème (ou si l'installation d'un plugin est bloquée), videz le cache afin que OpenCode puisse le reconstruire.
 
-1. Quittez complètement OpenCode Desktop.
 2. Supprimez le répertoire cache :
 
 - **macOS** : Finder -> `Cmd+Shift+G` -> coller `~/.cache/opencode`
@@ -96,7 +92,6 @@ Si la désactivation des plugins ne résout pas le problème (ou si l'installati
 
 ### Résoudre les problèmes de connexion au serveur
 
-OpenCode Desktop peut soit démarrer son propre serveur local (par défaut), soit se connecter à un serveur URL que vous avez configuré.
 
 Si vous voyez une boîte de dialogue **« Échec de la connexion »** (ou si l'application ne dépasse jamais l'écran de démarrage), recherchez un serveur personnalisé URL.
 
@@ -106,11 +101,9 @@ Depuis l'écran d'accueil, cliquez sur le nom du serveur (avec le point d'état)
 
 #### Supprimez `server.port` / `server.hostname` de votre configuration
 
-Si votre `opencode.json(c)` contient une section `server`, supprimez-la temporairement et redémarrez l'application de bureau.
 
 #### Vérifier les variables d'environnement
 
-Si `OPENCODE_PORT` est défini dans votre environnement, l'application de bureau tentera d'utiliser ce port pour le serveur local.
 
 - Désactivez `OPENCODE_PORT` (ou choisissez un port libre) et redémarrez.
 
@@ -135,7 +128,6 @@ Sur Linux, certaines configurations Wayland peuvent provoquer des fenêtres vide
 
 ### Les notifications ne s'affichent pas
 
-OpenCode Desktop affiche uniquement les notifications système lorsque :
 
 - les notifications sont activées pour OpenCode dans les paramètres de votre système d'exploitation, et
 - la fenêtre de l'application n'est pas ciblée.
@@ -144,10 +136,8 @@ OpenCode Desktop affiche uniquement les notifications système lorsque :
 
 ### Réinitialiser le stockage des applications de bureau (dernier recours)
 
-Si l'application ne démarre pas et que vous ne pouvez pas effacer les paramètres depuis l'interface utilisateur, réinitialisez l'état enregistré de l'application de bureau.
 
 1. Quittez le bureau OpenCode.
-2. Recherchez et supprimez ces fichiers (ils se trouvent dans le répertoire de données de l'application OpenCode Desktop) :
 
 - `opencode.settings.dat` (serveur de bureau par défaut URL)
 - `opencode.global.dat` et `opencode.workspace.*.dat` (état de l'interface utilisateur comme les serveurs/projets récents)

@@ -13,9 +13,9 @@ Add highlights before publishing. Delete this section if no highlights.
 -->
 
 <!--
-<highlight source="SourceName (TUI/Desktop/Web/Core)">
+<highlight source="SourceName (TUI/Web/Core)">
   <h2>Feature title goes here</h2>
-  <p short="Short description used for Desktop Recap">
+  <p short="Short description used for release recap">
     Full description of the feature or change
   </p>
 

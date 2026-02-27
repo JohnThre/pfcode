@@ -104,7 +104,6 @@ export const dict = {
   "home.install.ariaLabel": "Opzioni di installazione",
 
   "home.what.title": "Che cos'è OpenCode?",
-  "home.what.body": "OpenCode è un agente open source che ti aiuta a scrivere codice nel terminale, IDE o desktop.",
   "home.what.lsp.title": "LSP abilitato",
   "home.what.lsp.body": "Carica automaticamente gli LSP giusti per il LLM",
   "home.what.multiSession.title": "Multi-session",
@@ -118,7 +117,6 @@ export const dict = {
   "home.what.anyModel.title": "Qualsiasi modello",
   "home.what.anyModel.body": "75+ provider LLM tramite Models.dev, inclusi modelli locali",
   "home.what.anyEditor.title": "Qualsiasi editor",
-  "home.what.anyEditor.body": "Disponibile come interfaccia terminale, app desktop ed estensione IDE",
   "home.what.readDocs": "Leggi la doc",
 
   "home.growth.title": "L'agente di coding IA open source",
@@ -136,7 +134,6 @@ export const dict = {
 
   "home.faq.q1": "Che cos'è OpenCode?",
   "home.faq.a1":
-    "OpenCode è un agente open source che ti aiuta a scrivere ed eseguire codice con qualsiasi modello di IA. È disponibile come interfaccia terminale, app desktop o estensione IDE.",
   "home.faq.q2": "Come uso OpenCode?",
   "home.faq.a2.before": "Il modo più semplice per iniziare è leggere l'",
   "home.faq.a2.link": "introduzione",
@@ -153,8 +150,6 @@ export const dict = {
   "home.faq.a4.p1":
     "Sì, OpenCode supporta gli abbonamenti dei principali provider. Puoi usare Claude Pro/Max, ChatGPT Plus/Pro o GitHub Copilot.",
   "home.faq.q5": "Posso usare OpenCode solo nel terminale?",
-  "home.faq.a5.beforeDesktop": "Non più! OpenCode ora è disponibile come app per",
-  "home.faq.a5.desktop": "desktop",
   "home.faq.a5.and": "e",
   "home.faq.a5.web": "web",
   "home.faq.q6": "Quanto costa OpenCode?",
@@ -519,7 +514,6 @@ export const dict = {
   "download.hero.subtitle": "Disponibile in Beta per macOS, Windows e Linux",
   "download.hero.button": "Scarica per {{os}}",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "OpenCode Extensions",
   "download.section.integrations": "OpenCode Integrations",
   "download.action.download": "Scarica",

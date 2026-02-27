@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "tokyonight 테마가 적용된 OpenCode TUI",
 
   "home.banner.badge": "신규",
-  "home.banner.text": "데스크톱 앱 베타 버전 출시",
   "home.banner.platforms": "macOS, Windows, Linux 지원",
   "home.banner.downloadNow": "지금 다운로드",
 
@@ -105,7 +104,6 @@ export const dict = {
 
   "home.what.title": "OpenCode란 무엇인가요?",
   "home.what.body":
-    "OpenCode는 터미널, IDE, 또는 데스크톱에서 코드를 작성할 수 있도록 도와주는 오픈 소스 에이전트입니다.",
   "home.what.lsp.title": "LSP 지원",
   "home.what.lsp.body": "LLM에 적합한 LSP를 자동으로 로드합니다",
   "home.what.multiSession.title": "멀티 세션",
@@ -119,7 +117,6 @@ export const dict = {
   "home.what.anyModel.title": "모든 모델",
   "home.what.anyModel.body": "Models.dev를 통해 로컬 모델 포함 75개 이상의 LLM 제공자 지원",
   "home.what.anyEditor.title": "모든 에디터",
-  "home.what.anyEditor.body": "터미널 인터페이스, 데스크톱 앱, IDE 확장 프로그램으로 사용 가능",
   "home.what.readDocs": "문서 읽기",
 
   "home.growth.title": "오픈 소스 AI 코딩 에이전트",
@@ -137,7 +134,6 @@ export const dict = {
 
   "home.faq.q1": "OpenCode란 무엇인가요?",
   "home.faq.a1":
-    "OpenCode는 어떤 AI 모델로든 코드를 작성하고 실행할 수 있도록 도와주는 오픈 소스 에이전트입니다. 터미널 기반 인터페이스, 데스크톱 앱, 또는 IDE 확장 프로그램으로 사용할 수 있습니다.",
   "home.faq.q2": "OpenCode는 어떻게 사용하나요?",
   "home.faq.a2.before": "가장 쉬운 시작 방법은",
   "home.faq.a2.link": "소개",
@@ -152,8 +148,6 @@ export const dict = {
   "home.faq.a4.p1":
     "네, OpenCode는 모든 주요 제공자의 구독 플랜을 지원합니다. Claude Pro/Max, ChatGPT Plus/Pro, 또는 GitHub Copilot 구독을 사용할 수 있습니다.",
   "home.faq.q5": "OpenCode는 터미널에서만 사용할 수 있나요?",
-  "home.faq.a5.beforeDesktop": "이제 아닙니다! OpenCode는 이제",
-  "home.faq.a5.desktop": "데스크톱",
   "home.faq.a5.and": "및",
   "home.faq.a5.web": "웹",
   "home.faq.q6": "OpenCode 비용은 얼마인가요?",
@@ -512,7 +506,6 @@ export const dict = {
   "download.hero.subtitle": "macOS, Windows, Linux용 베타 버전 사용 가능",
   "download.hero.button": "{{os}}용 다운로드",
   "download.section.terminal": "OpenCode 터미널",
-  "download.section.desktop": "OpenCode 데스크톱 (베타)",
   "download.section.extensions": "OpenCode 확장 프로그램",
   "download.section.integrations": "OpenCode 통합",
   "download.action.download": "다운로드",

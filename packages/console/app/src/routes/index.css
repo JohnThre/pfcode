@@ -490,7 +490,6 @@ body {
     }
   }
 
-  [data-component="desktop-app-banner"] {
     display: flex;
     align-items: center;
     gap: 12px;

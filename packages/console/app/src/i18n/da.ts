@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "opencode TUI med tokyonight-temaet",
 
   "home.banner.badge": "Ny",
-  "home.banner.text": "Desktop-app tilgængelig i beta",
   "home.banner.platforms": "på macOS, Windows og Linux",
   "home.banner.downloadNow": "Download nu",
 
@@ -105,7 +104,6 @@ export const dict = {
 
   "home.what.title": "Hvad er OpenCode?",
   "home.what.body":
-    "OpenCode er en open source agent, der hjælper dig med at skrive kode i din terminal, IDE eller desktop.",
   "home.what.lsp.title": "LSP aktiveret",
   "home.what.lsp.body": "Indlæser automatisk de rigtige LSP'er til LLM'en",
   "home.what.multiSession.title": "Multi-session",
@@ -119,7 +117,6 @@ export const dict = {
   "home.what.anyModel.title": "Enhver model",
   "home.what.anyModel.body": "75+ LLM-udbydere via Models.dev, inklusive lokale modeller",
   "home.what.anyEditor.title": "Enhver editor",
-  "home.what.anyEditor.body": "Tilgængelig som terminal-interface, desktop-app og IDE-udvidelse",
   "home.what.readDocs": "Læs docs",
 
   "home.growth.title": "Den open source AI-kodningsagent",
@@ -137,7 +134,6 @@ export const dict = {
 
   "home.faq.q1": "Hvad er OpenCode?",
   "home.faq.a1":
-    "OpenCode er en open source agent, der hjælper dig med at skrive og køre kode med enhver AI-model. Den er tilgængelig som terminal-interface, desktop-app eller IDE-udvidelse.",
   "home.faq.q2": "Hvordan bruger jeg OpenCode?",
   "home.faq.a2.before": "Den nemmeste måde at komme i gang på er at læse",
   "home.faq.a2.link": "introen",
@@ -154,8 +150,6 @@ export const dict = {
   "home.faq.a4.p1":
     "Ja. OpenCode understøtter abonnementer fra alle store udbydere. Du kan bruge Claude Pro/Max, ChatGPT Plus/Pro eller GitHub Copilot.",
   "home.faq.q5": "Kan jeg kun bruge OpenCode i terminalen?",
-  "home.faq.a5.beforeDesktop": "Ikke længere! OpenCode er nu tilgængelig som en app til",
-  "home.faq.a5.desktop": "desktop",
   "home.faq.a5.and": "og",
   "home.faq.a5.web": "web",
   "home.faq.q6": "Hvad koster OpenCode?",
@@ -517,7 +511,6 @@ export const dict = {
   "download.hero.subtitle": "Tilgængelig i beta til macOS, Windows og Linux",
   "download.hero.button": "Download til {{os}}",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "OpenCode Extensions",
   "download.section.integrations": "OpenCode Integrations",
   "download.action.download": "Download",

@@ -53,19 +53,14 @@ brew install JohnThre/pfcode/pfcode # macOS only
 > [!TIP]
 > 설치 전에 0.1.x 보다 오래된 버전을 제거하세요.
 
-### 데스크톱 앱 (BETA)
 
-pfcode 는 데스크톱 앱으로도 제공됩니다. [releases page](https://github.com/JohnThre/pfcode/releases) 에서 직접 다운로드하거나 [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download) 를 이용하세요.
 
 | 플랫폼                | 다운로드                              |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
 | Linux                 | `.deb`, `.rpm`, 또는 AppImage         |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask pfcode-desktop
 ```
 
 #### 설치 디렉터리

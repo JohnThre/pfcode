@@ -119,7 +119,6 @@ export const dict = {
   "home.what.anyModel.title": "あらゆるモデル",
   "home.what.anyModel.body": "Models.dev経由で75以上のLLMプロバイダーに対応（ローカルモデル含む）",
   "home.what.anyEditor.title": "あらゆるエディタ",
-  "home.what.anyEditor.body": "ターミナルインターフェース、デスクトップアプリ、IDE拡張機能として利用できます",
   "home.what.readDocs": "ドキュメントを読む",
 
   "home.growth.title": "オープンソースのAIコーディングエージェント",
@@ -137,7 +136,6 @@ export const dict = {
 
   "home.faq.q1": "OpenCodeとは？",
   "home.faq.a1":
-    "OpenCodeは、任意のAIモデルでコードの作成・実行を支援するオープンソースのエージェントです。ターミナルベースのインターフェース、デスクトップアプリ、IDE拡張として利用できます。",
   "home.faq.q2": "OpenCodeの使い方は？",
   "home.faq.a2.before": "最も簡単な始め方は",
   "home.faq.a2.link": "イントロを読む",
@@ -153,8 +151,6 @@ export const dict = {
   "home.faq.a4.p1":
     "はい、OpenCodeは主要プロバイダーのサブスクリプションプランに対応しています。Claude Pro/Max、ChatGPT Plus/Pro、GitHub Copilotのサブスクリプションを利用できます。",
   "home.faq.q5": "ターミナルだけで使えますか？",
-  "home.faq.a5.beforeDesktop": "もう違います！OpenCodeは今は",
-  "home.faq.a5.desktop": "デスクトップ",
   "home.faq.a5.and": "と",
   "home.faq.a5.web": "ウェブ",
   "home.faq.q6": "OpenCodeの価格は？",
@@ -517,7 +513,6 @@ export const dict = {
   "download.hero.subtitle": "macOS、Windows、Linux 向けベータ版を利用可能",
   "download.hero.button": "{{os}} 向けダウンロード",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "OpenCode Extensions",
   "download.section.integrations": "OpenCode Integrations",
   "download.action.download": "ダウンロード",

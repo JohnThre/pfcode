@@ -106,7 +106,6 @@ export const dict = {
 
   "home.what.title": "Qu'est-ce que OpenCode ?",
   "home.what.body":
-    "OpenCode est un agent open source qui vous aide à écrire du code dans votre terminal, IDE ou desktop.",
   "home.what.lsp.title": "LSP activé",
   "home.what.lsp.body": "Charge automatiquement les bons LSP pour le LLM",
   "home.what.multiSession.title": "Multi-session",
@@ -120,7 +119,6 @@ export const dict = {
   "home.what.anyModel.title": "N'importe quel modèle",
   "home.what.anyModel.body": "75+ fournisseurs de LLM via Models.dev, y compris des modèles locaux",
   "home.what.anyEditor.title": "N'importe quel éditeur",
-  "home.what.anyEditor.body": "Disponible en interface terminal, application desktop et extension IDE",
   "home.what.readDocs": "Lire la doc",
 
   "home.growth.title": "L'agent de code IA open source",
@@ -138,7 +136,6 @@ export const dict = {
 
   "home.faq.q1": "Qu'est-ce que OpenCode ?",
   "home.faq.a1":
-    "OpenCode est un agent open source qui vous aide à écrire et exécuter du code avec n'importe quel modèle d'IA. Il est disponible en interface terminal, application desktop ou extension IDE.",
   "home.faq.q2": "Comment utiliser OpenCode ?",
   "home.faq.a2.before": "Le moyen le plus simple de commencer est de lire l'",
   "home.faq.a2.link": "intro",
@@ -155,8 +152,6 @@ export const dict = {
   "home.faq.a4.p1":
     "Oui, OpenCode prend en charge les abonnements des principaux fournisseurs. Vous pouvez utiliser Claude Pro/Max, ChatGPT Plus/Pro ou GitHub Copilot.",
   "home.faq.q5": "Puis-je utiliser OpenCode uniquement dans le terminal ?",
-  "home.faq.a5.beforeDesktop": "Plus maintenant ! OpenCode est désormais disponible en application pour",
-  "home.faq.a5.desktop": "desktop",
   "home.faq.a5.and": "et",
   "home.faq.a5.web": "web",
   "home.faq.q6": "Combien coûte OpenCode ?",
@@ -529,7 +524,6 @@ export const dict = {
   "download.hero.subtitle": "Disponible en bêta pour macOS, Windows et Linux",
   "download.hero.button": "Télécharger pour {{os}}",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Bêta)",
   "download.section.extensions": "Extensions OpenCode",
   "download.section.integrations": "Intégrations OpenCode",
   "download.action.download": "Télécharger",

@@ -52,19 +52,14 @@ curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux |
 > [!TIP]
 > Fjern versioner ældre end 0.1.x før installation.
 
-### Desktop-app (BETA)
 
-pfcode findes også som desktop-app. Download direkte fra [releases-siden](https://github.com/JohnThre/pfcode/releases) eller [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download).
 
 | Platform              | Download                              |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
 | Linux                 | `.deb`, `.rpm`, eller AppImage        |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask pfcode-desktop
 ```
 
 #### Installationsmappe

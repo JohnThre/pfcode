@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "OpenCode TUI с темой tokyonight",
 
   "home.banner.badge": "Новое",
-  "home.banner.text": "Доступно десктопное приложение (бета)",
   "home.banner.platforms": "на macOS, Windows и Linux",
   "home.banner.downloadNow": "Скачать",
 
@@ -105,7 +104,6 @@ export const dict = {
 
   "home.what.title": "Что такое OpenCode?",
   "home.what.body":
-    "OpenCode — это агент с открытым исходным кодом, который помогает писать код в терминале, IDE или на десктопе.",
   "home.what.lsp.title": "Поддержка LSP",
   "home.what.lsp.body": "Автоматически загружает нужные LSP для LLM",
   "home.what.multiSession.title": "Мульти-сессии",
@@ -119,7 +117,6 @@ export const dict = {
   "home.what.anyModel.title": "Любая модель",
   "home.what.anyModel.body": "75+ провайдеров LLM через Models.dev, включая локальные модели",
   "home.what.anyEditor.title": "Любой редактор",
-  "home.what.anyEditor.body": "Доступно как терминальный интерфейс, десктопное приложение и расширение для IDE",
   "home.what.readDocs": "Читать документацию",
 
   "home.growth.title": "AI-агент с открытым кодом для программирования",
@@ -137,7 +134,6 @@ export const dict = {
 
   "home.faq.q1": "Что такое OpenCode?",
   "home.faq.a1":
-    "OpenCode — это агент с открытым исходным кодом, который помогает писать и запускать код с любой AI-моделью. Доступен как терминальный интерфейс, десктопное приложение или расширение для IDE.",
   "home.faq.q2": "Как использовать OpenCode?",
   "home.faq.a2.before": "Проще всего начать с чтения",
   "home.faq.a2.link": "введения",
@@ -155,8 +151,6 @@ export const dict = {
   "home.faq.a4.p1":
     "Да, OpenCode поддерживает подписки всех основных провайдеров. Вы можете использовать ваши подписки Claude Pro/Max, ChatGPT Plus/Pro или GitHub Copilot.",
   "home.faq.q5": "Можно ли использовать OpenCode только в терминале?",
-  "home.faq.a5.beforeDesktop": "Больше нет! OpenCode теперь доступен как приложение для",
-  "home.faq.a5.desktop": "десктопа",
   "home.faq.a5.and": "и",
   "home.faq.a5.web": "веба",
   "home.faq.q6": "Сколько стоит OpenCode?",
@@ -523,7 +517,6 @@ export const dict = {
   "download.hero.subtitle": "Доступна бета для macOS, Windows и Linux",
   "download.hero.button": "Скачать для {{os}}",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "Расширения OpenCode",
   "download.section.integrations": "Интеграции OpenCode",
   "download.action.download": "Скачать",

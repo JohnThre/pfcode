@@ -53,19 +53,14 @@ brew install JohnThre/pfcode/pfcode # macOS only
 > [!TIP]
 > 安装前请先移除 0.1.x 之前的旧版本。
 
-### 桌面应用程序 (BETA)
 
-pfcode 也提供桌面版应用。可直接从 [发布页 (releases page)](https://github.com/JohnThre/pfcode/releases) 或 [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download) 下载。
 
 | 平台                  | 下载文件                              |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
 | Linux                 | `.deb`、`.rpm` 或 AppImage            |
 
 ```bash
 # macOS (Homebrew Cask)
-brew install --cask pfcode-desktop
 ```
 
 #### 安装目录

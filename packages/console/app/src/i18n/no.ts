@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "opencode TUI med tokyonight-tema",
 
   "home.banner.badge": "Ny",
-  "home.banner.text": "Desktop-app tilgjengelig i beta",
   "home.banner.platforms": "på macOS, Windows og Linux",
   "home.banner.downloadNow": "Last ned nå",
 
@@ -105,7 +104,6 @@ export const dict = {
   "home.install.ariaLabel": "Installeringsalternativer",
 
   "home.what.title": "Hva er OpenCode?",
-  "home.what.body": "OpenCode er en åpen kildekode-agent som hjelper deg å skrive kode i terminal, IDE eller desktop.",
   "home.what.lsp.title": "LSP aktivert",
   "home.what.lsp.body": "Laster automatisk de riktige LSP-ene for LLM-en",
   "home.what.multiSession.title": "Multi-sesjon",
@@ -119,7 +117,6 @@ export const dict = {
   "home.what.anyModel.title": "Hvilken som helst modell",
   "home.what.anyModel.body": "75+ LLM-leverandører via Models.dev, inkludert lokale modeller",
   "home.what.anyEditor.title": "Hvilken som helst editor",
-  "home.what.anyEditor.body": "Tilgjengelig som terminalgrensesnitt, desktop-app og IDE-utvidelse",
   "home.what.readDocs": "Les dokumentasjonen",
 
   "home.growth.title": "Den åpne kildekode AI-kodingsagenten",
@@ -137,7 +134,6 @@ export const dict = {
 
   "home.faq.q1": "Hva er OpenCode?",
   "home.faq.a1":
-    "OpenCode er en åpen kildekode-agent som hjelper deg å skrive og kjøre kode med hvilken som helst AI-modell. Den er tilgjengelig som terminalgrensesnitt, desktop-app eller IDE-utvidelse.",
   "home.faq.q2": "Hvordan bruker jeg OpenCode?",
   "home.faq.a2.before": "Den enkleste måten å komme i gang på er å lese",
   "home.faq.a2.link": "introen",
@@ -154,8 +150,6 @@ export const dict = {
   "home.faq.a4.p1":
     "Ja, OpenCode støtter abonnementer fra alle store leverandører. Du kan bruke Claude Pro/Max, ChatGPT Plus/Pro eller GitHub Copilot-abonnementer.",
   "home.faq.q5": "Kan jeg bare bruke OpenCode i terminalen?",
-  "home.faq.a5.beforeDesktop": "Ikke lenger! OpenCode er nå tilgjengelig som en app for",
-  "home.faq.a5.desktop": "desktop",
   "home.faq.a5.and": "og",
   "home.faq.a5.web": "web",
   "home.faq.q6": "Hva koster OpenCode?",
@@ -517,7 +511,6 @@ export const dict = {
   "download.hero.subtitle": "Tilgjengelig i beta for macOS, Windows og Linux",
   "download.hero.button": "Last ned for {{os}}",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "OpenCode Extensions",
   "download.section.integrations": "OpenCode Integrations",
   "download.action.download": "Last ned",

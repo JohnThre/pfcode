@@ -55,17 +55,13 @@ brew install JohnThre/pfcode/pfcode # macOS only
 
 ### Десктопное приложение (BETA)
 
-pfcode также доступен как десктопное приложение. Скачайте его со [страницы релизов](https://github.com/JohnThre/pfcode/releases) или с [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download).
 
 | Платформа             | Загрузка                              |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
 | Linux                 | `.deb`, `.rpm` или AppImage           |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask pfcode-desktop
 ```
 
 #### Каталог установки

@@ -54,19 +54,14 @@ brew install JohnThre/pfcode/pfcode # macOS only
 > [!TIP]
 > Ukloni verzije starije od 0.1.x prije instalacije.
 
-### Desktop aplikacija (BETA)
 
-pfcode je dostupan i kao desktop aplikacija. Preuzmi je direktno sa [stranice izdanja](https://github.com/JohnThre/pfcode/releases) ili sa [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download).
 
 | Platforma             | Preuzimanje                           |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
 | Linux                 | `.deb`, `.rpm`, ili AppImage          |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask pfcode-desktop
 ```
 
 #### Instalacijski direktorij

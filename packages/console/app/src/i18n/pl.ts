@@ -104,7 +104,6 @@ export const dict = {
 
   "home.what.title": "Czym jest OpenCode?",
   "home.what.body":
-    "OpenCode to open source'owy agent, który pomaga pisać kod w terminalu, IDE lub aplikacji desktopowej.",
   "home.what.lsp.title": "LSP włączone",
   "home.what.lsp.body": "Automatycznie ładuje odpowiednie LSP dla LLM",
   "home.what.multiSession.title": "Wielosesyjność",
@@ -118,7 +117,6 @@ export const dict = {
   "home.what.anyModel.title": "Dowolny model",
   "home.what.anyModel.body": "75+ dostawców LLM przez Models.dev, w tym modele lokalne",
   "home.what.anyEditor.title": "Dowolny edytor",
-  "home.what.anyEditor.body": "Dostępny jako interfejs terminalowy, aplikacja desktopowa i rozszerzenie IDE",
   "home.what.readDocs": "Czytaj dokumentację",
 
   "home.growth.title": "Open source'owy agent AI do kodowania",
@@ -136,7 +134,6 @@ export const dict = {
 
   "home.faq.q1": "Czym jest OpenCode?",
   "home.faq.a1":
-    "OpenCode to open source'owy agent, który pomaga pisać i uruchamiać kod z dowolnym modelem AI. Jest dostępny jako interfejs terminalowy, aplikacja desktopowa lub rozszerzenie IDE.",
   "home.faq.q2": "Jak korzystać z OpenCode?",
   "home.faq.a2.before": "Najłatwiej zacząć od przeczytania",
   "home.faq.a2.link": "wprowadzenia",
@@ -153,8 +150,6 @@ export const dict = {
   "home.faq.a4.p1":
     "Tak, OpenCode obsługuje plany subskrypcyjne od wszystkich głównych dostawców. Możesz używać swoich subskrypcji Claude Pro/Max, ChatGPT Plus/Pro lub GitHub Copilot.",
   "home.faq.q5": "Czy mogę używać OpenCode tylko w terminalu?",
-  "home.faq.a5.beforeDesktop": "Już nie! OpenCode jest teraz dostępny jako aplikacja na",
-  "home.faq.a5.desktop": "pulpit (desktop)",
   "home.faq.a5.and": "i",
   "home.faq.a5.web": "web",
   "home.faq.q6": "Ile kosztuje OpenCode?",
@@ -518,7 +513,6 @@ export const dict = {
   "download.hero.subtitle": "Dostępne w wersji Beta na macOS, Windows i Linux",
   "download.hero.button": "Pobierz na {{os}}",
   "download.section.terminal": "Terminal OpenCode",
-  "download.section.desktop": "Pulpit OpenCode (Beta)",
   "download.section.extensions": "Rozszerzenia OpenCode",
   "download.section.integrations": "Integracje OpenCode",
   "download.action.download": "Pobierz",

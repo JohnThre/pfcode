@@ -56,17 +56,13 @@ brew install JohnThre/pfcode/pfcode # macOS only
 
 ### ডেস্কটপ অ্যাপ (BETA)
 
-pfcode ডেস্কটপ অ্যাপ্লিকেশন হিসেবেও উপলব্ধ। সরাসরি [রিলিজ পেজ](https://github.com/JohnThre/pfcode/releases) অথবা [jpfchang.org/pfcode/download](https://jpfchang.org/pfcode/download) থেকে ডাউনলোড করুন।
 
 | প্ল্যাটফর্ম           | ডাউনলোড                               |
 | --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pfcode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pfcode-desktop-darwin-x64.dmg`     |
 | Linux                 | `.deb`, `.rpm`, or AppImage           |
 
 ```bash
 # macOS (Homebrew)
-brew install --cask pfcode-desktop
 ```
 
 #### ইনস্টলেশন ডিরেক্টরি (Installation Directory)

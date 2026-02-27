@@ -176,7 +176,7 @@ export function Header(props: { zen?: boolean; hideGetStarted?: boolean }) {
           </li>
           <Show when={!props.hideGetStarted}>
             <li>
-              <A href={language.route("/download")} data-slot="cta-button">
+              <A href={language.route("/docs")} data-slot="cta-button">
                 <svg
                   width="18"
                   height="18"
@@ -192,7 +192,7 @@ export function Header(props: { zen?: boolean; hideGetStarted?: boolean }) {
                     stroke-linecap="square"
                   />
                 </svg>
-                {i18n.t("nav.free")}
+                {i18n.t("nav.docs")}
               </A>
             </li>
           </Show>
@@ -272,8 +272,8 @@ export function Header(props: { zen?: boolean; hideGetStarted?: boolean }) {
                 </li>
                 <Show when={!props.hideGetStarted}>
                   <li>
-                    <A href={language.route("/download")} data-slot="cta-button">
-                      {i18n.t("nav.getStartedFree")}
+                    <A href={language.route("/docs")} data-slot="cta-button">
+                      {i18n.t("nav.docs")}
                     </A>
                   </li>
                 </Show>

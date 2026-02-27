@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "OpenCode TUI พร้อมธีม tokyonight",
 
   "home.banner.badge": "ใหม่",
-  "home.banner.text": "แอปเดสก์ท็อปพร้อมใช้งานในเวอร์ชันเบต้า",
   "home.banner.platforms": "บน macOS, Windows และ Linux",
   "home.banner.downloadNow": "ดาวน์โหลดตอนนี้",
 
@@ -104,7 +103,6 @@ export const dict = {
   "home.install.ariaLabel": "ตัวเลือกการติดตั้ง",
 
   "home.what.title": "OpenCode คืออะไร?",
-  "home.what.body": "OpenCode คือเอเจนต์โอเพนซอร์สที่ช่วยคุณเขียนโค้ดในเทอร์มินัล, IDE หรือเดสก์ท็อป",
   "home.what.lsp.title": "รองรับ LSP",
   "home.what.lsp.body": "โหลด LSP ที่เหมาะสมสำหรับ LLM โดยอัตโนมัติ",
   "home.what.multiSession.title": "หลายเซสชัน",
@@ -118,7 +116,6 @@ export const dict = {
   "home.what.anyModel.title": "โมเดลใดก็ได้",
   "home.what.anyModel.body": "ผู้ให้บริการ LLM กว่า 75 รายผ่าน Models.dev รวมถึงโมเดล Local",
   "home.what.anyEditor.title": "อีดิเตอร์ใดก็ได้",
-  "home.what.anyEditor.body": "ใช้งานได้ทั้งแบบเทอร์มินัล, แอปเดสก์ท็อป และส่วนขยาย IDE",
   "home.what.readDocs": "อ่านเอกสาร",
 
   "home.growth.title": "เอเจนต์เขียนโค้ดด้วย AI แบบโอเพนซอร์ส",
@@ -136,7 +133,6 @@ export const dict = {
 
   "home.faq.q1": "OpenCode คืออะไร?",
   "home.faq.a1":
-    "OpenCode เป็นเอเจนต์โอเพนซอร์สที่ช่วยให้คุณเขียนและรันโค้ดด้วยโมเดล AI ใดก็ได้ มีให้เลือกใช้ทั้งแบบอินเทอร์เฟซเทอร์มินัล, แอปเดสก์ท็อป หรือส่วนขยาย IDE",
   "home.faq.q2": "ฉันจะเริ่มใช้ OpenCode ได้อย่างไร?",
   "home.faq.a2.before": "วิธีเริ่มต้นที่ง่ายที่สุดคืออ่าน",
   "home.faq.a2.link": "บทนำ",
@@ -152,8 +148,6 @@ export const dict = {
   "home.faq.a4.p1":
     "ได้ OpenCode รองรับแผนการสมัครสมาชิกจากผู้ให้บริการหลักทั้งหมด คุณสามารถใช้การสมัครสมาชิก Claude Pro/Max, ChatGPT Plus/Pro หรือ GitHub Copilot ของคุณได้",
   "home.faq.q5": "ฉันใช้ OpenCode ได้เฉพาะในเทอร์มินัลใช่หรือไม่?",
-  "home.faq.a5.beforeDesktop": "ไม่อีกต่อไป! OpenCode มีแอปสำหรับ",
-  "home.faq.a5.desktop": "เดสก์ท็อป",
   "home.faq.a5.and": "และ",
   "home.faq.a5.web": "เว็บ",
   "home.faq.q6": "OpenCode ราคาเท่าไหร่?",
@@ -516,7 +510,6 @@ export const dict = {
   "download.hero.subtitle": "พร้อมใช้งานในเวอร์ชันเบต้าสำหรับ macOS, Windows และ Linux",
   "download.hero.button": "ดาวน์โหลดสำหรับ {{os}}",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "ส่วนขยาย OpenCode",
   "download.section.integrations": "การเชื่อมต่อ OpenCode",
   "download.action.download": "ดาวน์โหลด",

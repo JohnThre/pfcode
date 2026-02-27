@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "واجهة OpenCode الطرفية بسمة tokyonight",
 
   "home.banner.badge": "جديد",
-  "home.banner.text": "تطبيق سطح المكتب متاح بنسخة تجريبية",
   "home.banner.platforms": "على macOS، Windows، وLinux",
   "home.banner.downloadNow": "حمّل الآن",
 
@@ -104,7 +103,6 @@ export const dict = {
   "home.install.ariaLabel": "خيارات التثبيت",
 
   "home.what.title": "ما هو OpenCode؟",
-  "home.what.body": "OpenCode وكيل مفتوح المصدر يساعدك على كتابة الكود في الطرفية، IDE، أو سطح المكتب.",
   "home.what.lsp.title": "دعم LSP",
   "home.what.lsp.body": "يحمّل تلقائيًا موافقات LSP المناسبة للـ LLM",
   "home.what.multiSession.title": "جلسات متعددة",
@@ -152,8 +150,6 @@ export const dict = {
   "home.faq.a4.p1":
     "نعم، يدعم OpenCode خطط الاشتراك من كل المزودين الرئيسيين. يمكنك استخدام اشتراكات Claude Pro/Max، ChatGPT Plus/Pro، أو GitHub Copilot.",
   "home.faq.q5": "هل يمكنني استخدام OpenCode في الطرفية فقط؟",
-  "home.faq.a5.beforeDesktop": "ليس بعد الآن! OpenCode متاح الآن كتطبيق لـ",
-  "home.faq.a5.desktop": "سطح المكتب",
   "home.faq.a5.and": "و",
   "home.faq.a5.web": "الويب",
   "home.faq.q6": "كم تكلفة OpenCode؟",
@@ -513,7 +509,6 @@ export const dict = {
   "download.hero.subtitle": "متاح في نسخة تجريبية لـ macOS، Windows، وLinux",
   "download.hero.button": "تنزيل لـ {{os}}",
   "download.section.terminal": "OpenCode للطرفية",
-  "download.section.desktop": "OpenCode لسطح المكتب (Beta)",
   "download.section.extensions": "امتدادات OpenCode",
   "download.section.integrations": "تكاملات OpenCode",
   "download.action.download": "تنزيل",

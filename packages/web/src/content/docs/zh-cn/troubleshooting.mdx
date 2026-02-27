@@ -35,9 +35,7 @@ OpenCode 将会话数据和其他应用数据存储在磁盘上：
 
 ---
 
-## 桌面应用
 
-OpenCode Desktop 会在后台运行一个本地 OpenCode 服务器（即 `opencode-cli` 附属进程）。大多数问题是由插件异常、缓存损坏或错误的服务器设置引起的。
 
 ### 快速检查
 
@@ -49,7 +47,6 @@ OpenCode Desktop 会在后台运行一个本地 OpenCode 服务器（即 `openco
 
 ### 禁用插件
 
-如果桌面应用在启动时崩溃、卡住或行为异常，请先禁用插件。
 
 #### 检查全局配置
 
@@ -69,7 +66,6 @@ OpenCode Desktop 会在后台运行一个本地 OpenCode 服务器（即 `openco
 
 #### 检查插件目录
 
-OpenCode 还可以从磁盘加载本地插件。临时将这些插件移走（或重命名文件夹），然后重新启动桌面应用：
 
 - **全局插件**
   - **macOS/Linux**: `~/.config/opencode/plugins/`
@@ -84,33 +80,27 @@ OpenCode 还可以从磁盘加载本地插件。临时将这些插件移走（�
 
 如果禁用插件没有帮助（或插件安装卡住了），请清除缓存以便 OpenCode 重新构建。
 
-1. 完全退出 OpenCode Desktop。
 2. 删除缓存目录：
 
 - **macOS**: Finder -> `Cmd+Shift+G` -> 粘贴 `~/.cache/opencode`
 - **Linux**: 删除 `~/.cache/opencode`（或运行 `rm -rf ~/.cache/opencode`）
 
-3. 重新启动 OpenCode Desktop。
 
 ---
 
 ### 修复服务器连接问题
 
-OpenCode Desktop 可以启动自己的本地服务器（默认行为），也可以连接到你配置的服务器 URL。
 
 如果你看到**"Connection Failed"**对话框（或应用始终停留在启动画面），请检查自定义服务器 URL。
 
-#### 清除桌面默认服务器 URL
 
 在主页面上，点击服务器名称（带有状态指示点）以打开服务器选择器。在**默认服务器**部分，点击**清除**。
 
 #### 从配置中移除 `server.port` / `server.hostname`
 
-如果你的 `opencode.json(c)` 包含 `server` 部分，请临时移除该部分并重新启动桌面应用。
 
 #### 检查环境变量
 
-如果你在环境中设置了 `OPENCODE_PORT`，桌面应用将尝试使用该端口作为本地服务器端口。
 
 - 取消设置 `OPENCODE_PORT`（或选择一个空闲端口）并重新启动。
 
@@ -135,21 +125,15 @@ OpenCode Desktop 可以启动自己的本地服务器（默认行为），也可
 
 ### 通知不显示
 
-OpenCode Desktop 仅在以下情况下显示系统通知：
 
 - 在操作系统设置中已为 OpenCode 启用通知，且
 - 应用窗口未处于焦点状态。
 
 ---
 
-### 重置桌面应用存储（最后手段）
 
-如果应用无法启动且你无法从 UI 内部清除设置，请重置桌面应用的保存状态。
 
-1. 退出 OpenCode Desktop。
-2. 找到并删除以下文件（它们位于 OpenCode Desktop 应用数据目录中）：
 
-- `opencode.settings.dat`（桌面默认服务器 URL）
 - `opencode.global.dat` 和 `opencode.workspace.*.dat`（UI 状态，如最近的服务器/项目）
 
 快速找到该目录：

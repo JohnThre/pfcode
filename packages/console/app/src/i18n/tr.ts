@@ -93,7 +93,6 @@ export const dict = {
   "temp.screenshot.alt": "tokyonight temalı opencode TUI",
 
   "home.banner.badge": "Yeni",
-  "home.banner.text": "Masaüstü uygulaması beta olarak kullanılabilir",
   "home.banner.platforms": "macOS, Windows ve Linux'ta",
   "home.banner.downloadNow": "Şimdi indir",
 
@@ -105,7 +104,6 @@ export const dict = {
 
   "home.what.title": "OpenCode nedir?",
   "home.what.body":
-    "OpenCode, terminalinizde, IDE'nizde veya masaüstünde kod yazmanıza yardım eden açık kaynaklı bir ajandır.",
   "home.what.lsp.title": "LSP etkin",
   "home.what.lsp.body": "LLM için doğru LSP'leri otomatik olarak yükler",
   "home.what.multiSession.title": "Çoklu oturum",
@@ -119,7 +117,6 @@ export const dict = {
   "home.what.anyModel.title": "Herhangi bir model",
   "home.what.anyModel.body": "Models.dev üzerinden 75+ LLM sağlayıcısı, yerel modeller dahil",
   "home.what.anyEditor.title": "Herhangi bir editör",
-  "home.what.anyEditor.body": "Terminal arayüzü, masaüstü uygulaması ve IDE uzantısı olarak kullanılabilir",
   "home.what.readDocs": "Dokümanları oku",
 
   "home.growth.title": "Açık kaynaklı yapay zeka kodlama ajanı",
@@ -137,7 +134,6 @@ export const dict = {
 
   "home.faq.q1": "OpenCode nedir?",
   "home.faq.a1":
-    "OpenCode, herhangi bir AI modeliyle kod yazmanıza ve çalıştırmanıza yardım eden açık kaynaklı bir ajandır. Terminal arayüzü, masaüstü uygulaması veya IDE uzantısı olarak kullanılabilir.",
   "home.faq.q2": "OpenCode'u nasıl kullanırım?",
   "home.faq.a2.before": "Başlamanın en kolay yolu",
   "home.faq.a2.link": "girişi okumaktır",
@@ -152,8 +148,6 @@ export const dict = {
   "home.faq.a4.p1":
     "Evet. OpenCode tüm büyük sağlayıcıların aboneliklerini destekler. Claude Pro/Max, ChatGPT Plus/Pro veya GitHub Copilot kullanabilirsiniz.",
   "home.faq.q5": "OpenCode'u sadece terminalde mi kullanabilirim?",
-  "home.faq.a5.beforeDesktop": "Artık hayır! OpenCode şimdi",
-  "home.faq.a5.desktop": "masaüstü",
   "home.faq.a5.and": "ve",
   "home.faq.a5.web": "web",
   "home.faq.q6": "OpenCode ne kadar?",
@@ -519,7 +513,6 @@ export const dict = {
   "download.hero.subtitle": "macOS, Windows ve Linux için Beta olarak sunuluyor",
   "download.hero.button": "{{os}} için indir",
   "download.section.terminal": "OpenCode Terminal",
-  "download.section.desktop": "OpenCode Desktop (Beta)",
   "download.section.extensions": "OpenCode Eklentileri",
   "download.section.integrations": "OpenCode Entegrasyonları",
   "download.action.download": "İndir",
