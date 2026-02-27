@@ -136,6 +136,7 @@ export const dict = {
 
   "home.faq.q1": "OpenCodeとは？",
   "home.faq.a1":
+    "OpenCodeは、あらゆるAIモデルでコードの作成と実行を支援するオープンソースのエージェントです。ターミナルUI、CLI、IDE拡張として利用できます。",
   "home.faq.q2": "OpenCodeの使い方は？",
   "home.faq.a2.before": "最も簡単な始め方は",
   "home.faq.a2.link": "イントロを読む",

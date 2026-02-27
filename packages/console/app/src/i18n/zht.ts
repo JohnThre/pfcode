@@ -131,7 +131,7 @@ export const dict = {
   "home.privacy.link": "隱私",
 
   "home.faq.q1": "什麼是 OpenCode？",
-  "home.faq.a1":
+  "home.faq.a1": "OpenCode 是開源代理，可搭配任何 AI 模型協助你撰寫與執行程式碼。提供終端介面、CLI 與 IDE 擴充套件。",
   "home.faq.q2": "如何使用 OpenCode？",
   "home.faq.a2.before": "最簡單的方式是先閱讀",
   "home.faq.a2.link": "入門介紹",

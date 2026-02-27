@@ -104,6 +104,7 @@ export const dict = {
 
   "home.what.title": "Was ist OpenCode?",
   "home.what.body":
+    "OpenCode ist ein Open-Source-Agent, der dir beim Schreiben von Code im Terminal, in CLI-Workflows und in der IDE hilft.",
   "home.what.lsp.title": "LSP-fähig",
   "home.what.lsp.body": "Lädt automatisch die richtigen LSPs für das LLM",
   "home.what.multiSession.title": "Multi-Session",
@@ -134,6 +135,7 @@ export const dict = {
 
   "home.faq.q1": "Was ist OpenCode?",
   "home.faq.a1":
+    "OpenCode ist ein Open-Source-Agent, der dir beim Schreiben und Ausfuhren von Code mit jedem KI-Modell hilft. Verfugbar als Terminal-Oberflache, CLI und IDE-Erweiterung.",
   "home.faq.q2": "Wie nutze ich OpenCode?",
   "home.faq.a2.before": "Der einfachste Weg zu starten ist, die",
   "home.faq.a2.link": "Einführung zu lesen",
@@ -533,7 +535,8 @@ export const dict = {
     "Zusätzliche Kosten entstehen durch dein Abo bei einem Modellanbieter. Während OpenCode mit jedem Modellanbieter funktioniert, empfehlen wir",
   "download.faq.a5.p2.afterZen": " zu nutzen.",
 
-  "download.faq.a6.p1": "Deine Daten und Informationen werden nur gespeichert, wenn du unsere kostenlosen Modelle nutzt.",
+  "download.faq.a6.p1":
+    "Deine Daten und Informationen werden nur gespeichert, wenn du unsere kostenlosen Modelle nutzt.",
   "download.faq.a6.p2.beforeShare": "Erfahre mehr über",
   "download.faq.a6.shareLink": "Modell-Privatsphäre",
 
