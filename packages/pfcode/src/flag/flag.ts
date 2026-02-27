@@ -4,7 +4,6 @@ function truthy(key: string) {
 }
 
 export namespace Flag {
-  export const PFCODE_AUTO_SHARE = truthy("PFCODE_AUTO_SHARE")
   export const PFCODE_GIT_BASH_PATH = process.env["PFCODE_GIT_BASH_PATH"]
   export const PFCODE_CONFIG = process.env["PFCODE_CONFIG"]
   export declare const PFCODE_CONFIG_DIR: string | undefined
