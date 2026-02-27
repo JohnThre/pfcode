@@ -145,8 +145,7 @@ export const dict = {
   "home.faq.a4.p1":
     "可以，OpenCode 支持所有主流提供商的订阅计划。您可以使用您的 Claude Pro/Max, ChatGPT Plus/Pro, 或 GitHub Copilot 订阅。",
   "home.faq.q5": "OpenCode 只能在终端使用吗？",
-  "home.faq.a5.and": "和",
-  "home.faq.a5.web": "网页端",
+  "home.faq.a5": "不是的！OpenCode 也提供 CLI 版本。",
   "home.faq.q6": "OpenCode 多少钱？",
   "home.faq.a6": "OpenCode 是 100% 免费使用的。它还自带一组免费模型。如果您连接其他提供商，可能会产生额外费用。",
   "home.faq.q7": "数据和隐私如何？",

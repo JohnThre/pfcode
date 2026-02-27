@@ -148,8 +148,7 @@ export const dict = {
   "home.faq.a4.p1":
     "Evet. OpenCode tüm büyük sağlayıcıların aboneliklerini destekler. Claude Pro/Max, ChatGPT Plus/Pro veya GitHub Copilot kullanabilirsiniz.",
   "home.faq.q5": "OpenCode'u sadece terminalde mi kullanabilirim?",
-  "home.faq.a5.and": "ve",
-  "home.faq.a5.web": "web",
+  "home.faq.a5": "Hayır! OpenCode CLI olarak da mevcuttur.",
   "home.faq.q6": "OpenCode ne kadar?",
   "home.faq.a6":
     "OpenCode %100 ücretsizdir. Ayrıca ücretsiz model setiyle gelir. Başka bir sağlayıcı bağlarsanız ek maliyetler olabilir.",

@@ -150,8 +150,7 @@ export const dict = {
   "home.faq.a4.p1":
     "Ja, OpenCode støtter abonnementer fra alle store leverandører. Du kan bruke Claude Pro/Max, ChatGPT Plus/Pro eller GitHub Copilot-abonnementer.",
   "home.faq.q5": "Kan jeg bare bruke OpenCode i terminalen?",
-  "home.faq.a5.and": "og",
-  "home.faq.a5.web": "web",
+  "home.faq.a5": "Nei! OpenCode er også tilgjengelig som CLI.",
   "home.faq.q6": "Hva koster OpenCode?",
   "home.faq.a6":
     "OpenCode er 100% gratis å bruke. Det kommer også med et sett gratis modeller. Det kan være ekstra kostnader hvis du kobler til en annen leverandør.",

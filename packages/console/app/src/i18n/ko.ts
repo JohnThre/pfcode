@@ -148,8 +148,7 @@ export const dict = {
   "home.faq.a4.p1":
     "네, OpenCode는 모든 주요 제공자의 구독 플랜을 지원합니다. Claude Pro/Max, ChatGPT Plus/Pro, 또는 GitHub Copilot 구독을 사용할 수 있습니다.",
   "home.faq.q5": "OpenCode는 터미널에서만 사용할 수 있나요?",
-  "home.faq.a5.and": "및",
-  "home.faq.a5.web": "웹",
+  "home.faq.a5": "아니요! OpenCode는 CLI로도 제공됩니다.",
   "home.faq.q6": "OpenCode 비용은 얼마인가요?",
   "home.faq.a6":
     "OpenCode는 100% 무료로 사용할 수 있습니다. 무료 모델 세트도 포함되어 있습니다. 다른 제공자를 연결할 경우 추가 비용이 발생할 수 있습니다.",

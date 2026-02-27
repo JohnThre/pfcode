@@ -148,8 +148,7 @@ export const dict = {
   "home.faq.a4.p1":
     "ได้ OpenCode รองรับแผนการสมัครสมาชิกจากผู้ให้บริการหลักทั้งหมด คุณสามารถใช้การสมัครสมาชิก Claude Pro/Max, ChatGPT Plus/Pro หรือ GitHub Copilot ของคุณได้",
   "home.faq.q5": "ฉันใช้ OpenCode ได้เฉพาะในเทอร์มินัลใช่หรือไม่?",
-  "home.faq.a5.and": "และ",
-  "home.faq.a5.web": "เว็บ",
+  "home.faq.a5": "ไม่! OpenCode มีให้ใช้งานในรูปแบบ CLI ด้วย",
   "home.faq.q6": "OpenCode ราคาเท่าไหร่?",
   "home.faq.a6":
     "OpenCode ใช้งานได้ฟรี 100% และมาพร้อมกับชุดโมเดลฟรี อาจมีค่าใช้จ่ายเพิ่มเติมหากคุณเชื่อมต่อกับผู้ให้บริการรายอื่น",

@@ -150,8 +150,7 @@ export const dict = {
   "home.faq.a4.p1":
     "نعم، يدعم OpenCode خطط الاشتراك من كل المزودين الرئيسيين. يمكنك استخدام اشتراكات Claude Pro/Max، ChatGPT Plus/Pro، أو GitHub Copilot.",
   "home.faq.q5": "هل يمكنني استخدام OpenCode في الطرفية فقط؟",
-  "home.faq.a5.and": "و",
-  "home.faq.a5.web": "الويب",
+  "home.faq.a5": "لا! OpenCode متاح أيضًا كـ CLI.",
   "home.faq.q6": "كم تكلفة OpenCode؟",
   "home.faq.a6":
     "OpenCode مجاني 100% للاستخدام. كما يأتي مع مجموعة من النماذج المجانية. قد توجد تكاليف إضافية إذا ربطت مزوّدًا آخر.",

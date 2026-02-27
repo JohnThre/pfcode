@@ -155,8 +155,7 @@ export const dict = {
   "home.faq.a4.p1":
     "Sí, OpenCode soporta planes de suscripción de los principales proveedores. Puedes usar tus suscripciones de Claude Pro/Max, ChatGPT Plus/Pro o GitHub Copilot.",
   "home.faq.q5": "¿Solo puedo usar OpenCode en la terminal?",
-  "home.faq.a5.and": "y",
-  "home.faq.a5.web": "web",
+  "home.faq.a5": "¡No! OpenCode también está disponible como CLI.",
   "home.faq.q6": "¿Cuánto cuesta OpenCode?",
   "home.faq.a6":
     "OpenCode es 100% gratuito de usar. También viene con un conjunto de modelos gratuitos. Puede haber costos adicionales si conectas cualquier otro proveedor.",

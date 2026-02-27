@@ -151,8 +151,7 @@ export const dict = {
   "home.faq.a4.p1":
     "はい、OpenCodeは主要プロバイダーのサブスクリプションプランに対応しています。Claude Pro/Max、ChatGPT Plus/Pro、GitHub Copilotのサブスクリプションを利用できます。",
   "home.faq.q5": "ターミナルだけで使えますか？",
-  "home.faq.a5.and": "と",
-  "home.faq.a5.web": "ウェブ",
+  "home.faq.a5": "いいえ！OpenCodeはCLIとしても利用可能です。",
   "home.faq.q6": "OpenCodeの価格は？",
   "home.faq.a6":
     "OpenCodeは100%無料で使えます。無料モデルも含まれています。他のプロバイダーに接続する場合は追加費用が発生することがあります。",
