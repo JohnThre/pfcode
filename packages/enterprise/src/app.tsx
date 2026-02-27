@@ -6,11 +6,15 @@ import { MarkedProvider } from "@pfcode-ai/ui/context/marked"
 import { DialogProvider } from "@pfcode-ai/ui/context/dialog"
 import { I18nProvider, type UiI18nParams } from "@pfcode-ai/ui/context"
 import { dict as uiEn } from "@pfcode-ai/ui/i18n/en"
-import { dict as uiZh } from "@pfcode-ai/ui/i18n/zh"
+import { dict as uiZht } from "@pfcode-ai/ui/i18n/zht"
+import { dict as uiDe } from "@pfcode-ai/ui/i18n/de"
+import { dict as uiJa } from "@pfcode-ai/ui/i18n/ja"
 import { createEffect, createMemo, Suspense, type ParentProps } from "solid-js"
 import { getRequestEvent } from "solid-js/web"
 import "./app.css"
 import { Favicon } from "@pfcode-ai/ui/favicon"
+
+type Locale = "en" | "zht" | "de" | "ja"
 
 function resolveTemplate(text: string, params?: UiI18nParams) {
   if (!params) return text
@@ -26,7 +30,14 @@ function detectLocaleFromHeader(header: string | null | undefined) {
   for (const item of header.split(",")) {
     const value = item.trim().split(";")[0]?.toLowerCase()
     if (!value) continue
-    if (value.startsWith("zh")) return "zh" as const
+    if (value.startsWith("zh")) {
+      if (value.includes("hant") || value.includes("-tw") || value.includes("-hk") || value.includes("-mo")) {
+        return "zht" as const
+      }
+      return "en" as const
+    }
+    if (value.startsWith("de")) return "de" as const
+    if (value.startsWith("ja")) return "ja" as const
     if (value.startsWith("en")) return "en" as const
   }
 }
@@ -39,7 +50,14 @@ function detectLocale() {
 
   if (typeof document === "object") {
     const value = document.documentElement.lang?.toLowerCase() ?? ""
-    if (value.startsWith("zh")) return "zh" as const
+    if (value.startsWith("zh")) {
+      if (value.includes("hant") || value.includes("-tw") || value.includes("-hk") || value.includes("-mo")) {
+        return "zht" as const
+      }
+      return "en" as const
+    }
+    if (value.startsWith("de")) return "de" as const
+    if (value.startsWith("ja")) return "ja" as const
     if (value.startsWith("en")) return "en" as const
   }
 
@@ -47,7 +65,16 @@ function detectLocale() {
     const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
     for (const language of languages) {
       if (!language) continue
-      if (language.toLowerCase().startsWith("zh")) return "zh" as const
+      const value = language.toLowerCase()
+      if (value.startsWith("zh")) {
+        if (value.includes("hant") || value.includes("-tw") || value.includes("-hk") || value.includes("-mo")) {
+          return "zht" as const
+        }
+        return "en" as const
+      }
+      if (value.startsWith("de")) return "de" as const
+      if (value.startsWith("ja")) return "ja" as const
+      if (value.startsWith("en")) return "en" as const
     }
   }
 
@@ -55,9 +82,17 @@ function detectLocale() {
 }
 
 function UiI18nBridge(props: ParentProps) {
-  const locale = createMemo(() => detectLocale())
+  const locale = createMemo<Locale>(() => detectLocale())
   const t = (key: keyof typeof uiEn, params?: UiI18nParams) => {
-    const value = locale() === "zh" ? (uiZh[key] ?? uiEn[key]) : uiEn[key]
+    const lang = locale()
+    const value =
+      lang === "zht"
+        ? (uiZht[key] ?? uiEn[key])
+        : lang === "de"
+          ? (uiDe[key] ?? uiEn[key])
+          : lang === "ja"
+            ? (uiJa[key] ?? uiEn[key])
+            : uiEn[key]
     const text = value ?? String(key)
     return resolveTemplate(text, params)
   }

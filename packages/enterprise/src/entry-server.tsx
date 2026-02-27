@@ -2,21 +2,29 @@
 import { createHandler, StartServer } from "@solidjs/start/server"
 import { getRequestEvent } from "solid-js/web"
 
+function detectLang(header: string | null | undefined) {
+  if (!header) return "en"
+  for (const item of header.split(",")) {
+    const value = item.trim().split(";")[0]?.toLowerCase()
+    if (!value) continue
+    if (value.startsWith("zh")) {
+      if (value.includes("hant") || value.includes("-tw") || value.includes("-hk") || value.includes("-mo")) {
+        return "zh-Hant"
+      }
+      return "en"
+    }
+    if (value.startsWith("de")) return "de"
+    if (value.startsWith("ja")) return "ja"
+    if (value.startsWith("en")) return "en"
+  }
+  return "en"
+}
+
 export default createHandler(() => (
   <StartServer
     document={({ assets, children, scripts }) => {
-      const lang = (() => {
-        const event = getRequestEvent()
-        const header = event?.request.headers.get("accept-language")
-        if (!header) return "en"
-        for (const item of header.split(",")) {
-          const value = item.trim().split(";")[0]?.toLowerCase()
-          if (!value) continue
-          if (value.startsWith("zh")) return "zh"
-          if (value.startsWith("en")) return "en"
-        }
-        return "en"
-      })()
+      const event = getRequestEvent()
+      const lang = detectLang(event?.request.headers.get("accept-language"))
 
       return (
         <html lang={lang}>
