@@ -100,13 +100,14 @@ export const dict = {
   "home.install.ariaLabel": "Install options",
 
   "home.what.title": "What is OpenCode?",
-  "home.what.body": "OpenCode is an open source agent that helps you write code in your terminal, IDE, or web browser.",
+  "home.what.body":
+    "OpenCode is an open source agent that helps you write code in your terminal, CLI workflows, and IDE.",
   "home.what.lsp.title": "LSP enabled",
   "home.what.lsp.body": "Automatically loads the right LSPs for the LLM",
   "home.what.multiSession.title": "Multi-session",
   "home.what.multiSession.body": "Start multiple agents in parallel on the same project",
-  "home.what.shareLinks.title": "Share links",
-  "home.what.shareLinks.body": "Share a link to any session for reference or to debug",
+  "home.what.shareLinks.title": "CLI automation",
+  "home.what.shareLinks.body": "Run repeatable workflows with scripts, commands, and headless sessions",
   "home.what.copilot.title": "GitHub Copilot",
   "home.what.copilot.body": "Log in with GitHub to use your Copilot account",
   "home.what.chatgptPlus.title": "ChatGPT Plus/Pro",
@@ -154,11 +155,11 @@ export const dict = {
   "home.faq.a6":
     "OpenCode is 100% free to use. It also comes with a set of free models. There might be additional costs if you connect any other provider.",
   "home.faq.q7": "What about data and privacy?",
-  "home.faq.a7.p1": "Your data and information is only stored when you use our free models or create sharable links.",
+  "home.faq.a7.p1": "Your data and information is only stored when you use our free models.",
   "home.faq.a7.p2.beforeModels": "Learn more about",
   "home.faq.a7.p2.modelsLink": "our models",
   "home.faq.a7.p2.and": "and",
-  "home.faq.a7.p2.shareLink": "share pages",
+  "home.faq.a7.p2.shareLink": "model privacy",
   "home.faq.q8": "Is OpenCode open source?",
   "home.faq.a8.p1": "Yes, OpenCode is fully open source. The source code is public on",
   "home.faq.a8.p2": "under the",
@@ -529,9 +530,9 @@ export const dict = {
     "Any additional costs will come from your subscription to a model provider. While OpenCode works with any model provider, we recommend using",
   "download.faq.a5.p2.afterZen": ".",
 
-  "download.faq.a6.p1": "Your data and information is only stored when you create sharable links in OpenCode.",
+  "download.faq.a6.p1": "Your data and information is only stored when you use our free models.",
   "download.faq.a6.p2.beforeShare": "Learn more about",
-  "download.faq.a6.shareLink": "share pages",
+  "download.faq.a6.shareLink": "model privacy",
 
   "enterprise.title": "OpenCode | Enterprise solutions for your organisation",
   "enterprise.meta.description": "Contact OpenCode for enterprise solutions",

@@ -108,8 +108,8 @@ export const dict = {
   "home.what.lsp.body": "Lädt automatisch die richtigen LSPs für das LLM",
   "home.what.multiSession.title": "Multi-Session",
   "home.what.multiSession.body": "Starte mehrere Agenten parallel im selben Projekt",
-  "home.what.shareLinks.title": "Links teilen",
-  "home.what.shareLinks.body": "Teile einen Link zu jeder Sitzung als Referenz oder zum Debuggen",
+  "home.what.shareLinks.title": "CLI-Automatisierung",
+  "home.what.shareLinks.body": "Führe wiederholbare Workflows mit Skripten, Befehlen und Headless-Sessions aus",
   "home.what.copilot.title": "GitHub Copilot",
   "home.what.copilot.body": "Melde dich mit GitHub an, um deinen Copilot-Account zu nutzen",
   "home.what.chatgptPlus.title": "ChatGPT Plus/Pro",
@@ -155,12 +155,11 @@ export const dict = {
   "home.faq.a6":
     "OpenCode ist zu 100% kostenlos. Es enthält auch eine Reihe kostenloser Modelle. Zusätzliche Kosten können entstehen, wenn du andere Anbieter verbindest.",
   "home.faq.q7": "Was ist mit Daten und Privatsphäre?",
-  "home.faq.a7.p1":
-    "Deine Daten und Informationen werden nur gespeichert, wenn du unsere kostenlosen Modelle nutzt oder teilbare Links erstellst.",
+  "home.faq.a7.p1": "Deine Daten und Informationen werden nur gespeichert, wenn du unsere kostenlosen Modelle nutzt.",
   "home.faq.a7.p2.beforeModels": "Erfahre mehr über",
   "home.faq.a7.p2.modelsLink": "unsere Modelle",
   "home.faq.a7.p2.and": "und",
-  "home.faq.a7.p2.shareLink": "Share-Pages",
+  "home.faq.a7.p2.shareLink": "Modell-Privatsphäre",
   "home.faq.q8": "Ist OpenCode Open Source?",
   "home.faq.a8.p1": "Ja, OpenCode ist vollständig Open Source. Der Quellcode ist öffentlich auf",
   "home.faq.a8.p2": "unter der",
@@ -534,10 +533,9 @@ export const dict = {
     "Zusätzliche Kosten entstehen durch dein Abo bei einem Modellanbieter. Während OpenCode mit jedem Modellanbieter funktioniert, empfehlen wir",
   "download.faq.a5.p2.afterZen": " zu nutzen.",
 
-  "download.faq.a6.p1":
-    "Deine Daten und Informationen werden nur gespeichert, wenn du teilbare Links in OpenCode erstellst.",
+  "download.faq.a6.p1": "Deine Daten und Informationen werden nur gespeichert, wenn du unsere kostenlosen Modelle nutzt.",
   "download.faq.a6.p2.beforeShare": "Erfahre mehr über",
-  "download.faq.a6.shareLink": "Share-Pages",
+  "download.faq.a6.shareLink": "Modell-Privatsphäre",
 
   "enterprise.title": "OpenCode | Enterprise-Lösungen für Ihre Organisation",
   "enterprise.meta.description": "Kontaktieren Sie OpenCode für Enterprise-Lösungen",

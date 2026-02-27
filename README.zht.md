@@ -107,7 +107,7 @@ pfcode 內建了兩種 Agent，您可以使用 `Tab` 鍵快速切換。
 - 不綁定特定的服務提供商。雖然我們推薦使用透過 [provider documentation](https://jpfchang.org/pfcode/docs/providers) 提供的模型，但 pfcode 也可搭配 Claude, OpenAI, Google 甚至本地模型使用。隨著模型不斷演進，彼此間的差距會縮小且價格會下降，因此具備「不限廠商 (provider-agnostic)」的特性至關重要。
 - 內建 LSP (語言伺服器協定) 支援。
 - 專注於終端機介面 (TUI)。pfcode 由 Neovim 愛好者與 [terminal.shop](https://terminal.shop) 的創作者打造。我們將不斷挑戰終端機介面的極限。
-- 客戶端/伺服器架構 (Client/Server Architecture)。這讓 pfcode 能夠在您的電腦上運行的同時，由行動裝置進行遠端操控。這意味著 TUI 前端只是眾多可能的客戶端之一。
+- 以終端機為核心的架構，提供強大的 TUI、CLI 自動化能力與 IDE 擴充套件支援。
 
 ---
 
