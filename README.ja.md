@@ -36,7 +36,6 @@
   <a href="README.bn.md">বাংলা</a>
 </p>
 
-[![pfcode Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://jpfchang.org/pfcode)
 
 ---
 
