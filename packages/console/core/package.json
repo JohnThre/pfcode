@@ -29,7 +29,8 @@
     "shell": "sst shell",
     "shell-dev": "sst shell --stage dev",
     "shell-prod": "sst shell --stage production",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsgo --noEmit",
+    "test": "bun test --timeout 30000"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
