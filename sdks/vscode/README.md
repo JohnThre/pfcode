@@ -32,3 +32,5 @@ To test your changes:
 1. In the debug VS Code window, press `Cmd+Shift+P`
 2. Search for `Developer: Reload Window`
 3. Reload to see your changes without restarting the debug session
+
+To run the extension test suite (Mocha + VS Code test runner), from the `sdks/vscode` directory run `bun run test`. This is separate from `bun turbo test` (which runs workspace package tests only).
