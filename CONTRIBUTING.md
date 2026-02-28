@@ -69,6 +69,18 @@ Then run it with:
 
 Replace `<platform>` with your platform (e.g., `darwin-arm64`, `linux-x64`).
 
+### Running tests
+
+Do not run tests from the repo root. Run them from each package directory:
+
+```bash
+cd packages/pfcode && bun test
+cd packages/console/app && bun test
+cd packages/console/core && bun test
+```
+
+CI runs `bun turbo test`, which executes the test script for every workspace package that has one (pfcode, console-app, console-core). The VS Code extension in `sdks/vscode` has its own test script; run `bun run test` from that directory to test the extension (requires VS Code/Electron).
+
 - Core pieces:
   - `packages/pfcode`: OpenCode core business logic & server.
   - `packages/pfcode/src/cli/cmd/tui/`: The TUI code, written in SolidJS with [opentui](https://github.com/sst/opentui)
