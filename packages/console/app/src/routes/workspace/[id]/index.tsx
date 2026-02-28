@@ -25,8 +25,10 @@ export default function () {
 
   async function onClickCheckout() {
     const baseUrl = window.location.href
-    const checkout = await checkoutAction(params.id!, billingInfo()!.reloadAmount, baseUrl, baseUrl)
-    if (checkout && checkout.data) {
+    const checkout = await checkoutAction(params.id!, billingInfo()!.reloadAmount, baseUrl, baseUrl) as
+      | { error?: string; data?: string }
+      | undefined
+    if (checkout?.data) {
       setStore("checkoutRedirecting", true)
       window.location.href = checkout.data
     }

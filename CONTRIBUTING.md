@@ -39,6 +39,11 @@ https://github.com/JohnThre/models.dev
   bun dev
   ```
 
+  If `bun install` hangs at "Resolving dependencies", try: `CI=1 bun install --no-cache`.
+
+- Run tests from package directories (not repo root), e.g. `cd packages/pfcode && bun test`.
+- Typecheck the workspace: `bun run typecheck` (from repo root).
+
 ### Running against a different directory
 
 By default, `bun dev` runs OpenCode in the `packages/pfcode` directory. To run it against a different directory or repository:

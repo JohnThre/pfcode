@@ -23,11 +23,15 @@ export function UsageSection() {
   const params = useParams()
   const i18n = useI18n()
   const usage = createAsync(() => queryUsageInfo(params.id!, 0))
-  const [store, setStore] = createStore({ page: 0, usage: [] as Awaited<ReturnType<typeof getUsageInfo>> })
+  const [store, setStore] = createStore({
+    page: 0,
+    usage: { usages: [], total: 0 } as Awaited<ReturnType<typeof getUsageInfo>>,
+  })
   const [openBreakdownId, setOpenBreakdownId] = createSignal<string | null>(null)
 
   createEffect(() => {
-    setStore({ usage: usage() })
+    const u = usage()
+    setStore({ usage: u ?? { usages: [], total: 0 } })
   }, [usage])
 
   createEffect(() => {
@@ -44,15 +48,15 @@ export function UsageSection() {
     return () => document.removeEventListener("click", handleClickOutside)
   })
 
-  const hasResults = createMemo(() => store.usage && store.usage.length > 0)
+  const hasResults = createMemo(() => store.usage.usages.length > 0)
   const canGoPrev = createMemo(() => store.page > 0)
-  const canGoNext = createMemo(() => store.usage && store.usage.length === PAGE_SIZE)
+  const canGoNext = createMemo(() => store.usage.usages.length === PAGE_SIZE)
 
-  const calculateTotalInputTokens = (u: Awaited<ReturnType<typeof getUsageInfo>>[0]) => {
+  const calculateTotalInputTokens = (u: Awaited<ReturnType<typeof getUsageInfo>>["usages"][number]) => {
     return u.inputTokens + (u.cacheReadTokens ?? 0) + (u.cacheWrite5mTokens ?? 0) + (u.cacheWrite1hTokens ?? 0)
   }
 
-  const calculateTotalOutputTokens = (u: Awaited<ReturnType<typeof getUsageInfo>>[0]) => {
+  const calculateTotalOutputTokens = (u: Awaited<ReturnType<typeof getUsageInfo>>["usages"][number]) => {
     return u.outputTokens + (u.reasoningTokens ?? 0)
   }
 
@@ -98,7 +102,7 @@ export function UsageSection() {
               </tr>
             </thead>
             <tbody>
-              <For each={store.usage}>
+              <For each={store.usage.usages}>
                 {(usage, index) => {
                   const date = createMemo(() => new Date(usage.timeCreated))
                   const totalInputTokens = createMemo(() => calculateTotalInputTokens(usage))

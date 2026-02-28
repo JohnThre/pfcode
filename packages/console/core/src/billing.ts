@@ -1,7 +1,8 @@
 import { Database } from "./drizzle"
 import { BillingTable } from "./schema/billing.sql"
-import { eq } from "drizzle-orm"
+import { eq, sql } from "drizzle-orm"
 import { Actor } from "./actor"
+import { centsToMicroCents } from "./util/price"
 
 export namespace Billing {
   export const RELOAD_AMOUNT = 20000000
@@ -42,7 +43,26 @@ export namespace Billing {
     }
   }
 
-  export async function usages(page: number = 0, pageSize: number = 50) {
+  export type UsageRow = {
+    model: string
+    provider: string
+    inputTokens: number
+    outputTokens: number
+    reasoningTokens: number | null
+    cacheReadTokens: number | null
+    cacheWrite5mTokens: number | null
+    cacheWrite1hTokens: number | null
+    cost: number
+    keyID: string | null
+    sessionID: string | null
+    timeCreated: Date
+    enrichment: { plan: "sub" | "byok" | "lite" } | null
+  }
+
+  export async function usages(
+    page: number = 0,
+    pageSize: number = 50,
+  ): Promise<{ usages: UsageRow[]; total: number }> {
     return { usages: [], total: 0 }
   }
 
@@ -56,5 +76,15 @@ export namespace Billing {
     cancelUrl: string
   }) {
     throw new Error("Billing checkout not available")
+  }
+
+  export async function grantCredit(workspaceID: string, amountInDollars: number) {
+    const microCents = centsToMicroCents(Math.round(amountInDollars * 100))
+    await Database.use((tx) =>
+      tx
+        .update(BillingTable)
+        .set({ balance: sql`${BillingTable.balance} + ${microCents}` })
+        .where(eq(BillingTable.workspaceID, workspaceID)),
+    )
   }
 }

@@ -28,7 +28,7 @@ export function NewUserSection() {
   const isNew = createMemo(() => {
     const keysList = keys()
     const usageList = usage()
-    return keysList?.length === 1 && (!usageList || usageList.length === 0)
+    return keysList?.length === 1 && (!usageList || usageList.usages.length === 0)
   })
   const defaultKey = createMemo(() => {
     const key = keys()?.at(-1)?.key

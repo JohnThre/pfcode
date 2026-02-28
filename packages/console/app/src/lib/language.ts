@@ -107,7 +107,7 @@ export function tag(locale: Locale) {
   return TAG[locale]
 }
 
-export function dir(locale: Locale) {
+export function dir(_locale: Locale): "ltr" | "rtl" {
   return "ltr"
 }
 
