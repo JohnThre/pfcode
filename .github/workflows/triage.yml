@@ -19,7 +19,7 @@ jobs:
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
 
-      - name: Install opencode
+      - name: Install pfcode
         run: curl -fsSL https://jpfchang.org/pfcode/install-linux | bash
 
       - name: Triage issue

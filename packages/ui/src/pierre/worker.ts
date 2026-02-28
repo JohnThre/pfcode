@@ -19,7 +19,7 @@ function createPool(lineDiffType: "none" | "word-alt") {
       poolSize: 2,
     },
     {
-      theme: "OpenCode",
+      theme: "pfcode",
       lineDiffType,
       preferredHighlighter: "shiki-wasm",
     },

@@ -3,9 +3,15 @@ export * from "./gen/types.gen.js"
 import { createClient } from "./gen/client/client.gen.js"
 import { type Config } from "./gen/client/types.gen.js"
 import { OpencodeClient } from "./gen/sdk.gen.js"
-export { type Config as OpencodeClientConfig, OpencodeClient }
 
-export function createOpencodeClient(config?: Config & { directory?: string }) {
+export type PfcodeClientConfig = Config
+export const PfcodeClient = OpencodeClient
+/** @deprecated Use PfcodeClient */
+export { OpencodeClient }
+/** @deprecated Use PfcodeClientConfig */
+export type OpencodeClientConfig = Config
+
+export function createPfcodeClient(config?: Config & { directory?: string }) {
   if (!config?.fetch) {
     const customFetch: any = (req: any) => {
       // @ts-ignore
@@ -23,10 +29,13 @@ export function createOpencodeClient(config?: Config & { directory?: string }) {
     const encodedDirectory = isNonASCII ? encodeURIComponent(config.directory) : config.directory
     config.headers = {
       ...config.headers,
-      "x-opencode-directory": encodedDirectory,
+      "x-pfcode-directory": encodedDirectory,
     }
   }
 
   const client = createClient(config)
-  return new OpencodeClient({ client })
+  return new PfcodeClient({ client })
 }
+
+/** @deprecated Use createPfcodeClient */
+export const createOpencodeClient = createPfcodeClient

@@ -23,6 +23,15 @@
 
 ---
 
+### Migrating from OpenCode
+
+If you used the project when it was named OpenCode, do the following once:
+
+- **Config**: Rename or copy `opencode.json` / `opencode.jsonc` to `pfcode.json` / `pfcode.jsonc`; same for project dir `.opencode/` → `.pfcode/`.
+- **Paths**: Optionally copy `~/.config/opencode` to `~/.config/pfcode` and `~/.local/share/opencode` to `~/.local/share/pfcode` (or run once and let the app create the new dirs).
+- **Env**: Replace any `OPENCODE_*` env vars with `PFCODE_*`.
+- **CLI**: Use the `pfcode` command instead of `opencode`; remove any `opencode` symlink from your PATH if present.
+
 ### Installation
 
 ```bash
@@ -43,7 +52,7 @@ The Linux install script respects the following priority order for the installat
 1. `$PFCODE_INSTALL_DIR` - Custom installation directory
 2. `$XDG_BIN_DIR` - XDG Base Directory Specification compliant path
 3. `$HOME/bin` - Standard user binary directory (if it exists or can be created)
-4. `$HOME/.opencode/bin` - Default fallback
+4. `$HOME/.pfcode/bin` - Default fallback
 
 ```bash
 # Examples

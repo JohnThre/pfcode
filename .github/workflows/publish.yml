@@ -45,10 +45,10 @@ jobs:
         id: committer
         uses: ./.github/actions/setup-git-committer
         with:
-          opencode-app-id: ${{ vars.PFCODE_APP_ID }}
-          opencode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
+          pfcode-app-id: ${{ vars.PFCODE_APP_ID }}
+          pfcode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
 
-      - name: Install OpenCode
+      - name: Install pfcode
         if: inputs.bump || inputs.version
         run: bun i -g pfcode-ai
 
@@ -84,13 +84,13 @@ jobs:
         id: committer
         uses: ./.github/actions/setup-git-committer
         with:
-          opencode-app-id: ${{ vars.PFCODE_APP_ID }}
-          opencode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
+          pfcode-app-id: ${{ vars.PFCODE_APP_ID }}
+          pfcode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
 
       - name: Build
         id: build
         run: |
-          ./packages/opencode/script/build.ts --all
+          ./packages/pfcode/script/build.ts --all
         env:
           PFCODE_VERSION: ${{ needs.version.outputs.version }}
           PFCODE_RELEASE: ${{ needs.version.outputs.release }}
@@ -99,8 +99,8 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: opencode-cli
-          path: packages/opencode/dist
+          name: pfcode-cli
+          path: packages/pfcode/dist
 
     outputs:
       version: ${{ needs.version.outputs.version }}
@@ -137,8 +137,8 @@ jobs:
         id: committer
         uses: ./.github/actions/setup-git-committer
         with:
-          opencode-app-id: ${{ vars.PFCODE_APP_ID }}
-          opencode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
+          pfcode-app-id: ${{ vars.PFCODE_APP_ID }}
+          pfcode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
 
       - name: Import release GPG key
         run: |
@@ -161,8 +161,8 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: opencode-cli
-          path: packages/opencode/dist
+          name: pfcode-cli
+          path: packages/pfcode/dist
 
       - run: ./script/publish.ts
         env:

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP=opencode
+APP=pfcode
 MUTED='\033[0;2m'
 RED='\033[0;31m'
 NC='\033[0m'
@@ -92,7 +92,7 @@ elif [[ -n "${XDG_BIN_DIR:-}" ]]; then
 elif [[ -d "$HOME/bin" || ! -e "$HOME/bin" ]]; then
   INSTALL_DIR="$HOME/bin"
 else
-  INSTALL_DIR="$HOME/.opencode/bin"
+  INSTALL_DIR="$HOME/.pfcode/bin"
 fi
 mkdir -p "$INSTALL_DIR"
 
@@ -193,7 +193,6 @@ else
   rm -rf "$tmp_dir"
 fi
 chmod 755 "$INSTALL_DIR/pfcode"
-ln -sf "$INSTALL_DIR/pfcode" "$INSTALL_DIR/opencode"
 
 add_to_path() {
   config_file=$1

@@ -152,6 +152,6 @@ Rpc.listen(rpc)
 function getAuthorizationHeader(): string | undefined {
   const password = Flag.PFCODE_SERVER_PASSWORD
   if (!password) return undefined
-  const username = Flag.PFCODE_SERVER_USERNAME ?? "opencode"
+  const username = Flag.PFCODE_SERVER_USERNAME ?? "pfcode"
   return `Basic ${btoa(`${username}:${password}`)}`
 }

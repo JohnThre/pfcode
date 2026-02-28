@@ -21,7 +21,7 @@ async function writeManagedSettings(settings: object, filename = "opencode.json"
   await Filesystem.write(path.join(managedConfigDir, filename), JSON.stringify(settings))
 }
 
-async function writeConfig(dir: string, config: object, name = "opencode.json") {
+async function writeConfig(dir: string, config: object, name = "pfcode.json") {
   await Filesystem.write(path.join(dir, name), JSON.stringify(config))
 }
 

@@ -31,7 +31,7 @@ jobs:
       - name: Configure git identity
         run: |
           git config --global user.email "bot@jpfchang.org/pfcode"
-          git config --global user.name "opencode"
+          git config --global user.name "pfcode"
 
       - name: Run unit tests
         run: bun turbo test

@@ -20973,12 +20973,12 @@
       }
     }
   },
-  "opencode": {
-    "id": "opencode",
+  "pfcode": {
+    "id": "pfcode",
     "env": ["PFCODE_API_KEY"],
     "npm": "@ai-sdk/openai-compatible",
     "api": "https://jpfchang.org/pfcode/zen/v1",
-    "name": "OpenCode Zen",
+    "name": "pfcode Zen",
     "doc": "https://jpfchang.org/pfcode/docs/zen",
     "models": {
       "glm-4.7": {

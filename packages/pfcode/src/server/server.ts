@@ -83,7 +83,7 @@ export namespace Server {
           if (c.req.method === "OPTIONS") return next()
           const password = Flag.PFCODE_SERVER_PASSWORD
           if (!password) return next()
-          const username = Flag.PFCODE_SERVER_USERNAME ?? "opencode"
+          const username = Flag.PFCODE_SERVER_USERNAME ?? "pfcode"
           return basicAuth({ username, password })(c, next)
         })
         .use(async (c, next) => {
@@ -187,7 +187,7 @@ export namespace Server {
         )
         .use(async (c, next) => {
           if (c.req.path === "/log") return next()
-          const raw = c.req.query("directory") || c.req.header("x-opencode-directory") || process.cwd()
+          const raw = c.req.query("directory") || c.req.header("x-pfcode-directory") || c.req.header("x-opencode-directory") || process.cwd()
           const directory = (() => {
             try {
               return decodeURIComponent(raw)

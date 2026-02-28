@@ -1,36 +1,36 @@
-id = "opencode"
-name = "OpenCode"
+id = "pfcode"
+name = "pfcode"
 description = "The open source coding agent."
 version = "1.2.11"
 schema_version = 1
 authors = ["Anomaly"]
 repository = "https://github.com/JohnThre/pfcode"
 
-[agent_servers.opencode]
-name = "OpenCode"
+[agent_servers.pfcode]
+name = "pfcode"
 icon = "./icons/opencode.svg"
 
-[agent_servers.opencode.targets.darwin-aarch64]
-archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/opencode-darwin-arm64.zip"
-cmd = "./opencode"
+[agent_servers.pfcode.targets.darwin-aarch64]
+archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/pfcode-darwin-arm64.zip"
+cmd = "./pfcode"
 args = ["acp"]
 
-[agent_servers.opencode.targets.darwin-x86_64]
-archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/opencode-darwin-x64.zip"
-cmd = "./opencode"
+[agent_servers.pfcode.targets.darwin-x86_64]
+archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/pfcode-darwin-x64.zip"
+cmd = "./pfcode"
 args = ["acp"]
 
-[agent_servers.opencode.targets.linux-aarch64]
-archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/opencode-linux-arm64.tar.gz"
-cmd = "./opencode"
+[agent_servers.pfcode.targets.linux-aarch64]
+archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/pfcode-linux-arm64.tar.gz"
+cmd = "./pfcode"
 args = ["acp"]
 
-[agent_servers.opencode.targets.linux-x86_64]
-archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/opencode-linux-x64.tar.gz"
-cmd = "./opencode"
+[agent_servers.pfcode.targets.linux-x86_64]
+archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/pfcode-linux-x64.tar.gz"
+cmd = "./pfcode"
 args = ["acp"]
 
-[agent_servers.opencode.targets.windows-x86_64]
-archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/opencode-windows-x64.zip"
-cmd = "./opencode.exe"
+[agent_servers.pfcode.targets.windows-x86_64]
+archive = "https://github.com/JohnThre/pfcode/releases/download/v1.2.11/pfcode-windows-x64.zip"
+cmd = "./pfcode.exe"
 args = ["acp"]
