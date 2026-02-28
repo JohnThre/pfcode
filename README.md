@@ -23,6 +23,8 @@
 
 ---
 
+pfcode is a derivative of [OpenCode](https://github.com/anomalyco/opencode) by anomalyco; we keep that repo as upstream.
+
 ### Migrating from OpenCode
 
 If you used the project when it was named OpenCode, do the following once:

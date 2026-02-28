@@ -1,6 +1,8 @@
-# Contributing to OpenCode
+# Contributing to pfcode
 
-We want to make it easy for you to contribute to OpenCode. Here are the most common type of changes that get merged:
+pfcode is an independent project; [OpenCode](https://github.com/anomalyco/opencode) is our upstream. We welcome contributions to pfcode here (JohnThre/pfcode). You do not need to contribute to OpenCode.
+
+We want to make it easy for you to contribute to pfcode. Here are the most common type of changes that get merged:
 
 - Bug fixes
 - Additional LSPs / Formatters
@@ -29,7 +31,7 @@ Want to take on an issue? Leave a comment and a maintainer may assign it to you 
 New providers shouldn't require many if ANY code changes, but if you want to add support for a new provider first make a PR to:
 https://github.com/JohnThre/models.dev
 
-## Developing OpenCode
+## Developing pfcode
 
 - Requirements: Bun 1.3+
 - Install dependencies and start the dev server from the repo root:
@@ -46,13 +48,13 @@ https://github.com/JohnThre/models.dev
 
 ### Running against a different directory
 
-By default, `bun dev` runs OpenCode in the `packages/pfcode` directory. To run it against a different directory or repository:
+By default, `bun dev` runs pfcode in the `packages/pfcode` directory. To run it against a different directory or repository:
 
 ```bash
 bun dev <directory>
 ```
 
-To run OpenCode in the root of the opencode repo itself:
+To run pfcode in the root of this repo:
 
 ```bash
 bun dev .
@@ -87,13 +89,13 @@ cd packages/console/core && bun test
 CI runs `bun turbo test`, which executes the test script for every workspace package that has one (pfcode, console-app, console-core). The VS Code extension in `sdks/vscode` has its own test script; run `bun run test` from that directory to test the extension (requires VS Code/Electron).
 
 - Core pieces:
-  - `packages/pfcode`: OpenCode core business logic & server.
+  - `packages/pfcode`: pfcode core business logic & server.
   - `packages/pfcode/src/cli/cmd/tui/`: The TUI code, written in SolidJS with [opentui](https://github.com/sst/opentui)
   - `packages/plugin`: Source for `@pfcode-ai/plugin`
 
-### Understanding bun dev vs opencode
+### Understanding bun dev vs pfcode
 
-During development, `bun dev` is the local equivalent of the built `opencode` command. Both run the same CLI interface:
+During development, `bun dev` is the local equivalent of the built `pfcode` command. Both run the same CLI interface:
 
 ```bash
 # Development (from project root)
@@ -102,14 +104,14 @@ bun dev serve            # Start headless API server
 bun dev <directory>      # Start TUI in specific directory
 
 # Production
-opencode --help          # Show all available commands
-opencode serve           # Start headless API server
-opencode <directory>     # Start TUI in specific directory
+pfcode --help            # Show all available commands
+pfcode serve             # Start headless API server
+pfcode <directory>       # Start TUI in specific directory
 ```
 
 ### Running the API Server
 
-To start the OpenCode headless API server:
+To start the pfcode headless API server:
 
 ```bash
 bun dev serve
@@ -127,16 +129,16 @@ Please try to follow the [style guide](./AGENTS.md)
 
 Bun debugging is currently rough around the edges. We hope this guide helps you get set up and avoid some pain points.
 
-The most reliable way to debug OpenCode is to run it manually in a terminal via `bun run --inspect=<url> dev ...` and attach
+The most reliable way to debug pfcode is to run it manually in a terminal via `bun run --inspect=<url> dev ...` and attach
 your debugger via that URL. Other methods can result in breakpoints being mapped incorrectly, at least in VSCode (YMMV).
 
 Caveats:
 
-- If you want to run the OpenCode TUI and have breakpoints triggered in the server code, you might need to run `bun dev spawn` instead of
+- If you want to run the pfcode TUI and have breakpoints triggered in the server code, you might need to run `bun dev spawn` instead of
   the usual `bun dev`. This is because `bun dev` runs the server in a worker thread and breakpoints might not work there.
 - If `spawn` does not work for you, you can debug the server separately:
   - Debug server: `bun run --inspect=ws://localhost:6499/ --cwd packages/pfcode ./src/index.ts serve --port 4096`,
-    then attach TUI with `opencode attach http://localhost:4096`
+    then attach TUI with `pfcode attach http://localhost:4096`
   - Debug TUI: `bun run --inspect=ws://localhost:6499/ --cwd packages/pfcode --conditions=browser ./src/index.ts`
 
 Other tips and tricks:
@@ -151,7 +153,7 @@ If you use VSCode, you can use our example configurations [.vscode/settings.exam
 Some debug methods that can be problematic:
 
 - Debug configurations with `"request": "launch"` can have breakpoints incorrectly mapped and thus unusable
-- The same problem arises when running OpenCode in the VSCode `JavaScript Debug Terminal`
+- The same problem arises when running pfcode in the VSCode `JavaScript Debug Terminal`
 
 With that said, you may want to try these methods, as they might work for you.
 
@@ -203,7 +205,7 @@ PR titles should follow conventional commit standards:
 You can optionally include a scope to indicate which package is affected:
 
 - `feat(app):` feature in the app package
-- `chore(opencode):` maintenance in the opencode package
+- `chore(pfcode):` maintenance in the pfcode package
 
 Examples:
 
@@ -228,7 +230,7 @@ These are not strictly enforced, they are just general guidelines:
 
 ## Feature Requests
 
-For net-new functionality, start with a design conversation. Open an issue describing the problem, your proposed approach (optional), and why it belongs in OpenCode. The core team will help decide whether it should move forward; please wait for that approval instead of opening a feature PR directly.
+For net-new functionality, start with a design conversation. Open an issue at [JohnThre/pfcode](https://github.com/JohnThre/pfcode/issues) describing the problem, your proposed approach (optional), and why it belongs in pfcode. The core team will help decide whether it should move forward; please wait for that approval instead of opening a feature PR directly.
 
 ## Trust & Vouch System
 
