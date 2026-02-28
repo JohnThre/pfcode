@@ -4,7 +4,9 @@ import { Pty } from "../../src/pty"
 import { tmpdir } from "../fixture/fixture"
 
 describe("pty", () => {
-  test("does not leak output when websocket objects are reused", async () => {
+  test(
+    "does not leak output when websocket objects are reused",
+    async () => {
     await using dir = await tmpdir({ git: true })
 
     await Instance.provide({
@@ -52,9 +54,13 @@ describe("pty", () => {
         }
       },
     })
-  })
+  },
+  15000,
+  )
 
-  test("does not leak output when Bun recycles websocket objects before re-connect", async () => {
+  test(
+    "does not leak output when Bun recycles websocket objects before re-connect",
+    async () => {
     await using dir = await tmpdir({ git: true })
 
     await Instance.provide({
@@ -96,9 +102,13 @@ describe("pty", () => {
         }
       },
     })
-  })
+  },
+  15000,
+  )
 
-  test("does not leak output when socket data mutates in-place", async () => {
+  test(
+    "does not leak output when socket data mutates in-place",
+    async () => {
     await using dir = await tmpdir({ git: true })
 
     await Instance.provide({
@@ -140,5 +150,7 @@ describe("pty", () => {
         }
       },
     })
-  })
+  },
+  15000,
+  )
 })

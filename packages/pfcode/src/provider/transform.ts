@@ -411,7 +411,12 @@ export namespace ProviderTransform {
           }
         }
         const copilotEfforts = iife(() => {
-          return WIDELY_SUPPORTED_EFFORTS
+          const arr = [...WIDELY_SUPPORTED_EFFORTS]
+          // gpt-5.2 and gpt-5.1-codex-max support xhigh
+          if (model.id.includes("gpt-5.2") || model.id === "gpt-5.1-codex-max") {
+            arr.push("xhigh")
+          }
+          return arr
         })
         return Object.fromEntries(
           copilotEfforts.map((effort) => [
@@ -700,6 +705,7 @@ export namespace ProviderTransform {
       if (
         input.model.api.id.includes("gpt-5.") &&
         !input.model.api.id.includes("-chat") &&
+        !input.model.api.id.includes("codex") &&
         input.model.providerID !== "azure"
       ) {
         result["textVerbosity"] = "low"

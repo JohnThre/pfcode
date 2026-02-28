@@ -1,15 +1,17 @@
 import { RequestError, type McpServer } from "@agentclientprotocol/sdk"
 import type { ACPSessionState } from "./types"
 import { Log } from "@/util/log"
-import type { PfcodeClient } from "@pfcode-ai/sdk/v2"
+import { PfcodeClient } from "@pfcode-ai/sdk/v2"
+
+type PfcodeClientInstance = InstanceType<typeof PfcodeClient>
 
 const log = Log.create({ service: "acp-session-manager" })
 
 export class ACPSessionManager {
   private sessions = new Map<string, ACPSessionState>()
-  private sdk: PfcodeClient
+  private sdk: PfcodeClientInstance
 
-  constructor(sdk: PfcodeClient) {
+  constructor(sdk: PfcodeClientInstance) {
     this.sdk = sdk
   }
 
@@ -25,7 +27,7 @@ export class ACPSessionManager {
         },
         { throwOnError: true },
       )
-      .then((x) => x.data!)
+      .then((x: Awaited<ReturnType<typeof this.sdk.session.create>>) => x.data!)
 
     const sessionId = session.id
     const resolvedModel = model
@@ -57,7 +59,7 @@ export class ACPSessionManager {
         },
         { throwOnError: true },
       )
-      .then((x) => x.data!)
+      .then((x: Awaited<ReturnType<typeof this.sdk.session.get>>) => x.data!)
 
     const resolvedModel = model
 

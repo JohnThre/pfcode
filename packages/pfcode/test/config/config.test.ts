@@ -16,7 +16,7 @@ afterEach(async () => {
   await fs.rm(managedConfigDir, { force: true, recursive: true }).catch(() => {})
 })
 
-async function writeManagedSettings(settings: object, filename = "opencode.json") {
+async function writeManagedSettings(settings: object, filename = "pfcode.json") {
   await fs.mkdir(managedConfigDir, { recursive: true })
   await Filesystem.write(path.join(managedConfigDir, filename), JSON.stringify(settings))
 }
@@ -60,7 +60,7 @@ test("loads JSONC config file", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.jsonc"),
+        path.join(dir, "pfcode.jsonc"),
         `{
         // This is a comment
         "$schema": "https://jpfchang.org/pfcode/config.json",
@@ -90,7 +90,7 @@ test("merges multiple config files with correct precedence", async () => {
           model: "base",
           username: "base",
         },
-        "opencode.jsonc",
+        "pfcode.jsonc",
       )
       await writeConfig(dir, {
         $schema: "https://jpfchang.org/pfcode/config.json",
@@ -146,7 +146,7 @@ test("preserves env variables when adding $schema to config", async () => {
       init: async (dir) => {
         // Config without $schema - should trigger auto-add
         await Filesystem.write(
-          path.join(dir, "opencode.json"),
+          path.join(dir, "pfcode.json"),
           JSON.stringify({
             theme: "{env:PRESERVE_VAR}",
           }),
@@ -160,7 +160,7 @@ test("preserves env variables when adding $schema to config", async () => {
         expect(config.theme).toBe("secret_value")
 
         // Read the file to verify the env variable was preserved
-        const content = await Filesystem.readText(path.join(tmp.path, "opencode.json"))
+        const content = await Filesystem.readText(path.join(tmp.path, "pfcode.json"))
         expect(content).toContain("{env:PRESERVE_VAR}")
         expect(content).not.toContain("secret_value")
         expect(content).toContain("$schema")
@@ -234,7 +234,7 @@ test("validates config schema and throws on invalid fields", async () => {
 test("throws error for invalid JSON", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      await Filesystem.write(path.join(dir, "opencode.json"), "{ invalid json }")
+      await Filesystem.write(path.join(dir, "pfcode.json"), "{ invalid json }")
     },
   })
   await Instance.provide({
@@ -338,7 +338,7 @@ test("migrates autoshare to share field", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           autoshare: true,
@@ -360,7 +360,7 @@ test("migrates mode field to agent field", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           mode: {
@@ -388,12 +388,12 @@ test("migrates mode field to agent field", async () => {
   })
 })
 
-test("loads config from .opencode directory", async () => {
+test("loads config from .pfcode directory", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
-      const agentDir = path.join(opencodeDir, "agent")
+      const pfcodeDir = path.join(dir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
+      const agentDir = path.join(pfcodeDir, "agent")
       await fs.mkdir(agentDir, { recursive: true })
 
       await Filesystem.write(
@@ -420,13 +420,13 @@ Test agent prompt`,
   })
 })
 
-test("loads agents from .opencode/agents (plural)", async () => {
+test("loads agents from .pfcode/agents (plural)", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pfcodeDir = path.join(dir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
 
-      const agentsDir = path.join(opencodeDir, "agents")
+      const agentsDir = path.join(pfcodeDir, "agents")
       await fs.mkdir(path.join(agentsDir, "nested"), { recursive: true })
 
       await Filesystem.write(
@@ -471,13 +471,13 @@ Nested agent prompt`,
   })
 })
 
-test("loads commands from .opencode/command (singular)", async () => {
+test("loads commands from .pfcode/command (singular)", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pfcodeDir = path.join(dir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
 
-      const commandDir = path.join(opencodeDir, "command")
+      const commandDir = path.join(pfcodeDir, "command")
       await fs.mkdir(path.join(commandDir, "nested"), { recursive: true })
 
       await Filesystem.write(
@@ -516,13 +516,13 @@ Nested command template`,
   })
 })
 
-test("loads commands from .opencode/commands (plural)", async () => {
+test("loads commands from .pfcode/commands (plural)", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pfcodeDir = path.join(dir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
 
-      const commandsDir = path.join(opencodeDir, "commands")
+      const commandsDir = path.join(pfcodeDir, "commands")
       await fs.mkdir(path.join(commandsDir, "nested"), { recursive: true })
 
       await Filesystem.write(
@@ -676,7 +676,7 @@ test("resolves scoped npm plugins in config", async () => {
       await Filesystem.write(path.join(pluginDir, "index.js"), "export default {}\n")
 
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({ $schema: "https://jpfchang.org/pfcode/config.json", plugin: ["@scope/plugin"] }, null, 2),
       )
     },
@@ -688,7 +688,7 @@ test("resolves scoped npm plugins in config", async () => {
       const config = await Config.get()
       const pluginEntries = config.plugin ?? []
 
-      const baseUrl = pathToFileURL(path.join(tmp.path, "opencode.json")).href
+      const baseUrl = pathToFileURL(path.join(tmp.path, "pfcode.json")).href
       const expected = pathToFileURL(path.join(tmp.path, "node_modules", "@scope", "plugin", "index.js")).href
 
       expect(pluginEntries.includes(expected)).toBe(true)
@@ -703,23 +703,23 @@ test("resolves scoped npm plugins in config", async () => {
 test("merges plugin arrays from global and local configs", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      // Create a nested project structure with local .opencode config
+      // Create a nested project structure with local .pfcode config
       const projectDir = path.join(dir, "project")
-      const opencodeDir = path.join(projectDir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pfcodeDir = path.join(projectDir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
 
       // Global config with plugins
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           plugin: ["global-plugin-1", "global-plugin-2"],
         }),
       )
 
-      // Local .opencode config with different plugins
+      // Local .pfcode config with different plugins
       await Filesystem.write(
-        path.join(opencodeDir, "opencode.json"),
+        path.join(pfcodeDir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           plugin: ["local-plugin-1"],
@@ -749,9 +749,9 @@ test("merges plugin arrays from global and local configs", async () => {
 test("does not error when only custom agent is a subagent", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
-      const agentDir = path.join(opencodeDir, "agent")
+      const pfcodeDir = path.join(dir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
+      const agentDir = path.join(pfcodeDir, "agent")
       await fs.mkdir(agentDir, { recursive: true })
 
       await Filesystem.write(
@@ -782,11 +782,11 @@ test("merges instructions arrays from global and local configs", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       const projectDir = path.join(dir, "project")
-      const opencodeDir = path.join(projectDir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pfcodeDir = path.join(projectDir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
 
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           instructions: ["global-instructions.md", "shared-rules.md"],
@@ -794,7 +794,7 @@ test("merges instructions arrays from global and local configs", async () => {
       )
 
       await Filesystem.write(
-        path.join(opencodeDir, "opencode.json"),
+        path.join(pfcodeDir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           instructions: ["local-instructions.md"],
@@ -821,11 +821,11 @@ test("deduplicates duplicate instructions from global and local configs", async 
   await using tmp = await tmpdir({
     init: async (dir) => {
       const projectDir = path.join(dir, "project")
-      const opencodeDir = path.join(projectDir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pfcodeDir = path.join(projectDir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
 
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           instructions: ["duplicate.md", "global-only.md"],
@@ -833,7 +833,7 @@ test("deduplicates duplicate instructions from global and local configs", async 
       )
 
       await Filesystem.write(
-        path.join(opencodeDir, "opencode.json"),
+        path.join(pfcodeDir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           instructions: ["duplicate.md", "local-only.md"],
@@ -862,23 +862,23 @@ test("deduplicates duplicate instructions from global and local configs", async 
 test("deduplicates duplicate plugins from global and local configs", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      // Create a nested project structure with local .opencode config
+      // Create a nested project structure with local .pfcode config
       const projectDir = path.join(dir, "project")
-      const opencodeDir = path.join(projectDir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pfcodeDir = path.join(projectDir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
 
       // Global config with plugins
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           plugin: ["duplicate-plugin", "global-plugin-1"],
         }),
       )
 
-      // Local .opencode config with some overlapping plugins
+      // Local .pfcode config with some overlapping plugins
       await Filesystem.write(
-        path.join(opencodeDir, "opencode.json"),
+        path.join(pfcodeDir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           plugin: ["duplicate-plugin", "local-plugin-1"],
@@ -917,7 +917,7 @@ test("migrates legacy tools config to permissions - allow", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -948,7 +948,7 @@ test("migrates legacy tools config to permissions - deny", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -979,7 +979,7 @@ test("migrates legacy write tool to edit permission", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -1088,7 +1088,7 @@ test("migrates legacy edit tool to edit permission", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -1117,7 +1117,7 @@ test("migrates legacy patch tool to edit permission", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -1146,7 +1146,7 @@ test("migrates legacy multiedit tool to edit permission", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -1175,7 +1175,7 @@ test("migrates mixed legacy tools config", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -1210,7 +1210,7 @@ test("merges legacy tools with existing permission config", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           agent: {
@@ -1243,7 +1243,7 @@ test("permission config preserves key order", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           permission: {
@@ -1291,7 +1291,7 @@ test("project config can override MCP server enabled status", async () => {
     init: async (dir) => {
       // Simulates a base config (like from remote .well-known) with disabled MCP
       await Filesystem.write(
-        path.join(dir, "opencode.jsonc"),
+        path.join(dir, "pfcode.jsonc"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           mcp: {
@@ -1310,7 +1310,7 @@ test("project config can override MCP server enabled status", async () => {
       )
       // Project config enables just jira
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           mcp: {
@@ -1349,7 +1349,7 @@ test("MCP config deep merges preserving base config properties", async () => {
     init: async (dir) => {
       // Base config with full MCP definition
       await Filesystem.write(
-        path.join(dir, "opencode.jsonc"),
+        path.join(dir, "pfcode.jsonc"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           mcp: {
@@ -1366,7 +1366,7 @@ test("MCP config deep merges preserving base config properties", async () => {
       )
       // Override just enables it, should preserve other properties
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           mcp: {
@@ -1396,12 +1396,12 @@ test("MCP config deep merges preserving base config properties", async () => {
   })
 })
 
-test("local .opencode config can override MCP from project config", async () => {
+test("local .pfcode config can override MCP from project config", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
       // Project config with disabled MCP
       await Filesystem.write(
-        path.join(dir, "opencode.json"),
+        path.join(dir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           mcp: {
@@ -1413,11 +1413,11 @@ test("local .opencode config can override MCP from project config", async () => 
           },
         }),
       )
-      // Local .opencode directory config enables it
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      // Local .pfcode directory config enables it
+      const pfcodeDir = path.join(dir, ".pfcode")
+      await fs.mkdir(pfcodeDir, { recursive: true })
       await Filesystem.write(
-        path.join(opencodeDir, "opencode.json"),
+        path.join(pfcodeDir, "pfcode.json"),
         JSON.stringify({
           $schema: "https://jpfchang.org/pfcode/config.json",
           mcp: {
@@ -1445,7 +1445,7 @@ test("project config overrides remote well-known config", async () => {
   let fetchedUrl: string | undefined
   const mockFetch = mock((url: string | URL | Request) => {
     const urlStr = url.toString()
-    if (urlStr.includes(".well-known/opencode")) {
+    if (urlStr.includes(".well-known/pfcode")) {
       fetchedUrl = urlStr
       return Promise.resolve(
         new Response(
@@ -1485,7 +1485,7 @@ test("project config overrides remote well-known config", async () => {
       init: async (dir) => {
         // Project config enables jira (overriding remote default)
         await Filesystem.write(
-          path.join(dir, "opencode.json"),
+          path.join(dir, "pfcode.json"),
           JSON.stringify({
             $schema: "https://jpfchang.org/pfcode/config.json",
             mcp: {
@@ -1504,7 +1504,7 @@ test("project config overrides remote well-known config", async () => {
       fn: async () => {
         const config = await Config.get()
         // Verify fetch was called for wellknown config
-        expect(fetchedUrl).toBe("https://example.com/.well-known/opencode")
+        expect(fetchedUrl).toBe("https://example.com/.well-known/pfcode")
         // Project config (enabled: true) should override remote (enabled: false)
         expect(config.mcp?.jira?.enabled).toBe(true)
       },
@@ -1553,12 +1553,12 @@ describe("deduplicatePlugins", () => {
   })
 
   test("prefers local file over npm package with same name", () => {
-    const plugins = ["oh-my-opencode@2.4.3", "file:///project/.opencode/plugin/oh-my-opencode.js"]
+    const plugins = ["oh-my-opencode@2.4.3", "file:///project/.pfcode/plugin/oh-my-opencode.js"]
 
     const result = Config.deduplicatePlugins(plugins)
 
     expect(result.length).toBe(1)
-    expect(result[0]).toBe("file:///project/.opencode/plugin/oh-my-opencode.js")
+    expect(result[0]).toBe("file:///project/.pfcode/plugin/oh-my-opencode.js")
   })
 
   test("preserves order of remaining plugins", () => {
@@ -1569,16 +1569,16 @@ describe("deduplicatePlugins", () => {
     expect(result).toEqual(["a-plugin@1.0.0", "b-plugin@1.0.0", "c-plugin@1.0.0"])
   })
 
-  test("local plugin directory overrides global opencode.json plugin", async () => {
+  test("local plugin directory overrides global pfcode.json plugin", async () => {
     await using tmp = await tmpdir({
       init: async (dir) => {
         const projectDir = path.join(dir, "project")
-        const opencodeDir = path.join(projectDir, ".opencode")
-        const pluginDir = path.join(opencodeDir, "plugin")
+        const pfcodeDir = path.join(projectDir, ".pfcode")
+        const pluginDir = path.join(pfcodeDir, "plugin")
         await fs.mkdir(pluginDir, { recursive: true })
 
         await Filesystem.write(
-          path.join(dir, "opencode.json"),
+          path.join(dir, "pfcode.json"),
           JSON.stringify({
             $schema: "https://jpfchang.org/pfcode/config.json",
             plugin: ["my-plugin@1.0.0"],
@@ -1613,7 +1613,7 @@ describe("PFCODE_DISABLE_PROJECT_CONFIG", () => {
         init: async (dir) => {
           // Create a project config that would normally be loaded
           await Filesystem.write(
-            path.join(dir, "opencode.json"),
+            path.join(dir, "pfcode.json"),
             JSON.stringify({
               $schema: "https://jpfchang.org/pfcode/config.json",
               model: "project/model",
@@ -1640,24 +1640,24 @@ describe("PFCODE_DISABLE_PROJECT_CONFIG", () => {
     }
   })
 
-  test("skips project .opencode/ directories when flag is set", async () => {
+  test("skips project .pfcode/ directories when flag is set", async () => {
     const originalEnv = process.env["PFCODE_DISABLE_PROJECT_CONFIG"]
     process.env["PFCODE_DISABLE_PROJECT_CONFIG"] = "true"
 
     try {
       await using tmp = await tmpdir({
         init: async (dir) => {
-          // Create a .opencode directory with a command
-          const opencodeDir = path.join(dir, ".opencode", "command")
-          await fs.mkdir(opencodeDir, { recursive: true })
-          await Filesystem.write(path.join(opencodeDir, "test-cmd.md"), "# Test Command\nThis is a test command.")
+          // Create a .pfcode directory with a command
+          const pfcodeDir = path.join(dir, ".pfcode", "command")
+          await fs.mkdir(pfcodeDir, { recursive: true })
+          await Filesystem.write(path.join(pfcodeDir, "test-cmd.md"), "# Test Command\nThis is a test command.")
         },
       })
       await Instance.provide({
         directory: tmp.path,
         fn: async () => {
           const directories = await Config.directories()
-          // Project .opencode should NOT be in directories list
+          // Project .pfcode should NOT be in directories list
           const hasProjectOpencode = directories.some((d) => d.startsWith(tmp.path))
           expect(hasProjectOpencode).toBe(false)
         },
@@ -1708,7 +1708,7 @@ describe("PFCODE_DISABLE_PROJECT_CONFIG", () => {
         init: async (dir) => {
           // Create a config with relative instruction path
           await Filesystem.write(
-            path.join(dir, "opencode.json"),
+            path.join(dir, "pfcode.json"),
             JSON.stringify({
               $schema: "https://jpfchang.org/pfcode/config.json",
               instructions: ["./CUSTOM.md"],
@@ -1754,7 +1754,7 @@ describe("PFCODE_DISABLE_PROJECT_CONFIG", () => {
         init: async (dir) => {
           // Create config in the custom config dir
           await Filesystem.write(
-            path.join(dir, "opencode.json"),
+            path.join(dir, "pfcode.json"),
             JSON.stringify({
               $schema: "https://jpfchang.org/pfcode/config.json",
               model: "configdir/model",
@@ -1767,7 +1767,7 @@ describe("PFCODE_DISABLE_PROJECT_CONFIG", () => {
         init: async (dir) => {
           // Create config in project (should be ignored)
           await Filesystem.write(
-            path.join(dir, "opencode.json"),
+            path.join(dir, "pfcode.json"),
             JSON.stringify({
               $schema: "https://jpfchang.org/pfcode/config.json",
               model: "project/model",

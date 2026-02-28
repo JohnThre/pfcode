@@ -204,6 +204,11 @@ export namespace Config {
       }
     }
 
+    // Migrate deprecated autoshare to share field
+    if (result.autoshare === true && result.share === undefined) {
+      result.share = "auto"
+    }
+
     // Migrate deprecated mode field to agent field
     for (const [name, mode] of Object.entries(result.mode ?? {})) {
       result.agent = mergeDeep(result.agent ?? {}, {
@@ -1185,6 +1190,11 @@ export namespace Config {
             .describe("Timeout in milliseconds for model context protocol (MCP) requests"),
         })
         .optional(),
+      share: z
+        .enum(["auto", "disabled"])
+        .optional()
+        .describe("Session share behavior: 'auto' to enable autoshare, 'disabled' to disable"),
+      autoshare: z.boolean().optional().describe("@deprecated Use share: 'auto' instead."),
     })
     .strict()
     .meta({

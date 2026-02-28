@@ -17,8 +17,10 @@ export namespace Plugin {
 
   const BUILTIN = ["opencode-anthropic-auth@0.0.13"]
 
-  // Built-in plugins that are directly imported (not installed from npm)
-  const INTERNAL_PLUGINS: PluginInstance[] = [CopilotAuthPlugin, GitlabAuthPlugin]
+  // Built-in plugins: cast so workspace SDK client is accepted (plugin packages may depend on a different SDK copy)
+  const INTERNAL_PLUGINS = [CopilotAuthPlugin, GitlabAuthPlugin] as Array<
+    (input: PluginInput) => Promise<Hooks>
+  >
 
   const state = Instance.state(async () => {
     const client = createPfcodeClient({
@@ -39,9 +41,10 @@ export namespace Plugin {
     }
 
     for (const plugin of INTERNAL_PLUGINS) {
-      log.info("loading internal plugin", { name: plugin.name })
+      const name = (plugin as PluginInstance & { name?: string }).name ?? "internal"
+      log.info("loading internal plugin", { name })
       const init = await plugin(input).catch((err) => {
-        log.error("failed to load internal plugin", { name: plugin.name, error: err })
+        log.error("failed to load internal plugin", { name, error: err })
       })
       if (init) hooks.push(init)
     }

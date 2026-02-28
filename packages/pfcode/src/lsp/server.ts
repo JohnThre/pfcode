@@ -673,17 +673,7 @@ export namespace LSPServer {
         const tempPath = path.join(Global.Path.bin, assetName)
         if (downloadResponse.body) await Filesystem.writeStream(tempPath, downloadResponse.body)
 
-        if (ext === "zip") {
-          const ok = await Archive.extractZip(tempPath, Global.Path.bin)
-            .then(() => true)
-            .catch((error) => {
-              log.error("Failed to extract zls archive", { error })
-              return false
-            })
-          if (!ok) return
-        } else {
-          await $`tar -xf ${tempPath}`.cwd(Global.Path.bin).quiet().nothrow()
-        }
+        await $`tar -xf ${tempPath}`.cwd(Global.Path.bin).quiet().nothrow()
 
         await fs.rm(tempPath, { force: true })
 
@@ -1417,24 +1407,14 @@ export namespace LSPServer {
 
         await fs.mkdir(installDir, { recursive: true })
 
-        if (ext === "zip") {
-          const ok = await Archive.extractZip(tempPath, installDir)
-            .then(() => true)
-            .catch((error) => {
-              log.error("Failed to extract lua-language-server archive", { error })
-              return false
-            })
-          if (!ok) return
-        } else {
-          const ok = await $`tar -xzf ${tempPath} -C ${installDir}`
+        const ok = await $`tar -xzf ${tempPath} -C ${installDir}`
             .quiet()
             .then(() => true)
             .catch((error) => {
               log.error("Failed to extract lua-language-server archive", { error })
               return false
             })
-          if (!ok) return
-        }
+        if (!ok) return
 
         await fs.rm(tempPath, { force: true })
 
@@ -1446,12 +1426,12 @@ export namespace LSPServer {
           return
         }
 
-        const ok = await $`chmod +x ${bin}`.quiet().catch((error) => {
+        const chmodOk = await $`chmod +x ${bin}`.quiet().catch((error) => {
           log.error("Failed to set executable permission for lua-language-server binary", {
             error,
           })
         })
-        if (!ok) return
+        if (!chmodOk) return
 
         log.info(`installed lua-language-server`, { bin })
       }
@@ -1734,18 +1714,7 @@ export namespace LSPServer {
         const tempPath = path.join(Global.Path.bin, assetName)
         if (downloadResponse.body) await Filesystem.writeStream(tempPath, downloadResponse.body)
 
-        if (ext === "zip") {
-          const ok = await Archive.extractZip(tempPath, Global.Path.bin)
-            .then(() => true)
-            .catch((error) => {
-              log.error("Failed to extract texlab archive", { error })
-              return false
-            })
-          if (!ok) return
-        }
-        if (ext === "tar.gz") {
-          await $`tar -xzf ${tempPath}`.cwd(Global.Path.bin).quiet().nothrow()
-        }
+        await $`tar -xzf ${tempPath}`.cwd(Global.Path.bin).quiet().nothrow()
 
         await fs.rm(tempPath, { force: true })
 

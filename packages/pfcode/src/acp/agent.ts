@@ -41,7 +41,10 @@ import { Config } from "@/config/config"
 import { Todo } from "@/session/todo"
 import { z } from "zod"
 import { LoadAPIKeyError } from "ai"
-import type { AssistantMessage, Event, PfcodeClient, SessionMessageResponse, ToolPart } from "@pfcode-ai/sdk/v2"
+import { PfcodeClient } from "@pfcode-ai/sdk/v2"
+import type { AssistantMessage, Event, SessionMessageResponse, ToolPart } from "@pfcode-ai/sdk/v2"
+
+type PfcodeClientInstance = InstanceType<typeof PfcodeClient>
 import { applyPatch } from "diff"
 
 type ModeOption = { id: string; name: string; description?: string }
@@ -53,34 +56,34 @@ export namespace ACP {
   const log = Log.create({ service: "acp-agent" })
 
   async function getContextLimit(
-    sdk: PfcodeClient,
+    sdk: PfcodeClientInstance,
     providerID: string,
     modelID: string,
     directory: string,
   ): Promise<number | null> {
     const providers = await sdk.config
       .providers({ directory })
-      .then((x) => x.data?.providers ?? [])
-      .catch((error) => {
+      .then((x: Awaited<ReturnType<typeof sdk.config.providers>>) => x.data?.providers ?? [])
+      .catch((error: unknown) => {
         log.error("failed to get providers for context limit", { error })
         return []
       })
 
-    const provider = providers.find((p) => p.id === providerID)
+    const provider = providers.find((p: (typeof providers)[number]) => p.id === providerID)
     const model = provider?.models[modelID]
     return model?.limit.context ?? null
   }
 
   async function sendUsageUpdate(
     connection: AgentSideConnection,
-    sdk: PfcodeClient,
+    sdk: PfcodeClientInstance,
     sessionID: string,
     directory: string,
   ): Promise<void> {
     const messages = await sdk.session
       .messages({ sessionID, directory }, { throwOnError: true })
-      .then((x) => x.data)
-      .catch((error) => {
+      .then((x: Awaited<ReturnType<typeof sdk.session.messages>>) => x.data)
+      .catch((error: unknown) => {
         log.error("failed to fetch messages for usage update", { error })
         return undefined
       })
@@ -103,7 +106,10 @@ export namespace ACP {
     }
 
     const used = msg.tokens.input + (msg.tokens.cache?.read ?? 0)
-    const totalCost = assistantMessages.reduce((sum, m) => sum + m.info.cost, 0)
+    const totalCost = assistantMessages.reduce(
+      (sum: number, m: (typeof assistantMessages)[number]) => sum + m.info.cost,
+      0,
+    )
 
     await connection
       .sessionUpdate({
@@ -115,12 +121,12 @@ export namespace ACP {
           cost: { amount: totalCost, currency: "USD" },
         },
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         log.error("failed to send usage update", { error })
       })
   }
 
-  export async function init({ sdk: _sdk }: { sdk: PfcodeClient }) {
+  export async function init({ sdk: _sdk }: { sdk: PfcodeClientInstance }) {
     return {
       create: (connection: AgentSideConnection, fullConfig: ACPConfig) => {
         return new Agent(connection, fullConfig)
@@ -131,7 +137,7 @@ export namespace ACP {
   export class Agent implements ACPAgent {
     private connection: AgentSideConnection
     private config: ACPConfig
-    private sdk: PfcodeClient
+    private sdk: PfcodeClientInstance
     private sessionManager: ACPSessionManager
     private eventAbort = new AbortController()
     private eventStarted = false
@@ -464,15 +470,15 @@ export namespace ACP {
               },
               { throwOnError: true },
             )
-            .then((x) => x.data)
-            .catch((error) => {
+            .then((x: Awaited<ReturnType<typeof this.sdk.session.message>>) => x.data)
+            .catch((error: unknown) => {
               log.error("unexpected error when fetching message", { error })
               return undefined
             })
 
           if (!message || message.info.role !== "assistant") return
 
-          const part = message.parts.find((p) => p.id === props.partID)
+          const part = message.parts.find((p: (typeof message.parts)[number]) => p.id === props.partID)
           if (!part) return
 
           if (part.type === "text" && props.field === "text" && part.ignored !== true) {
@@ -487,7 +493,7 @@ export namespace ACP {
                   },
                 },
               })
-              .catch((error) => {
+              .catch((error: unknown) => {
                 log.error("failed to send text delta to ACP", { error })
               })
             return
@@ -505,7 +511,7 @@ export namespace ACP {
                   },
                 },
               })
-              .catch((error) => {
+              .catch((error: unknown) => {
                 log.error("failed to send reasoning delta to ACP", { error })
               })
           }
@@ -625,20 +631,20 @@ export namespace ACP {
             },
             { throwOnError: true },
           )
-          .then((x) => x.data)
-          .catch((err) => {
+          .then((x: Awaited<ReturnType<typeof this.sdk.session.messages>>) => x.data)
+          .catch((err: unknown) => {
             log.error("unexpected error when fetching message", { error: err })
             return undefined
           })
 
-        const lastUser = messages?.findLast((m) => m.info.role === "user")?.info
+        const lastUser = messages?.findLast((m: (typeof messages)[number]) => m.info.role === "user")?.info
         if (lastUser?.role === "user") {
           result.models.currentModelId = `${lastUser.model.providerID}/${lastUser.model.modelID}`
           this.sessionManager.setModel(sessionId, {
             providerID: lastUser.model.providerID,
             modelID: lastUser.model.modelID,
           })
-          if (result.modes?.availableModes.some((m) => m.id === lastUser.agent)) {
+          if (result.modes?.availableModes.some((m: (typeof result.modes.availableModes)[number]) => m.id === lastUser.agent)) {
             result.modes.currentModeId = lastUser.agent
             this.sessionManager.setMode(sessionId, lastUser.agent)
           }
@@ -676,13 +682,15 @@ export namespace ACP {
             },
             { throwOnError: true },
           )
-          .then((x) => x.data ?? [])
+          .then((x: Awaited<ReturnType<typeof this.sdk.session.list>>) => x.data ?? [])
 
-        const sorted = sessions.toSorted((a, b) => b.time.updated - a.time.updated)
-        const filtered = cursor ? sorted.filter((s) => s.time.updated < cursor) : sorted
+        const sorted = sessions.toSorted(
+          (a: (typeof sessions)[number], b: (typeof sessions)[number]) => b.time.updated - a.time.updated,
+        )
+        const filtered = cursor ? sorted.filter((s: (typeof sorted)[number]) => s.time.updated < cursor) : sorted
         const page = filtered.slice(0, limit)
 
-        const entries: SessionInfo[] = page.map((session) => ({
+        const entries: SessionInfo[] = page.map((session: (typeof page)[number]) => ({
           sessionId: session.id,
           cwd: session.directory,
           title: session.title,
@@ -697,7 +705,7 @@ export namespace ACP {
         }
         if (next) response.nextCursor = next
         return response
-      } catch (e) {
+      } catch (e: unknown) {
         const error = MessageV2.fromError(e, {
           providerID: this.config.defaultModel?.providerID ?? "unknown",
         })
@@ -1149,14 +1157,15 @@ export namespace ACP {
       const model = await defaultModel(this.config, directory)
       const sessionId = params.sessionId
 
-      const providers = await this.sdk.config.providers({ directory }).then((x) => x.data!.providers)
-      const entries = sortProvidersByName(providers)
-      const availableVariants = modelVariantsFromProviders(entries, model)
+      const providers = await this.sdk.config.providers({ directory }).then((x: Awaited<ReturnType<typeof this.sdk.config.providers>>) => x.data!.providers)
+      type ProviderEntry = (typeof providers)[number]
+      const entries = sortProvidersByName(providers as ProviderEntry[])
+      const availableVariants = modelVariantsFromProviders(entries as Parameters<typeof modelVariantsFromProviders>[0], model)
       const currentVariant = this.sessionManager.getVariant(sessionId)
       if (currentVariant && !availableVariants.includes(currentVariant)) {
         this.sessionManager.setVariant(sessionId, undefined)
       }
-      const availableModels = buildAvailableModels(entries, { includeVariants: true })
+      const availableModels = buildAvailableModels(entries as Parameters<typeof buildAvailableModels>[0], { includeVariants: true })
       const modeState = await this.resolveModeState(directory, sessionId)
       const currentModeId = modeState.currentModeId
       const modes = currentModeId
@@ -1173,13 +1182,13 @@ export namespace ACP {
           },
           { throwOnError: true },
         )
-        .then((resp) => resp.data!)
+        .then((resp: Awaited<ReturnType<typeof this.config.sdk.command.list>>) => resp.data!)
 
-      const availableCommands = commands.map((command) => ({
+      const availableCommands: Array<{ name: string; description: string }> = commands.map((command: (typeof commands)[number]) => ({
         name: command.name,
         description: command.description ?? "",
       }))
-      const names = new Set(availableCommands.map((c) => c.name))
+      const names = new Set(availableCommands.map((c: (typeof availableCommands)[number]) => c.name))
       if (!names.has("compact"))
         availableCommands.push({
           name: "compact",
@@ -1220,7 +1229,7 @@ export namespace ACP {
               },
               { throwOnError: true },
             )
-            .catch((error) => {
+            .catch((error: unknown) => {
               log.error("failed to add mcp server", { name: key, error })
             })
         }),
@@ -1231,7 +1240,12 @@ export namespace ACP {
           sessionId,
           update: {
             sessionUpdate: "available_commands_update",
-            availableCommands,
+            availableCommands: availableCommands as Parameters<AgentSideConnection["sessionUpdate"]>[0]["update"] extends {
+              sessionUpdate: "available_commands_update"
+              availableCommands?: infer C
+            }
+              ? C
+              : never,
           },
         })
       }, 0)
@@ -1255,14 +1269,17 @@ export namespace ACP {
       const session = this.sessionManager.get(params.sessionId)
       const providers = await this.sdk.config
         .providers({ directory: session.cwd }, { throwOnError: true })
-        .then((x) => x.data!.providers)
+        .then((x: Awaited<ReturnType<typeof this.sdk.config.providers>>) => x.data!.providers)
 
       const selection = parseModelSelection(params.modelId, providers)
       this.sessionManager.setModel(session.id, selection.model)
       this.sessionManager.setVariant(session.id, selection.variant)
 
-      const entries = sortProvidersByName(providers)
-      const availableVariants = modelVariantsFromProviders(entries, selection.model)
+      const entries = sortProvidersByName(providers as Array<{ name: string }>)
+      const availableVariants = modelVariantsFromProviders(
+        entries as unknown as Parameters<typeof modelVariantsFromProviders>[0],
+        selection.model,
+      )
 
       return {
         _meta: buildVariantMeta({
