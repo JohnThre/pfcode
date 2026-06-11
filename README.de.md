@@ -1,13 +1,9 @@
 <p align="center">
   <a href="https://jpfchang.org/pfcode">
-    <picture>
-      <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="pfcode logo">
-    </picture>
+    <strong>pfcode</strong>
   </a>
 </p>
-<p align="center">Der Open-Source KI-Coding-Agent.</p>
+<p align="center">Der Open-Source KI-Coding-Agent für Freiheit.</p>
 <p align="center">
   <a href="https://jpfchang.org/pfcode/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
   <a href="https://www.npmjs.com/package/pfcode-ai"><img alt="npm" src="https://img.shields.io/npm/v/pfcode-ai?style=flat-square" /></a>
@@ -23,26 +19,28 @@
 
 ---
 
+### pfcode = Freiheit
+
+pfcode ist ein terminalorientierter Coding-Agent zur Unterstützung von **Freiheit**:
+
+- **Keine Web-App**: pfcode ist ein reines Terminal-CLI/TUI-Tool. Wir haben das Web-Dashboard entfernt.
+- **Keine IDE-Erweiterungen**: Wir haben VS Code und Zed IDE-Erweiterungen entfernt. Verwenden Sie pfcode in Ihrem Terminal.
+- **Begrenzte Plattformen**: Nur macOS (Homebrew), Ubuntu, Debian, Fedora und Guix.
+- **Keine chinesischen KI-Modelle**: Alle KI-Anbieter aus dem chinesischen Festland werden explizit blockiert.
+- **GPG-signiert**: Alle Releases werden mit Pengfan Changs GPG-Schlüssel (`9DDD9EC49DFE94CF`) signiert.
+
 ### Installation
 
 ```bash
-# macOS (Homebrew only)
-brew install JohnThre/pfcode/pfcode # macOS only
+# macOS (nur Homebrew)
+brew install JohnThre/pfcode/pfcode
 
-# GNU/Linux (Ubuntu, Debian, Fedora, Guix only)
+# GNU/Linux (nur Ubuntu, Debian, Fedora, Guix)
 curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 ```
 
 > [!TIP]
 > Entferne Versionen älter als 0.1.x vor der Installation.
-
-| Plattform | Download                     |
-| --------- | ---------------------------- |
-| Linux     | `.deb`, `.rpm` oder AppImage |
-
-```bash
-# macOS (Homebrew)
-```
 
 #### Installationsverzeichnis
 
@@ -51,7 +49,7 @@ Das Installationsskript beachtet die folgende Prioritätsreihenfolge für den In
 1. `$PFCODE_INSTALL_DIR` - Benutzerdefiniertes Installationsverzeichnis
 2. `$XDG_BIN_DIR` - XDG Base Directory Specification-konformer Pfad
 3. `$HOME/bin` - Standard-Binärverzeichnis des Users (falls vorhanden oder erstellbar)
-4. `$HOME/.opencode/bin` - Standard-Fallback
+4. `$HOME/.pfcode/bin` - Standard-Fallback
 
 ```bash
 # Beispiele
@@ -104,12 +102,15 @@ Wenn du an einem Projekt arbeitest, das mit pfcode zusammenhängt und "pfcode" a
 
 In Bezug auf die Fähigkeiten ist es Claude Code sehr ähnlich. Hier sind die wichtigsten Unterschiede:
 
-- 100% open source
+- 100% Open Source
 - Nicht an einen Anbieter gekoppelt. Wir empfehlen die Modelle aus [provider documentation](https://jpfchang.org/pfcode/docs/providers); pfcode kann aber auch mit Claude, OpenAI, Google oder sogar lokalen Modellen genutzt werden. Mit der Weiterentwicklung der Modelle werden die Unterschiede kleiner und die Preise sinken, deshalb ist Provider-Unabhängigkeit wichtig.
 - LSP-Unterstützung direkt nach dem Start
 - Fokus auf TUI. pfcode wird von Neovim-Nutzern und den Machern von [terminal.shop](https://terminal.shop) gebaut; wir treiben die Grenzen dessen, was im Terminal möglich ist.
-- Terminal-first-Architektur mit leistungsstarker TUI, CLI-Automatisierung und IDE-Extension-Support.
+- Terminal-First-Architektur mit leistungsstarker TUI und CLI-Automatisierung.
 
 ---
 
 **Tritt unserer Community bei** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)
+
+**Autor**: [Pengfan Chang](https://jpfchang.org/about) <cv@jpfchang.org>
+**Lizenz**: MIT. Siehe [LICENSE](./LICENSE) für Upstream-Hinweise.

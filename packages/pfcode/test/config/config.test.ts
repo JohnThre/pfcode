@@ -1658,8 +1658,8 @@ describe("PFCODE_DISABLE_PROJECT_CONFIG", () => {
         fn: async () => {
           const directories = await Config.directories()
           // Project .pfcode should NOT be in directories list
-          const hasProjectOpencode = directories.some((d) => d.startsWith(tmp.path))
-          expect(hasProjectOpencode).toBe(false)
+          const hasProjectPfcode = directories.some((d) => d.startsWith(tmp.path))
+          expect(hasProjectPfcode).toBe(false)
         },
       })
     } finally {

@@ -19,6 +19,3 @@ export async function createPfcode(options?: ServerOptions) {
     server,
   }
 }
-
-/** @deprecated Use createPfcode */
-export const createOpencode = createPfcode

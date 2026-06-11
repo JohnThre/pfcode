@@ -14,9 +14,9 @@ export const GenerateCommand = {
           {
             lang: "js",
             source: [
-              `import { createOpencodeClient } from "@pfcode-ai/sdk`,
+              `import { createPfcodeClient } from "@pfcode-ai/sdk`,
               ``,
-              `const client = createOpencodeClient()`,
+              `const client = createPfcodeClient()`,
               `await client.${operation.operationId}({`,
               `  ...`,
               `})`,

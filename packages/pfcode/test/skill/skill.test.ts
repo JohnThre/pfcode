@@ -362,7 +362,7 @@ name: pfcode-skill
 description: A skill in the .pfcode/skill directory.
 ---
 
-# OpenCode Skill
+# pfcode Skill
 `,
       )
       await Bun.write(
@@ -372,7 +372,7 @@ name: pfcode-skill
 description: A skill in the .pfcode/skills directory.
 ---
 
-# OpenCode Skill
+# pfcode Skill
 `,
       )
     },

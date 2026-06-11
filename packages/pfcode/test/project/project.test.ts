@@ -78,8 +78,8 @@ describe("Project.fromDirectory", () => {
     expect(project.vcs).toBe("git")
     expect(project.worktree).toBe(tmp.path)
 
-    const opencodeFile = path.join(tmp.path, ".git", "pfcode")
-    const fileExists = await Filesystem.exists(opencodeFile)
+    const pfcodeFile = path.join(tmp.path, ".git", "pfcode")
+    const fileExists = await Filesystem.exists(pfcodeFile)
     expect(fileExists).toBe(false)
   })
 
@@ -94,8 +94,8 @@ describe("Project.fromDirectory", () => {
     expect(project.vcs).toBe("git")
     expect(project.worktree).toBe(tmp.path)
 
-    const opencodeFile = path.join(tmp.path, ".git", "pfcode")
-    const fileExists = await Filesystem.exists(opencodeFile)
+    const pfcodeFile = path.join(tmp.path, ".git", "pfcode")
+    const fileExists = await Filesystem.exists(pfcodeFile)
     expect(fileExists).toBe(true)
   })
 

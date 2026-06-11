@@ -6,7 +6,7 @@ import { cmd } from "./cmd"
 import { bootstrap } from "../bootstrap"
 import { EOL } from "os"
 import { Filesystem } from "../../util/filesystem"
-import { createOpencodeClient, type Message, type OpencodeClient, type ToolPart } from "@pfcode-ai/sdk/v2"
+import { createPfcodeClient, type Message, type PfcodeClient, type ToolPart } from "@pfcode-ai/sdk/v2"
 import { Server } from "../../server/server"
 import { Provider } from "../../provider/provider"
 import { Agent } from "../../agent/agent"
@@ -219,7 +219,7 @@ function normalizePath(input?: string) {
 
 export const RunCommand = cmd({
   command: "run [message..]",
-  describe: "run opencode with a message",
+  describe: "run pfcode with a message",
   builder: (yargs: Argv) => {
     return yargs
       .positional("message", {
@@ -273,7 +273,7 @@ export const RunCommand = cmd({
       })
       .option("attach", {
         type: "string",
-        describe: "attach to a running opencode server (e.g., http://localhost:4096)",
+        describe: "attach to a running pfcode server (e.g., http://localhost:4096)",
       })
       .option("dir", {
         type: "string",
@@ -368,7 +368,7 @@ export const RunCommand = cmd({
       return message.slice(0, 50) + (message.length > 50 ? "..." : "")
     }
 
-    async function session(sdk: OpencodeClient) {
+    async function session(sdk: PfcodeClient) {
       const baseID = args.continue ? (await sdk.session.list()).data?.find((s) => !s.parentID)?.id : args.session
 
       if (baseID && args.fork) {
@@ -383,7 +383,7 @@ export const RunCommand = cmd({
       return result.data?.id
     }
 
-    async function execute(sdk: OpencodeClient) {
+    async function execute(sdk: PfcodeClient) {
       function tool(part: ToolPart) {
         try {
           if (part.tool === "bash") return bash(props<typeof BashTool>(part))
@@ -587,7 +587,7 @@ export const RunCommand = cmd({
     }
 
     if (args.attach) {
-      const sdk = createOpencodeClient({ baseUrl: args.attach, directory })
+      const sdk = createPfcodeClient({ baseUrl: args.attach, directory })
       return await execute(sdk)
     }
 
@@ -596,7 +596,7 @@ export const RunCommand = cmd({
         const request = new Request(input, init)
         return Server.App().fetch(request)
       }) as typeof globalThis.fetch
-      const sdk = createOpencodeClient({ baseUrl: "http://opencode.internal", fetch: fetchFn })
+      const sdk = createPfcodeClient({ baseUrl: "http://pfcode.internal", fetch: fetchFn })
       await execute(sdk)
     })
   },

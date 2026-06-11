@@ -181,14 +181,14 @@ if [[ -n "$binary_path" ]]; then
   cp "$binary_path" "$INSTALL_DIR/pfcode"
 else
   print_message "${MUTED}Installing ${NC}pfcode ${MUTED}version:${NC} $specific_version"
-  tmp_dir="${TMPDIR:-/tmp}/opencode_install_$$"
+  tmp_dir="${TMPDIR:-/tmp}/pfcode_install_$$"
   mkdir -p "$tmp_dir"
   curl -# -L -o "$tmp_dir/$filename" "$url"
   tar -xzf "$tmp_dir/$filename" -C "$tmp_dir"
   if [[ -f "$tmp_dir/pfcode" ]]; then
     mv "$tmp_dir/pfcode" "$INSTALL_DIR/pfcode"
   else
-    mv "$tmp_dir/opencode" "$INSTALL_DIR/pfcode"
+    mv "$tmp_dir/pfcode" "$INSTALL_DIR/pfcode"
   fi
   rm -rf "$tmp_dir"
 fi

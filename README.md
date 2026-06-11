@@ -1,13 +1,9 @@
 <p align="center">
   <a href="https://jpfchang.org/pfcode">
-    <picture>
-      <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="pfcode logo">
-    </picture>
+    <strong>pfcode</strong>
   </a>
 </p>
-<p align="center">The open source AI coding agent.</p>
+<p align="center">The open source AI coding agent for Freedom.</p>
 <p align="center">
   <a href="https://jpfchang.org/pfcode/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
   <a href="https://www.npmjs.com/package/pfcode-ai"><img alt="npm" src="https://img.shields.io/npm/v/pfcode-ai?style=flat-square" /></a>
@@ -23,16 +19,15 @@
 
 ---
 
-pfcode is a derivative of [OpenCode](https://github.com/anomalyco/opencode) by anomalyco; we keep that repo as upstream.
+### pfcode = Freedom
 
-### Migrating from OpenCode
+pfcode is a terminal-first coding agent modified to support **Freedom**:
 
-If you used the project when it was named OpenCode, do the following once:
-
-- **Config**: Rename or copy `opencode.json` / `opencode.jsonc` to `pfcode.json` / `pfcode.jsonc`; same for project dir `.opencode/` → `.pfcode/`.
-- **Paths**: Optionally copy `~/.config/opencode` to `~/.config/pfcode` and `~/.local/share/opencode` to `~/.local/share/pfcode` (or run once and let the app create the new dirs).
-- **Env**: Replace any `OPENCODE_*` env vars with `PFCODE_*`.
-- **CLI**: Use the `pfcode` command instead of `opencode`; remove any `opencode` symlink from your PATH if present.
+- **No Web App**: pfcode is a terminal-first CLI/TUI tool only. We removed the web dashboard.
+- **No IDE Extensions**: We removed VS Code and Zed IDE extensions. Use pfcode in your terminal.
+- **Limited Platforms**: macOS (Homebrew), Ubuntu, Debian, Fedora, and Guix only.
+- **No Chinese Mainland AI**: All China-based models and providers are explicitly blocked.
+- **GPG Signed**: All releases are signed with Pengfan Chang's GPG key (`9DDD9EC49DFE94CF`).
 
 ### Installation
 
@@ -111,8 +106,19 @@ It's very similar to Claude Code in terms of capability. Here are the key differ
 - Not coupled to any provider. Although we recommend the models we provide through [provider documentation](https://jpfchang.org/pfcode/docs/providers), pfcode can be used with Claude, OpenAI, Google, or even local models. As models evolve, the gaps between them will close and pricing will drop, so being provider-agnostic is important.
 - Out-of-the-box LSP support
 - A focus on TUI. pfcode is built by neovim users and the creators of [terminal.shop](https://terminal.shop); we are going to push the limits of what's possible in the terminal.
-- A terminal-first architecture with a powerful TUI, CLI automation, and IDE extension support.
+- A terminal-first architecture with a powerful TUI and CLI automation.
+
+#### What makes pfcode different?
+
+1. **Terminal-First**: We removed the web dashboard and IDE extensions. pfcode is purely a CLI/TUI tool.
+2. **Platform Limitations**: We only support macOS (Homebrew) and specific Linux distributions (Ubuntu, Debian, Fedora, Guix).
+3. **AI Provider Restrictions**: We explicitly block all Chinese Mainland AI providers and models.
+4. **Security**: All releases are GPG-signed by Pengfan Chang.
+5. **Simplicity**: Fewer components means less attack surface and simpler codebase.
 
 ---
 
 **Join our community** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)
+
+**Author**: [Pengfan Chang](https://jpfchang.org/about) <cv@jpfchang.org>
+**License**: MIT. See [LICENSE](./LICENSE) for upstream notices.

@@ -4,7 +4,7 @@ import { tui } from "./app"
 
 export const AttachCommand = cmd({
   command: "attach <url>",
-  describe: "attach to a running opencode server",
+  describe: "attach to a running pfcode server",
   builder: (yargs) =>
     yargs
       .positional("url", {
@@ -55,7 +55,7 @@ export const AttachCommand = cmd({
     const headers = (() => {
       const password = args.password ?? process.env.PFCODE_SERVER_PASSWORD
       if (!password) return undefined
-      const auth = `Basic ${Buffer.from(`opencode:${password}`).toString("base64")}`
+      const auth = `Basic ${Buffer.from(`pfcode:${password}`).toString("base64")}`
       return { Authorization: auth }
     })()
     await tui({

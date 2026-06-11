@@ -13,14 +13,6 @@
     "pfcode#test": {
       "dependsOn": ["^build"],
       "outputs": []
-    },
-    "@pfcode-ai/console-app#test": {
-      "dependsOn": ["^build"],
-      "outputs": []
-    },
-    "@pfcode-ai/console-core#test": {
-      "dependsOn": ["^build"],
-      "outputs": []
     }
   }
 }

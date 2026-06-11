@@ -1,4 +1,6 @@
 .DS_Store
+._*
+**/._*
 node_modules
 .worktrees
 .sst
@@ -6,6 +8,17 @@ node_modules
 .idea
 .vscode
 .codex
+.claude
+.anthropic
+.openai
+.cursor
+.windsurf
+.continue
+.factory
+.droid
+.opencode
+.pfcode
+.serena
 *~
 playground
 tmp
@@ -22,6 +35,22 @@ a.out
 target
 .scripts
 .direnv/
+
+# Local AI coding tool files
+AGENTS.md
+**/AGENTS.md
+CLAUDE.md
+**/CLAUDE.md
+GEMINI.md
+**/GEMINI.md
+QWEN.md
+**/QWEN.md
+.cursorrules
+.droid.yaml
+.droid.yml
+.aider*
+settings.local.json
+**/settings.local.json
 
 # Local dev files
 pfcode-dev

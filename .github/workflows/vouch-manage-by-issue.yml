@@ -26,8 +26,8 @@ jobs:
         id: committer
         uses: ./.github/actions/setup-git-committer
         with:
-          opencode-app-id: ${{ vars.PFCODE_APP_ID }}
-          opencode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
+          pfcode-app-id: ${{ vars.PFCODE_APP_ID }}
+          pfcode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
 
       - uses: mitchellh/vouch/action/manage-by-issue@main
         with:

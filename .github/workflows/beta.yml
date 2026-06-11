@@ -24,8 +24,8 @@ jobs:
         id: setup-git-committer
         uses: ./.github/actions/setup-git-committer
         with:
-          opencode-app-id: ${{ vars.PFCODE_APP_ID }}
-          opencode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
+          pfcode-app-id: ${{ vars.PFCODE_APP_ID }}
+          pfcode-app-secret: ${{ secrets.PFCODE_APP_SECRET }}
 
       - name: Sync beta branch
         env:

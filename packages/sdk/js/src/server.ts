@@ -90,9 +90,6 @@ export async function createPfcodeServer(options?: ServerOptions) {
   }
 }
 
-/** @deprecated Use createPfcodeServer */
-export const createOpencodeServer = createPfcodeServer
-
 export function createPfcodeTui(options?: TuiOptions) {
   const args = []
 
@@ -124,6 +121,3 @@ export function createPfcodeTui(options?: TuiOptions) {
     },
   }
 }
-
-/** @deprecated Use createPfcodeTui */
-export const createOpencodeTui = createPfcodeTui

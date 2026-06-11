@@ -111,7 +111,7 @@ export namespace Server {
               if (input.startsWith("http://localhost:")) return input
               if (input.startsWith("http://127.0.0.1:")) return input
               // *.jpfchang.org/pfcode (https only, adjust if needed)
-              if (/^https:\/\/([a-z0-9-]+\.)*opencode\.ai$/.test(input)) {
+              if (/^https:\/\/([a-z0-9-]+\.)*pfcode\.ai$/.test(input)) {
                 return input
               }
               if (_corsWhitelist.includes(input)) {
@@ -187,7 +187,7 @@ export namespace Server {
         )
         .use(async (c, next) => {
           if (c.req.path === "/log") return next()
-          const raw = c.req.query("directory") || c.req.header("x-pfcode-directory") || c.req.header("x-opencode-directory") || process.cwd()
+          const raw = c.req.query("directory") || c.req.header("x-pfcode-directory") || c.req.header("x-pfcode-directory") || process.cwd()
           const directory = (() => {
             try {
               return decodeURIComponent(raw)
@@ -208,9 +208,9 @@ export namespace Server {
           openAPIRouteHandler(app, {
             documentation: {
               info: {
-                title: "opencode",
+                title: "pfcode",
                 version: "0.0.3",
-                description: "opencode api",
+                description: "pfcode api",
               },
               openapi: "3.1.1",
             },
@@ -232,7 +232,7 @@ export namespace Server {
           "/instance/dispose",
           describeRoute({
             summary: "Dispose instance",
-            description: "Clean up and dispose the current OpenCode instance, releasing all resources.",
+            description: "Clean up and dispose the current pfcode instance, releasing all resources.",
             operationId: "instance.dispose",
             responses: {
               200: {
@@ -255,7 +255,7 @@ export namespace Server {
           describeRoute({
             summary: "Get paths",
             description:
-              "Retrieve the current working directory and related path information for the OpenCode instance.",
+              "Retrieve the current working directory and related path information for the pfcode instance.",
             operationId: "path.get",
             responses: {
               200: {
@@ -319,7 +319,7 @@ export namespace Server {
           "/command",
           describeRoute({
             summary: "List commands",
-            description: "Get a list of all available commands in the OpenCode system.",
+            description: "Get a list of all available commands in the pfcode system.",
             operationId: "command.list",
             responses: {
               200: {
@@ -393,7 +393,7 @@ export namespace Server {
           "/agent",
           describeRoute({
             summary: "List agents",
-            description: "Get a list of all available AI agents in the OpenCode system.",
+            description: "Get a list of all available AI agents in the pfcode system.",
             operationId: "app.agents",
             responses: {
               200: {
@@ -415,7 +415,7 @@ export namespace Server {
           "/skill",
           describeRoute({
             summary: "List skills",
-            description: "Get a list of all available skills in the OpenCode system.",
+            description: "Get a list of all available skills in the pfcode system.",
             operationId: "app.skills",
             responses: {
               200: {
@@ -556,9 +556,9 @@ export namespace Server {
     const result = await generateSpecs(App() as Hono, {
       documentation: {
         info: {
-          title: "opencode",
+          title: "pfcode",
           version: "1.0.0",
-          description: "opencode api",
+          description: "pfcode api",
         },
         openapi: "3.1.1",
       },

@@ -1,13 +1,9 @@
 <p align="center">
   <a href="https://jpfchang.org/pfcode">
-    <picture>
-      <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="pfcode logo">
-    </picture>
+    <strong>pfcode</strong>
   </a>
 </p>
-<p align="center">開源的 AI Coding Agent。</p>
+<p align="center">開源的 AI Coding Agent - 自由至上。</p>
 <p align="center">
   <a href="https://jpfchang.org/pfcode/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
   <a href="https://www.npmjs.com/package/pfcode-ai"><img alt="npm" src="https://img.shields.io/npm/v/pfcode-ai?style=flat-square" /></a>
@@ -23,26 +19,28 @@
 
 ---
 
+### pfcode = 自由
+
+pfcode 是支援**自由**的終端機優先 coding agent：
+
+- **無 Web 應用**：pfcode 僅提供終端機 CLI/TUI 工具，我們移除了網頁儀表板。
+- **無 IDE 擴充套件**：我們移除了 VS Code 和 Zed IDE 擴充套件，請在終端機中使用 pfcode。
+- **有限平台**：僅支援 macOS (Homebrew)、Ubuntu、Debian、Fedora、Guix。
+- **無中國大陸 AI**：明確封鎖所有中國境內的模型和服務提供商。
+- **GPG 簽署**：所有版本均由 Pengfan Chang 的 GPG 金鑰 (`9DDD9EC49DFE94CF`) 簽署。
+
 ### 安裝
 
 ```bash
-# 直接安裝 (YOLO)
-curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
+# macOS (Homebrew only)
+brew install JohnThre/pfcode/pfcode
 
-# 套件管理員
-brew install JohnThre/pfcode/pfcode # macOS only
+# GNU/Linux (Ubuntu, Debian, Fedora, Guix only)
+curl -fsSL https://raw.githubusercontent.com/JohnThre/pfcode/dev/install-linux | bash
 ```
 
 > [!TIP]
 > 安裝前請先移除 0.1.x 以前的舊版本。
-
-| 平台  | 下載連結                    |
-| ----- | --------------------------- |
-| Linux | `.deb`, `.rpm`, 或 AppImage |
-
-```bash
-# macOS (Homebrew Cask)
-```
 
 #### 安裝目錄
 
@@ -51,7 +49,7 @@ brew install JohnThre/pfcode/pfcode # macOS only
 1. `$PFCODE_INSTALL_DIR` - 自定義安裝目錄
 2. `$XDG_BIN_DIR` - 符合 XDG 基礎目錄規範的路徑
 3. `$HOME/bin` - 標準使用者執行檔目錄 (若存在或可建立)
-4. `$HOME/.opencode/bin` - 預設備用路徑
+4. `$HOME/.pfcode/bin` - 預設備用路徑
 
 ```bash
 # 範例
@@ -104,11 +102,14 @@ pfcode 內建了兩種 Agent，您可以使用 `Tab` 鍵快速切換。
 在功能面上與 Claude Code 非常相似。以下是關鍵差異：
 
 - 100% 開源。
-- 不綁定特定的服務提供商。雖然我們推薦使用透過 [provider documentation](https://jpfchang.org/pfcode/docs/providers) 提供的模型，但 pfcode 也可搭配 Claude, OpenAI, Google 甚至本地模型使用。隨著模型不斷演進，彼此間的差距會縮小且價格會下降，因此具備「不限廠商 (provider-agnostic)」的特性至關重要。
+- 不綁定特定的服務提供商。雖然我們推薦使用透過 [provider documentation](https://jpfchang.org/pfcode/docs/providers) 提供的模型，但 pfcode 也可搭配 Claude、OpenAI、Google 甚至本地模型使用。隨著模型不斷演進，彼此間的差距會縮小且價格會下降，因此具備「不限廠商 (provider-agnostic)」的特性至關重要。
 - 內建 LSP (語言伺服器協定) 支援。
 - 專注於終端機介面 (TUI)。pfcode 由 Neovim 愛好者與 [terminal.shop](https://terminal.shop) 的創作者打造。我們將不斷挑戰終端機介面的極限。
-- 以終端機為核心的架構，提供強大的 TUI、CLI 自動化能力與 IDE 擴充套件支援。
+- 以終端機為核心的架構，提供強大的 TUI 與 CLI 自動化能力。
 
 ---
 
 **加入我們的社群** [Discord](https://jpfchang.org/pfcode/discord) | [X.com](https://x.com/JohnThre)
+
+**作者**: [Pengfan Chang](https://jpfchang.org/about) <cv@jpfchang.org>
+**授權**: MIT。上游通知請參閱 [LICENSE](./LICENSE)。

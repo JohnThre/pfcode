@@ -339,7 +339,7 @@ export namespace Provider {
         options: {
           headers: {
             "HTTP-Referer": "https://jpfchang.org/pfcode/",
-            "X-Title": "opencode",
+            "X-Title": "pfcode",
           },
         },
       }
@@ -350,7 +350,7 @@ export namespace Provider {
         options: {
           headers: {
             "http-referer": "https://jpfchang.org/pfcode/",
-            "x-title": "opencode",
+            "x-title": "pfcode",
           },
         },
       }
@@ -444,7 +444,7 @@ export namespace Provider {
       const providerConfig = config.provider?.["gitlab"]
 
       const aiGatewayHeaders = {
-        "User-Agent": `opencode/${Installation.VERSION} gitlab-ai-provider/${GITLAB_PROVIDER_VERSION} (${os.platform()} ${os.release()}; ${os.arch()})`,
+        "User-Agent": `pfcode/${Installation.VERSION} gitlab-ai-provider/${GITLAB_PROVIDER_VERSION} (${os.platform()} ${os.release()}; ${os.arch()})`,
         ...(providerConfig?.options?.aiGatewayHeaders || {}),
       }
 
@@ -513,7 +513,7 @@ export namespace Provider {
       if (!apiToken) {
         throw new Error(
           "CLOUDFLARE_API_TOKEN (or CF_AIG_TOKEN) is required for Cloudflare AI Gateway. " +
-            "Set it via environment variable or run `opencode auth cloudflare-ai-gateway`.",
+            "Set it via environment variable or run `pfcode auth cloudflare-ai-gateway`.",
         )
       }
 
@@ -538,7 +538,7 @@ export namespace Provider {
         autoload: false,
         options: {
           headers: {
-            "X-Cerebras-3rd-Party-Integration": "opencode",
+            "X-Cerebras-3rd-Party-Integration": "pfcode",
           },
         },
       }
@@ -549,7 +549,7 @@ export namespace Provider {
         options: {
           headers: {
             "HTTP-Referer": "https://jpfchang.org/pfcode/",
-            "X-Title": "opencode",
+            "X-Title": "pfcode",
           },
         },
       }

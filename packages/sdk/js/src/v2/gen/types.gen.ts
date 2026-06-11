@@ -1871,6 +1871,14 @@ export type Config = {
      */
     mcp_timeout?: number
   }
+  /**
+   * Session share behavior: 'auto' to enable autoshare, 'disabled' to disable
+   */
+  share?: "auto" | "disabled"
+  /**
+   * @deprecated Use share: 'auto' instead.
+   */
+  autoshare?: boolean
 }
 
 export type BadRequestError = {
